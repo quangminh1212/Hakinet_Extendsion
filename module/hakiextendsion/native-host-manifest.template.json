@@ -1,0 +1,10 @@
+{
+  "name": "com.hakinet.kids.browser",
+  "description": "Hakinet Kids active browser tab bridge",
+  "path": "__INSTALL_DIR__\\hakiextendsion\\native-host\\HakinetBrowserNativeHost.exe",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://odeocomdbilmmgijjknihbgkepkabpfm/",
+    "chrome-extension://oabiapfjcildcgppkcgmjejflkainjgp/"
+  ]
+}

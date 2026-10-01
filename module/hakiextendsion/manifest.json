@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Hakinet Kids - Active Tab Monitor",
+  "description": "Reports the active browser tab URL to Hakinet Kids.",
+  "version": "1.0.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAs4/xIJl9d8xmv28ZpYa0ju9ZpwG1xuoVoM5PGdySbg7BOQ3+zOhPdHQGCtADTSEVUCsmMKLigbf6vt+Apni41TSreHMS0qWPzWtX4a+WEEh7p3fC3tRODSpYbFKeOuJcjX8a953dTs9xGWehWadNzvMGzRZPjc5M45b9JXvcbPSbVY4tqTM/U9zt2vpKet+YcBBjm9oPYsPAHg9QwP/zGOLa2zN8q/LF72hEoqw2U3BawT6X45i0bKtT/K5w+ct6bKaCna3fZcCIIQXjwcfUSVEnV3V3TQRHCT1b6hb3hHuPdQy3nxC5G94R8Iettzj7P3mIH0OuT3GDoHDfKLXDZQIDAQAB",
+  "permissions": [
+    "tabs",
+    "webNavigation",
+    "nativeMessaging"
+  ],
+  "icons": {
+    "16": "icon.png",
+    "32": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+  "background": {
+    "service_worker": "service_worker.js"
+  }
+}
