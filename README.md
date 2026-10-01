@@ -1,4 +1,4 @@
-# hakinet extendsion
+# Hakinet_Extendsion
 
 Standalone source copy of the Hakinet Kids Chromium extension and its Native Messaging Host.
 
