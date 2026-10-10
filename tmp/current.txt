@@ -1,0 +1,591 @@
+                            ĐẠI HỌC BÁCH KHOA HÀ NỘI
+       TRƯỜNG CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG
+
+
+
+
+ BÁO CÁO PHÂN TÍCH VÀ ĐỀ XUẤT ĐỒ ÁN
+
+TÍCH HỢP THEO DÕI URL TAB TRÌNH DUYỆT
+         TRONG HAKINET KIDS
+   Khảo sát tiện ích Chromium Manifest V3 và cầu nối Native Messaging
+
+
+
+
+     Sinh viên                   [Họ và tên]
+
+
+     Mã số sinh viên             [MSSV]
+
+
+     Lớp / Học phần              [Tên lớp / học phần]
+
+
+     Giảng viên hướng dẫn        [Họ tên giảng viên]
+
+
+
+
+                              Hà Nội, tháng 10 năm 2026
+BÁO CÁO PHÂN TÍCH - HAKINET KIDS
+
+
+
+
+ TÓM TẮT
+ Báo cáo khảo sát tiện ích Chromium theo dõi URL tab đang hoạt động của Hakinet Kids, cầu nối Native Messaging
+ trên Windows và các thành phần dịch vụ cần để đưa quyết định cho phép hoặc chặn website tới người dùng. Trọng
+ tâm là xác định vấn đề thực tế, mục tiêu và phạm vi dự án, nhóm người dùng và hệ thống liên quan, yêu cầu chức
+ năng và phi chức năng, cùng sơ đồ Use Case tổng thể.
+
+ Đối chiếu tĩnh tại ngày 01/10/2026 cho thấy 31/31 tệp có track trong hai thư mục module/hakiextendsion và
+ NamedPipeWrapper của bản tách có cùng SHA-256 với repo HakinetKid_Window; không có tệp thiếu hoặc thừa
+ trong hai phạm vi này. Trong 35 tệp được track ở repo tách, 33 tệp khớp byte với đường dẫn tương ứng trong repo
+ gốc. README.md và .gitignore là hai ngoại lệ được điều chỉnh cho repo tách. Đây là kiểm chứng nội dung mã
+ nguồn, không phải bằng chứng hệ thống đã chạy thành công trên máy người dùng.
+
+ Phạm vi cần hiểu đúng: repo hiện tại chứa tiện ích trình duyệt, Native Messaging Host và thư viện NamedPipeWrapper trực tiếp
+ được Host tham chiếu. Dịch vụ agent-svc, bộ cài đặt, chính sách cài extension và giao diện trang chặn vẫn nằm trong
+ HakinetKid_Window.
+
+
+ Từ khóa: Hakinet Kids; Chromium; Manifest V3; Native Messaging; giám sát URL; web safety.
+
+
+
+
+Bản dự thảo học phần - 01/10/2026                                                                                          Trang 1
+BÁO CÁO PHÂN TÍCH - HAKINET KIDS
+
+
+
+
+ MỤC LỤC
+
+ TÓM TẮT . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+
+ 1. BỐI CẢNH VÀ VẤN ĐỀ . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+      1.1 Bối cảnh . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+
+      1.2 Phát biểu vấn đề . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+
+      1.3 Lý do và tính cấp thiết . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+
+      1.4 Mô tả ngắn dự án . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+
+ 2. MỤC TIÊU VÀ PHẠM VI . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+      2.1 Mục tiêu . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+
+      2.2 Phạm vi . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+
+ 3. VẤN ĐỀ THỰC TẾ VÀ ỨNG DỤNG TƯƠNG TỰ . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+      3.1 Các tình huống thực tế . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+
+      3.2 Sản phẩm có chức năng gần . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+ 4. KIẾN TRÚC VÀ KIỂM CHỨNG NGUỒN MÃ . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+      4.1 Luồng dữ liệu . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+      4.2 Kết quả đối chiếu bản trích xuất . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+ 5. TÁC NHÂN VÀ YÊU CẦU HỆ THỐNG . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+      5.1 Tác nhân . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+
+      5.2 Yêu cầu chức năng . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+
+      5.3 Yêu cầu phi chức năng . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+
+ 6. SƠ ĐỒ USE CASE TỔNG THỂ . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+
+ 7. ĐẶC TẢ LUỒNG VÀ KẾ HOẠCH NGHIỆM THU . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+      7.1 UC-03: Theo dõi và gửi URL tab . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+
+      7.2 UC-04: Chuyển tiếp và phân loại . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+
+      7.3 UC-05: Mở trang cảnh báo . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+
+      7.4 Ma trận nghiệm thu đề xuất . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+
+ 8. RỦI RO, GIẢ ĐỊNH VÀ HƯỚNG PHÁT TRIỂN . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+      8.1 Giả định thiết kế . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+
+      8.2 Hướng phát triển . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+
+ 9. KẾT LUẬN . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+
+ TÀI LIỆU THAM KHẢO . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+
+
+ Ghi chú trình bày: bố cục tham khảo định hướng ứng dụng của SoICT, được điều chỉnh theo đề cương học phần đã cung cấp [1]-[2].
+ Hãy thay các trường trong ngoặc vuông và áp dụng mẫu bìa riêng nếu giảng viên yêu cầu.
+
+
+
+
+Bản dự thảo học phần - 01/10/2026                                                                                                        Trang 2
+BÁO CÁO PHÂN TÍCH - HAKINET KIDS
+
+
+
+
+ 1. BỐI CẢNH VÀ VẤN ĐỀ
+ 1.1 Bối cảnh
+ Hakinet Kids là ứng dụng Windows dành cho thiết bị được phụ huynh hoặc tổ chức quản lý. Để áp dụng chính sách
+ an toàn web cho nội dung mở trong trình duyệt, hệ thống cần biết URL của tab đang hoạt động, chuyển thông tin đó
+ tới dịch vụ cục bộ và nhận kết quả phân loại. Tiện ích trong module/hakiextendsion dùng Manifest V3; service
+ worker lắng nghe thay đổi tab, URL và lịch sử điều hướng dạng SPA [6]-[8], sau đó gửi thông điệp tới Native
+ Messaging Host [6].
+
+ Tiện ích không tự phân loại hoặc tự điều hướng sang trang chặn. Theo README của module, ứng dụng desktop và
+ Native Messaging Host là phụ thuộc bắt buộc; agent-svc nhận URL qua named pipe để phân loại và thực thi chính
+ sách.
+
+ 1.2 Phát biểu vấn đề
+ Cần xây dựng và tích hợp một đường truyền cục bộ, có thể kiểm soát được, từ sự kiện trình duyệt đến quyết định
+ chính sách web của Hakinet Kids. Đường truyền phải theo dõi đúng URL tab đang được sử dụng, tránh gửi trang
+ nội bộ của trình duyệt, xử lý chuyển giao giữa tiến trình Chromium và service Windows, rồi cung cấp phản hồi đủ
+ để hệ thống cho phép hoặc chặn mà không đọc nội dung trang.
+
+ 1.3 Lý do và tính cấp thiết
+ • Tab có thể đổi URL qua chuyển tab, điều hướng thông thường hoặc thay đổi route trong ứng dụng một trang; chỉ
+     đọc tiêu đề cửa sổ không đủ làm nguồn phân loại ổn định.
+ • Một cầu nối lỗi hoặc chậm có thể khiến chính sách không được áp dụng nhất quán, vì vậy cần xác định rõ
+     timeout, phản hồi và cách phục hồi khi host/service không sẵn sàng.
+ • URL có thể chứa đường dẫn hoặc tham số nhạy cảm. Thiết kế nên chỉ gửi dữ liệu cần thiết và giới hạn lưu
+     trữ/log, đồng thời công bố minh bạch cho người quản lý thiết bị.
+ • Ứng dụng hoạt động ở nhiều lớp - extension, Native Host, service, installer và UI. Tài liệu hóa ranh giới giúp
+     tránh nhầm lẫn rằng riêng extension đã đủ để chặn website.
+
+ 1.4 Mô tả ngắn dự án
+ Đồ án phân tích và hoàn thiện luồng giám sát URL tab đang hoạt động trên Windows: trình duyệt phát sự kiện,
+ service worker lọc URL nội bộ và gửi thông điệp activeTab, Native Host chuyển URL qua named pipe WEB đến
+ agent-svc, dịch vụ phân loại theo chính sách, rồi giao diện desktop điều hướng tới trang cục bộ khi kết quả là chặn.
+ Báo cáo xác định rõ phần mã có trong bản trích xuất và phần tích hợp còn nằm ở repo ứng dụng cha.
+
+
+
+
+Bản dự thảo học phần - 01/10/2026                                                                               Trang 3
+BÁO CÁO PHÂN TÍCH - HAKINET KIDS
+
+
+
+
+ 2. MỤC TIÊU VÀ PHẠM VI
+ 2.1 Mục tiêu
+   Mã         Mục tiêu                                                  Tiêu chí chấp nhận đề xuất
+
+   O-01       Theo dõi URL tab đang hoạt động khi người dùng            Các sự kiện cần thiết được ánh xạ tới URL tab đúng; URL nội bộ bị loại.
+              chuyển tab, điều hướng hoặc đổi route SPA.
+
+   O-02       Chuyển URL qua Native Messaging và IPC cục bộ tới         Host chỉ nhận loại thông điệp được hỗ trợ; có kết quả hoặc lỗi trong giới hạn
+              agent-svc.                                                timeout.
+
+   O-03       Áp dụng chính sách cho phép/chặn và thông báo             Kết quả phân loại và trạng thái điều hướng tới trang chặn được kiểm chứng trên
+              người dùng.                                               máy quản lý.
+
+   O-04       Bảo vệ quyền riêng tư và khả năng bảo trì.                Không đọc DOM/biểu mẫu; tài liệu hóa dữ liệu, lỗi, quyền, cấu hình phân phối và
+                                                                        trách nhiệm thành phần.
+
+
+ 2.2 Phạm vi
+   Trong phạm vi đồ án                                                          Ngoài bản trích xuất hiện tại / phụ thuộc repo cha
+
+   Manifest V3, service worker, sự kiện tab/navigation, lọc scheme nội          Quản lý tài khoản, ghép cặp thiết bị, đồng bộ chính sách từ cloud.
+   bộ.
+
+   Native Messaging Host, giao thức JSON và thư viện                            Windows service agent-svc, phân loại danh mục và lưu/chia sẻ lịch sử.
+   NamedPipeWrapper trực tiếp.
+
+   Đóng gói extension Chrome/Edge theo script hiện có; cấu hình Native          MSI/bootstrap installer, ghi registry policy/host registration, cập nhật
+   Host mẫu.                                                                    extension ID.
+
+   Đặc tả yêu cầu, luồng Use Case, tiêu chí nghiệm thu và rủi ro tích           agent-ui, nội dung trang chặn, kiểm soát DNS/proxy và chính sách trình
+   hợp.                                                                         duyệt toàn máy.
+ Giới hạn: báo cáo dựa trên mã nguồn và tài liệu trong hai working copy hiện có. Không chạy build, test hoặc kiểm chứng runtime trong lượt
+ này; các tiêu chí runtime ở chương 7 là kế hoạch nghiệm thu, không phải kết quả đã đạt.
+
+
+ 3. VẤN ĐỀ THỰC TẾ VÀ ỨNG DỤNG TƯƠNG TỰ
+ 3.1 Các tình huống thực tế
+   Tình huống                              Rủi ro nếu xử lý chưa đúng                   Yêu cầu thiết kế
+
+   Đổi tab nhanh giữa trang học tập        Có thể phân loại URL của tab cũ hoặc bỏ      Đọc tab active theo tabId/windowId; loại sự kiện không phải top
+   và trang bị chặn                        sót tab mới.                                 frame.
+
+   Ứng dụng web đổi route bằng             Địa chỉ thay đổi mà không có tải trang       Theo dõi webNavigation.onHistoryStateUpdated và kiểm tra
+   History API                             đầy đủ.                                      trùng lặp.
+
+   Mở trang cài đặt/internal như           Gửi URL không thể hoặc không nên phân        Chặn scheme nội bộ trước khi mở Native Messaging port.
+   chrome:// hoặc file://                  loại.
+
+   Host hoặc agent-svc dừng/mất kết        Không có kết quả chính sách hoặc người       Có timeout, trạng thái lỗi quan sát được và chính sách retry có
+   nối                                     dùng thấy trạng thái mơ hồ.                  kiểm soát.
+
+   URL có query hoặc token trong           Log hoặc truyền vượt nhu cầu có thể làm      Chỉ lưu dữ liệu tối thiểu; cân nhắc phân loại bằng host/domain và
+   đường dẫn                               lộ dữ liệu.                                  làm sạch log.
+
+
+
+
+Bản dự thảo học phần - 01/10/2026                                                                                                                Trang 4
+BÁO CÁO PHÂN TÍCH - HAKINET KIDS
+
+
+
+
+ 3.2 Sản phẩm có chức năng gần
+ Bảng dưới đây đối chiếu chức năng theo tài liệu công khai của nhà cung cấp, không xếp hạng và không khẳng định
+ mức bao phủ tương đương giữa nền tảng, gói dịch vụ hay khu vực.
+
+   Sản phẩm                     Cách tiếp cận theo tài liệu công khai                           Điểm cần lưu ý khi so sánh
+
+   Google Family Link [3]       Quản lý bộ lọc web và trải nghiệm Chrome trên tài khoản trẻ     Phụ thuộc tài khoản và mô hình Family Link; không phải
+                                được giám sát.                                                  thành phần cục bộ của Hakinet.
+
+   Microsoft Family Safety      Cho phép/chặn website và lọc tìm kiếm khi dùng Edge với         Tính năng web gắn với Edge/đăng nhập; trang hỗ trợ nêu
+   [4]                          tài khoản phù hợp.                                              giới hạn với trình duyệt khác.
+
+   Bark [5]                     Hỗ trợ lọc website trên một số cấu hình có extension trình      Phạm vi theo thiết bị và gói dịch vụ; cần đối chiếu điều
+                                duyệt và bộ lọc DNS.                                            kiện hỗ trợ hiện hành.
+
+   Hakinet Kids                 Extension báo URL về Native Host, rồi ứng dụng Windows          Tích hợp với agent-svc/installer/UI riêng; cần cài Hakinet
+                                áp dụng quy tắc cục bộ.                                         Kids trên thiết bị được quản lý.
+
+
+ Khoảng trống mà đồ án tập trung giải quyết: mô tả và kiểm chứng đường đi từ tab Chromium đang hoạt động tới quyết định của ứng
+ dụng Windows, bao gồm xử lý lỗi và ranh giới dữ liệu. Không nên tuyên bố Hakinet thay thế toàn bộ các bộ công cụ Family Safety.
+
+
+ 4. KIẾN TRÚC VÀ KIỂM CHỨNG NGUỒN MÃ
+ 4.1 Luồng dữ liệu
+
+ Chromium active tab → service_worker.js → Native Messaging Host com.hakinet.kids.browser → named pipe WEB → agent-svc
+ phân loại → trả kết quả allow/block → agent-ui điều hướng tới trang cảnh báo nếu bị chặn.
+
+
+   Thành phần              Trách nhiệm                                                          Vị trí
+
+   Extension MV3           Lắng nghe tab, lọc scheme nội bộ, gửi                                Bản tách: module/hakiextendsion/manifest.json,
+                           URL/title/tab/window/browser/timestamp.                              service_worker.js
+
+   Native Host             Kiểm tra type/url, nhận JSON qua stdio, chuyển URL thành IPC         Bản tách: module/hakiextendsion/native-host/Program.cs
+                           WEB và chờ phản hồi.
+
+   NamedPipeWrapp          Client named pipe và cấu trúc IPC dùng trực tiếp bởi Native Host.    Bản tách: NamedPipeWrapper/
+   er
+
+   agent-svc               Phân giải domain, áp dụng quy tắc, trả trạng thái cho Host.          Repo cha: agent-svc/app/IpcServer.cs
+
+   Installer / agent-ui    Phân phối và đăng ký Native Host; đưa browser tới trang chặn khi     Repo cha: installer-bootstrap/Program.cs;
+                           cần.                                                                 agent-ui/app/BrowserForceNavigator.cs
+
+
+ 4.2 Kết quả đối chiếu bản trích xuất
+   Phạm vi so sánh                              Kết quả
+
+   module/hakiextendsion/                       15 tệp tracked; đủ cùng danh sách với repo HakinetKid_Window; SHA-256 từng tệp khớp.
+
+   NamedPipeWrapper/                            16 tệp tracked; đủ cùng danh sách với repo HakinetKid_Window; SHA-256 từng tệp khớp.
+
+   Hai thư mục trong phạm vi                    31/31 tệp khớp byte; 0 thiếu, 0 thừa, 0 khác hash.
+
+   Toàn bộ 35 tệp tracked ở repo tách           33 tệp khớp theo cùng đường dẫn; README.md và .gitignore là hai ngoại lệ được điều chỉnh.
+
+   Phương pháp                                  So sánh git tracked paths và SHA-256 giữa C:\Dev\Hakinet_Extendsion với
+                                                C:\Dev\HakinetKid_Window; chỉ kiểm chứng tĩnh.
+
+
+
+
+Bản dự thảo học phần - 01/10/2026                                                                                                              Trang 5
+BÁO CÁO PHÂN TÍCH - HAKINET KIDS
+
+
+
+
+ 5. TÁC NHÂN VÀ YÊU CẦU HỆ THỐNG
+ 5.1 Tác nhân
+   Tác nhân                                  Vai trò và nhu cầu
+
+   Phụ huynh / quản trị viên                 Cài đặt sản phẩm, thiết lập quy tắc web và quản lý thiết bị.
+
+   Người dùng thiết bị được quản lý          Duyệt web; nhận kết quả cho phép hoặc trang cảnh báo khi URL bị chặn.
+
+   Trình duyệt Chromium                      Phát sự kiện tab/navigation và cung cấp URL tab active cho extension.
+
+   Windows Installer                         Cài extension assets và Native Host; đăng ký host/extension origin.
+
+   agent-svc                                 Nhận URL qua IPC, phân loại domain và áp dụng policy.
+
+   agent-ui                                  Đưa cửa sổ trình duyệt hiện tại tới trang cảnh báo cục bộ khi có lệnh chặn.
+
+
+ 5.2 Yêu cầu chức năng
+   Mã           Yêu cầu                                                                                     Trạng thái theo nguồn mã
+
+   FR-01        Phát hiện tab active ở chuyển tab, cập nhật URL, thay tab, đổi focus cửa sổ,                Có trong service_worker.js; cần nghiệm thu
+                commit/history navigation và lúc khởi động/cài extension.                                   runtime.
+
+   FR-02        Bỏ qua URL nội bộ như chrome://, edge://, about:, file://, extension pages và               Có trong bản trích xuất; agent-svc lọc bổ sung
+                DevTools.                                                                                   một số scheme.
+
+   FR-03        Gửi thông điệp activeTab gồm URL và metadata tab tối thiểu qua Native Messaging.            Có trong service_worker.js.
+
+   FR-04        Native Host xác thực type/url, gửi IPC WEB qua pipe hkn-agent-ipc-name và trả kết           Có trong Program.cs và NamedPipeWrapper.
+                quả/lỗi.
+
+   FR-05        Phân giải domain, áp dụng quy tắc và trả quyết định.                                        Nằm ở agent-svc trong repo cha.
+
+   FR-06        Điều hướng trình duyệt tới block page khi bị chặn.                                          Nằm ở agent-ui trong repo cha.
+
+   FR-07        Đăng ký Native Host với browser và cho phép đúng extension origin.                          Nằm trong installer/service của repo cha; phải
+                                                                                                            khớp ID phát hành.
+
+   FR-08        Báo lỗi rõ khi pipe/host không sẵn sàng và thử gửi lại có kiểm soát.                        Có phản hồi lỗi/timeout; chính sách retry cần
+                                                                                                            được đặc tả và xác nhận.
+
+
+ 5.3 Yêu cầu phi chức năng
+   Mã                          Yêu cầu phi chức năng                                                    Chỉ số hoặc bằng chứng
+
+   NFR-01 Quyền riêng          Chỉ xử lý dữ liệu tab cần cho chính sách; không đọc DOM, mật             Quyền manifest; payload thực tế; log/redaction;
+   tư                          khẩu, form, phím hoặc file.                                              nội dung công bố.
+
+   NFR-02 Bảo mật              Chỉ nhận host name và extension origin được cho phép; validate           Kiểm tra registry manifest, allowed_origins, ACL
+                               type/url và bảo vệ pipe.                                                 và lỗi dữ liệu không hợp lệ.
+
+   NFR-03 Tin cậy              Không âm thầm coi lỗi kết nối là quyết định cho phép; có                 Tình huống host/service dừng, phản hồi trễ và
+                               timeout/trạng thái quan sát được.                                        phục hồi.
+
+   NFR-04 Hiệu năng            Không gây đứng giao diện trình duyệt; không gửi lặp URL vô ích.          Đo độ trễ event-to-response và tỷ lệ gửi trùng trên
+                                                                                                        cấu hình thử.
+
+   NFR-05 Tương thích          Hỗ trợ phiên bản browser được installer phân phối và đăng ký đúng        Ma trận phiên bản Chrome/Edge/Cốc Cốc và kiểm
+                               ID.                                                                      tra gói cài.
+
+   NFR-06 Bảo trì              Giảm lệch giữa bản extension trong repo tách và bản tích hợp ở repo      Quy trình đồng bộ hoặc kiểm tra hash/commit
+                               cha.                                                                     nguồn khi phát hành.
+
+
+
+
+Bản dự thảo học phần - 01/10/2026                                                                                                                 Trang 6
+BÁO CÁO PHÂN TÍCH - HAKINET KIDS
+
+
+
+
+ 6. SƠ ĐỒ USE CASE TỔNG THỂ
+ Biên hệ thống trong sơ đồ là luồng tích hợp theo dõi web, gồm extension/Native Host và các thành phần Hakinet
+ Kids phối hợp. Màu xanh lục nhạt đánh dấu các Use Case có mã nguồn trong bản trích xuất; màu xám đánh dấu
+ phần ứng dụng cha.
+
+
+                               Tích hợp theo dõi web Hakinet Kids
+
+
+
+                                                                 Cấu hình quy tắc an toàn web
+
+     Phụ huynh / quản trị
+
+
+
+                                                              Cài tiện ích và đăng ký Native Host
+
+                                                                                                                                       Windows Installer
+
+
+
+                                                              Theo dõi URL tab đang hoạt động
+
+
+
+
+                                                                                                                                          Chromium
+                                                               Gửi URL qua Native Messaging
+
+
+
+
+                                                               Chuyển tiếp URL tới agent-svc
+
+
+
+
+                                                                                                                                             agent-svc
+                                                                Phân loại tên miền, trả kết quả
+
+
+         Người dùng
+
+
+                                                               Cho phép hoặc chặn theo quy tắc
+
+
+
+
+                                                                Mở trang cảnh báo khi bị chặn                                                agent-ui
+
+
+
+                                    Có trong bản trích xuất                         Tích hợp ở ứng dụng cha
+ Quan hệ include biểu diễn các bước cần thiết để chuyển URL tới quyết định. Use Case mở trang cảnh báo chỉ xảy ra khi kết quả phân loại là
+ chặn. Sơ đồ là góc nhìn tổng thể; ranh giới triển khai được chỉ rõ ở chương 4.
+
+
+   Use Case                                     Tác nhân chính                        Kết quả
+
+   UC-01 Cài đặt và đăng ký                     Windows Installer                     Extension và Native Host có cấu hình origin phù hợp.
+
+   UC-02 Quản lý quy tắc web                    Phụ huynh / quản trị                  Thiết bị có policy được áp dụng bởi agent-svc.
+
+   UC-03 Theo dõi và gửi URL tab                Người dùng, Chromium                  URL trackable được gửi tới Native Host.
+
+   UC-04 Chuyển tiếp và phân loại               Native Host, agent-svc                Host nhận kết quả allow/block hoặc lỗi.
+
+   UC-05 Mở trang cảnh báo                      agent-ui                              Tab hiện tại tới trang chặn cục bộ khi cần.
+
+
+
+
+Bản dự thảo học phần - 01/10/2026                                                                                                                 Trang 7
+BÁO CÁO PHÂN TÍCH - HAKINET KIDS
+
+
+
+
+ 7. ĐẶC TẢ LUỒNG VÀ KẾ HOẠCH NGHIỆM THU
+ 7.1 UC-03: Theo dõi và gửi URL tab
+   Mục                              Mô tả
+
+   Tác nhân                         Người dùng thao tác trình duyệt; Chromium phát sự kiện cho service worker.
+
+   Tiền điều kiện                   Extension đã cài và Native Messaging Host đã đăng ký; cửa sổ Chromium có tab active.
+
+   Luồng chính                      Chuyển tab/điều hướng → lấy tab active → lọc scheme nội bộ → bỏ URL trùng theo tab → postMessage activeTab.
+
+   Ngoại lệ                         Thiếu URL, URL không theo dõi được hoặc không tạo được native port: bỏ qua và ghi cảnh báo kỹ thuật.
+
+   Hậu điều kiện                    Host nhận URL cùng title, tabId, windowId, browser và timestamp; extension không đọc nội dung trang.
+
+
+ 7.2 UC-04: Chuyển tiếp và phân loại
+ Native Host chỉ chấp nhận type=activeTab và URL không rỗng. Host gửi IPC_CODE_REQUEST.WEB, đặt
+ clientMessage là URL và gắn correlationId. Mã nguồn đặt giới hạn chờ kết nối pipe là 3 giây và phản hồi IPC là 5
+ giây; đây là cấu hình trong code, chưa phải số đo end-to-end. agent-svc tách host/domain, áp dụng quy tắc và gửi
+ phản hồi; Host ánh xạ serverCode=1 thành Blocked=true.
+
+ 7.3 UC-05: Mở trang cảnh báo
+ Khi agent-svc xác định cần chặn, phần giao diện ở repo cha sở hữu phiên trình duyệt và dùng
+ BrowserForceNavigator để mở block page trong tab hiện tại. Vì vậy tiêu chí hoàn tất phải kiểm tra tài liệu block đã
+ commit, tiêu đề/trang hiển thị và trạng thái browser sau điều hướng; URL còn nằm trong thanh địa chỉ tự nó không
+ chứng minh đã chặn thành công.
+
+ 7.4 Ma trận nghiệm thu đề xuất
+   Nhóm                    Ca nghiệm thu                                                          Bằng chứng cần lưu
+
+   Sự kiện                 Chuyển tab; URL mới; redirect; tab replace; đổi focus; SPA history     TabId/URL event log đã làm sạch dữ liệu nhạy cảm;
+                           update; startup.                                                       không dùng title làm nguồn chuẩn.
+
+   Lọc                     chrome://, edge://, about:, file://, extension URL và DevTools không   Không có activeTab IPC tương ứng; trang HTTPS
+                           được gửi.                                                              hợp lệ vẫn được gửi.
+
+   Native Host             Host chưa đăng ký, service dừng, pipe timeout, response timeout và     Mã lỗi, giới hạn thời gian và khả năng phục hồi sau
+                           thông điệp sai type.                                                   khi dịch vụ hoạt động lại.
+
+   Policy                  Một domain cho phép và một domain bị chặn; xác minh trang block        Kết quả phân loại, phản hồi IPC, tiêu đề block page
+                           cùng trạng thái thực.                                                  và địa chỉ trang đã commit.
+
+   Phân phối               Cài/nâng cấp/gỡ; kiểm tra Chrome/Edge origin và extension ID phát      Manifest cài đặt, registry host, file đã cài và phiên
+                           hành.                                                                  bản browser.
+
+
+
+
+Bản dự thảo học phần - 01/10/2026                                                                                                              Trang 8
+BÁO CÁO PHÂN TÍCH - HAKINET KIDS
+
+
+
+
+ 8. RỦI RO, GIẢ ĐỊNH VÀ HƯỚNG PHÁT TRIỂN
+   Mã          Rủi ro / giả định                        Ảnh hưởng                               Hướng xử lý
+
+   R-01        service_worker ghi URL vào               Nếu không có native port hoặc gửi       Thử tình huống host mất kết nối; chỉ cập nhật cache
+               lastSentUrlByTab trước khi xác nhận      lỗi, cùng URL có thể bị deduplicate ở   sau send thành công hoặc cho retry có giới hạn.
+               post thành công.                         sự kiện kế tiếp.
+
+   R-02        Bản tách và bản extension trong repo     Sửa một bên có thể không tới            Chọn một nguồn chuẩn hoặc thêm bước đối chiếu
+               ứng dụng cha là hai bản sao riêng.       MSI/release hoặc tạo hash khác.         version/hash trước phát hành.
+
+   R-03        Native Host origin phụ thuộc extension   Sai allowed_origins làm                 Quản lý ID phát hành tập trung; kiểm tra manifest và
+               ID ở store/dev build.                    runtime.connectNative thất bại.         registry trên máy cài mới.
+
+   R-04        Mã nguồn chứng minh được luồng gọi       Có thể còn lỗi quyền, ACL, timeout      Thực hiện ma trận ở chương 7 trên phiên bản browser
+               nhưng chưa chứng minh chất lượng         hoặc điều hướng giao diện.              và installer mục tiêu.
+               runtime.
+
+   R-05        URL có thể mang tham số truy vấn         Telemetry hoặc log có thể lưu dữ liệu   Giới hạn retention, ẩn query/fragment trong log, xác
+               nhạy cảm.                                vượt mục đích.                          định chính sách dữ liệu và thông báo người quản lý.
+
+
+ 8.1 Giả định thiết kế
+ • Thiết bị Windows đã cài Hakinet Kids desktop app; extension không hoạt động như sản phẩm độc lập.
+
+ • Native Messaging Host chỉ cho phép extension origin hợp lệ; agent-svc có trách nhiệm cuối cùng về phân loại và
+     policy.
+ • Dữ liệu tab được xử lý cho mục đích an toàn web trên thiết bị quản lý; yêu cầu lưu trữ và đồng bộ phải được xác
+     định riêng.
+
+ 8.2 Hướng phát triển
+ Sau khi chốt yêu cầu, nên triển khai kiểm tra tích hợp cho vòng đời kết nối Host/pipe, đo độ trễ, xử lý
+ retry/idempotency, giảm dữ liệu URL nhạy cảm trong log, tự động đối chiếu bản source giữa repo tách và repo
+ chính, và nghiệm thu điều hướng block page trên từng browser được phân phối. Mỗi thay đổi cần được kiểm tra
+ đúng artifact installer cuối cùng, không chỉ ở extension unpacked.
+
+ 9. KẾT LUẬN
+ Tiện ích Hakinet Kids đảm nhiệm việc nhận biết URL của tab Chromium đang hoạt động và chuyển URL tới ứng
+ dụng Windows thông qua Native Messaging và named pipe. Phần được trích xuất hiện tại đầy đủ cho phạm vi
+ extension + Native Host + NamedPipeWrapper: 31 tệp thuộc hai thư mục này khớp SHA-256 với repo
+ HakinetKid_Window; README.md và .gitignore được điều chỉnh riêng cho repo tách.
+
+ Toàn bộ chức năng Hakinet Kids không nằm trong repo trích xuất. agent-svc chịu trách nhiệm phân loại và quyết
+ định; installer đăng ký host và phân phối tài nguyên; agent-ui chịu trách nhiệm điều hướng tới block page. Do đó,
+ kết quả tiếp theo của đồ án cần làm rõ hợp đồng giữa các thành phần và kiểm chứng runtime end-to-end, nhất là
+ mất kết nối, ID extension, độ trễ và xác minh trang chặn đã hiển thị thật.
+
+ Đề cương này có thể dùng làm bản nộp nền sau khi điền thông tin sinh viên và đối chiếu yêu cầu hình thức riêng của học phần. Mọi
+ kết quả chạy thử trong tương lai cần được ghi thành bằng chứng nghiệm thu riêng.
+
+
+
+
+Bản dự thảo học phần - 01/10/2026                                                                                                           Trang 9
+BÁO CÁO PHÂN TÍCH - HAKINET KIDS
+
+
+
+
+ TÀI LIỆU THAM KHẢO
+ [1] SoICT, Đại học Bách khoa Hà Nội. Template và quy cách đóng quyển đồ án tốt nghiệp, định hướng ứng dụng (tiếng Việt). [Trang nguồn]
+ [2] SoICT, Đại học Bách khoa Hà Nội. Biểu mẫu và quy định dành cho sinh viên. [Trang nguồn]
+ [3] Google Family Link Help. Manage your child's browsing on Chrome. [Trang nguồn]
+ [4] Microsoft Support. Filter websites and searches using Microsoft Family Safety. [Trang nguồn]
+ [5] Bark Support. FAQ: Web filtering. [Trang nguồn]
+ [6] Chrome for Developers. Native messaging. [Trang nguồn]
+ [7] Chrome for Developers. chrome.tabs API. [Trang nguồn]
+ [8] Chrome for Developers. chrome.webNavigation API. [Trang nguồn]
+ [9] Hakinet Kids source tree, snapshot 01/10/2026: module/hakiextendsion/README.md, manifest.json, service_worker.js,
+ native-host/Program.cs; NamedPipeWrapper/; agent-svc/app/IpcServer.cs; installer-bootstrap/Program.cs;
+ agent-ui/app/BrowserForceNavigator.cs. Đối chiếu hash do báo cáo thực hiện.
+
+ Các trang web tham khảo được truy cập ngày 01/10/2026. Đặc tính sản phẩm có thể thay đổi theo phiên bản, tài khoản, nền tảng và khu vực.
+
+
+
+
+Bản dự thảo học phần - 01/10/2026                                                                                                    Trang 10
+
