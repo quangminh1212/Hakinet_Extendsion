@@ -94,59 +94,42 @@ và mục~\ref{subsection:2.2.4} gom các use case thành bảng chức năng đ
 
 \subsection{Biểu đồ use case tổng quát}
 \label{subsection:2.2.1}
+Ký pháp các biểu đồ use case và hoạt động trong phần này theo UML 2.5.1 của OMG, đối chiếu ISO/IEC 19505-2:2012.\footnote{Đặc tả \href{https://www.omg.org/spec/UML/2.5.1}{OMG UML 2.5.1}; chuẩn quốc tế \href{https://www.iso.org/standard/52854.html}{ISO/IEC 19505-2:2012}.}
 
-Hình~\ref{fig:2.1} là biểu đồ use case tổng quát của extension. Khung nét liền ở giữa là
-phần do extension đảm nhiệm; khung nét đứt phía dưới là phần do ứng dụng Hakinet đảm nhiệm.
-Hai tác nhân của phần extension đứng ngoài khung nét liền: người dùng ở bên trái và trình
-duyệt Chromium ở bên phải. Hakinet được vẽ như một tác nhân phụ nằm trong khung nét đứt vì
-tuy nằm trên cùng một máy nhưng lại nằm ngoài mã nguồn của extension. Bốn use case nằm giữa
-khung nét liền được biểu diễn theo quan hệ include lồng nhau: use case ``Ghi nhận tab đang
-mở'' bao hàm use case ``Lọc URL nội bộ trình duyệt'', ``Khử URL trùng lặp'' và ``Gửi URL
-tới Native Host''; use case ``Giữ kết nối Native Host'' gắn với use case ``Gửi URL tới
-Native Host'' vì chỉ khi cổng kết nối còn mở thì lệnh gửi mới đi được. Use case ``Phân loại
-tên miền'' do Hakinet thực hiện, nhận dữ liệu URL từ use case ``Gửi URL tới Native Host''
-và là bước vào của use case ``Áp quy tắc an toàn web và chặn trang''. Việc vẽ use case
-``Ghi nhận tab đang mở'' bao hàm use case ``Gửi URL tới Native Host'' là cách nói ngắn gọn
-của chuỗi bốn bước: use case thứ ba được gọi từ use case thứ hai, tới lượt nó gọi use case
-thứ tư.
+
+Hình~\ref{fig:2.1} là biểu đồ use case tổng quát của extension. Hình chữ nhật ghi \textquotedblleft Extension\textquotedblright\ xác định biên của chủ thể đang xét; người dùng, trình duyệt Chromium và Native Host/Hakinet là các tác nhân nằm ngoài biên. UC01 bao hàm UC02, UC03 và UC04; UC04 bao hàm UC07 để bảo đảm có kết nối Native Host khi gửi URL. Quan hệ \texttt{include} biểu diễn hành vi bắt buộc được dùng lại, không biểu diễn thứ tự thực thi. UC05 và UC06 thuộc Hakinet nên nằm ngoài biên extension; phần này chỉ nhắc chúng để giải thích hệ thống nhận dữ liệu sau khi extension gửi URL. Bảng~\ref{table:2.2} tóm tắt vai trò của ba tác nhân và các use case mà mỗi tác nhân tương tác.
 
 \begin{figure}[H]
 \centering
-\begin{tikzpicture}[x=0.80cm,y=0.70cm,
-  uc/.style={draw,ellipse,align=center,inner sep=2pt,minimum height=0.84cm,text width=3.55cm,font=\small},
-  ucapp/.style={uc,dashed},
-  actor/.style={align=center,font=\small},
-  rel/.style={-{Latex[length=1.8mm]},semithick},
+\begin{tikzpicture}[scale=0.80,transform shape,
+  uc/.style={draw,ellipse,align=center,inner sep=2pt,minimum height=0.92cm,text width=3.9cm,font=\small},
+  ucsmall/.style={draw,ellipse,align=center,inner sep=2pt,minimum height=0.92cm,text width=2.7cm,font=\scriptsize},
+  actorlabel/.style={align=center,font=\scriptsize,text width=2.6cm},
+  dep/.style={-{Triangle[open,length=2.0mm,width=1.8mm]},dashed,thick},
   assoc/.style={semithick}
 ]
-\node[uc] (uc1) at (0,8.0) {Ghi nhận tab\\đang mở};
-\node[uc] (uc2) at (0,6.0) {Lọc URL nội bộ\\trình duyệt};
-\node[uc] (uc3) at (0,4.0) {Khử URL\\trùng lặp};
-\node[uc] (uc4) at (0,2.0) {Gửi URL tới\\Native Host};
-\node[uc] (uc7) at (0,0.0) {Giữ kết nối\\Native Host};
-\node[ucapp] (uc5) at (0,-4.0) {Phân loại\\tên miền};
-\node[ucapp] (uc6) at (0,-6.0) {Áp quy tắc an toàn\\web và chặn trang};
+\draw[thick] (-6.7,0.45) rectangle (6.7,9.15);
+\node[font=\bfseries\small,fill=white,inner sep=2pt,anchor=north west] at (-6.45,9.12) {Extension};
+\node[uc] (uc1) at (0,8.05) {UC01\\Ghi nhận tab đang mở};
+\node[ucsmall] (uc2) at (-4.4,5.0) {UC02\\Lọc URL nội bộ trình duyệt};
+\node[ucsmall] (uc3) at (0,5.0) {UC03\\Khử URL trùng lặp};
+\node[ucsmall] (uc4) at (4.4,5.0) {UC04\\Gửi URL tới Native Host};
+\node[ucsmall] (uc7) at (4.4,1.8) {UC07\\Giữ kết nối Native Host};
 
-\begin{scope}[on background layer]
-  \node[draw,rounded corners,fit=(uc1)(uc2)(uc3)(uc4)(uc7),inner sep=16pt] (ext) {};
-  \node[font=\bfseries\small,fill=white,inner sep=1pt,anchor=south] at ([yshift=4pt]ext.north) {Extension};
-  \node[draw,dashed,rounded corners,fit=(uc5)(uc6),inner sep=10pt] (app) {};
-  \node[font=\bfseries\small,fill=white,inner sep=1pt,anchor=north] at ([yshift=-4pt]app.south) {Ứng dụng Hakinet};
-\end{scope}
+\pic at (-7.9,8.05) {uml actor};
+\node[actorlabel] at (-7.9,6.86) {Người dùng};
+\pic at (7.9,8.05) {uml actor};
+\node[actorlabel] at (7.9,6.86) {Trình duyệt\\Chromium};
+\pic at (7.9,5.0) {uml actor};
+\node[actorlabel] at (7.9,3.80) {Native Host\\Hakinet};
 
-\node[actor] (user) at (-6.30,5.00) {\textbf{Người dùng}\\(tác nhân chính)};
-\node[actor] (br) at (8.70,6.00) {\textbf{Trình duyệt}\\\textbf{Chromium}\\(tác nhân phụ)};
-\node[actor] (hk) at (-6.00,-5.30) {\textbf{Hakinet}\\(tác nhân phụ)};
-
-\draw[assoc] (user.east) -- ++(0.75,0) |- (uc1.west);
-\draw[assoc] (br.west) -- ++(-0.75,0) |- (uc1.east);
-\draw[rel] (uc1) -- node[right,font=\scriptsize,fill=white,inner sep=1pt] {\texttt{<<include>>}} (uc2);
-\draw[rel] (uc2) -- node[right,font=\scriptsize,fill=white,inner sep=1pt] {\texttt{<<include>>}} (uc3);
-\draw[rel] (uc3) -- node[right,font=\scriptsize,fill=white,inner sep=1pt] {\texttt{<<include>>}} (uc4);
-\draw[rel] (uc4) -- node[right,font=\scriptsize,fill=white,inner sep=1pt] {cần kết nối} (uc7);
-\draw[rel] (uc4.east) -- (5.0,2.0) -- (5.0,-4.0) -- node[right,font=\scriptsize,pos=0.56,fill=white,inner sep=1pt] {dữ liệu URL} (uc5.east);
-\draw[rel] (uc5) -- (uc6);
-\draw[assoc] (hk.east) -- ++(0.90,0) |- (uc6.west);
+\draw[assoc] (-7.66,8.11) -- (uc1.west);
+\draw[assoc] (7.66,8.11) -- (uc1.east);
+\draw[assoc] (7.66,5.06) -- (uc4.east);
+\draw[dep] (uc1.south west) to[out=-130,in=90] node[pos=0.53,above,sloped,fill=white,inner sep=1pt,font=\scriptsize] {$\ll$include$\gg$} (uc2.north);
+\draw[dep] (uc1.south) -- node[right,fill=white,inner sep=1pt,font=\scriptsize] {$\ll$include$\gg$} (uc3.north);
+\draw[dep] (uc1.south east) to[out=-50,in=90] node[pos=0.53,above,sloped,fill=white,inner sep=1pt,font=\scriptsize] {$\ll$include$\gg$} (uc4.north);
+\draw[dep] (uc4.south) -- node[right,fill=white,inner sep=1pt,font=\scriptsize] {$\ll$include$\gg$} (uc7.north);
 \end{tikzpicture}
 \caption{Biểu đồ use case tổng quát của extension hỗ trợ Hakinet đo thời gian dùng web}
 \label{fig:2.1}
@@ -194,47 +177,45 @@ mục~\ref{subsection:2.2.2} và khi đặc tả ở phần~\ref{section:2.3}.
 \subsubsection{Phân rã use case ``Ghi nhận tab đang mở''}
 \label{subsubsection:2.2.2.1}
 
-UC01 là use case trung tâm của extension, nhưng nó không phải một hành động đơn lẻ mà là
-một chuỗi quyết định. Hình~\ref{fig:2.2} phân rã UC01 thành bốn use case con tương ứng với
-bốn quyết định mà extension phải làm.
+UC01 là use case trung tâm của extension. Hình~\ref{fig:2.2} phân rã UC01 thành bốn hành vi được bao hàm: UC02, UC03, UC04 và UC07. Quan hệ include chỉ ra phần hành vi bắt buộc được dùng lại; thứ tự và điều kiện chạy được mô tả trong luồng nghiệp vụ dưới đây và Hình~\ref{fig:2.4}.
 
 \begin{figure}[H]
 \centering
-\begin{tikzpicture}[scale=0.72,transform shape,
-  uc/.style={draw,ellipse,align=center,inner sep=2pt,text width=3.7cm,minimum height=0.9cm,font=\small},
-  actor/.style={align=center,font=\small},
-  rel/.style={-{Latex[length=1.8mm]},semithick},
+\begin{tikzpicture}[scale=0.80,transform shape,
+  uc/.style={draw,ellipse,align=center,inner sep=2pt,minimum height=0.92cm,text width=3.9cm,font=\small},
+  ucsmall/.style={draw,ellipse,align=center,inner sep=2pt,minimum height=0.92cm,text width=2.7cm,font=\scriptsize},
+  actorlabel/.style={align=center,font=\scriptsize,text width=2.6cm},
+  dep/.style={-{Triangle[open,length=2.0mm,width=1.8mm]},dashed,thick},
   assoc/.style={semithick}
 ]
-\node[uc] (p1) at (0,9.40) {Ghi nhận tab\\đang mở};
-\node[uc] (p2) at (0,7.20) {Lọc URL nội bộ\\trình duyệt};
-\node[uc] (p3) at (0,5.30) {Khử URL\\trùng lặp};
-\node[uc] (p4) at (0,3.40) {Gửi URL tới\\Native Host};
-\node[uc] (p5) at (0,1.50) {Giữ kết nối\\Native Host};
+\draw[thick] (-6.7,0.45) rectangle (6.7,9.15);
+\node[font=\bfseries\small,fill=white,inner sep=2pt,anchor=north west] at (-6.45,9.12) {Extension};
+\node[uc] (p1) at (0,8.05) {UC01\\Ghi nhận tab đang mở};
+\node[ucsmall] (p2) at (-4.4,5.0) {UC02\\Lọc URL nội bộ trình duyệt};
+\node[ucsmall] (p3) at (0,5.0) {UC03\\Khử URL trùng lặp};
+\node[ucsmall] (p4) at (4.4,5.0) {UC04\\Gửi URL tới Native Host};
+\node[ucsmall] (p5) at (4.4,1.8) {UC07\\Giữ kết nối Native Host};
 
-\begin{scope}[on background layer]
-  \node[draw,dashed,rounded corners,fit=(p1),inner sep=12pt] (high) {};
-  \node[font=\bfseries\small,fill=white,inner sep=1pt,anchor=south] at ([yshift=4pt]high.north) {Use case mức cao};
-  \node[draw,dashed,rounded corners,fit=(p2)(p3)(p4)(p5),inner sep=14pt] (box) {};
-  \node[font=\bfseries\scriptsize,fill=white,inner sep=1pt,anchor=west] at (-2.35,8.18) {Phân rã UC01};
-\end{scope}
+\pic at (-7.9,8.05) {uml actor};
+\node[actorlabel] at (-7.9,6.86) {Người dùng};
+\pic at (7.9,8.05) {uml actor};
+\node[actorlabel] at (7.9,6.86) {Trình duyệt\\Chromium};
+\pic at (7.9,5.0) {uml actor};
+\node[actorlabel] at (7.9,3.80) {Native Host\\Hakinet};
 
-\node[actor] (user) at (-6.20,5.10) {\textbf{Người dùng}};
-\node[actor] (br)   at (6.20,7.20)  {\textbf{Trình duyệt}\\\textbf{Chromium}};
-\node[actor] (hk)   at (6.20,3.40)  {\textbf{Native Host}\\\textbf{+ Hakinet}};
-
-\draw[assoc] (user.east) -- ++(0.80,0) |- (p1.west);
-\draw[assoc] (br.west) -- ++(-0.80,0) |- (p1.east);
-\draw[rel] (p2) -- node[right,font=\scriptsize,align=left]{nếu URL hợp lệ} (p3);
-\draw[rel] (p3) -- node[right,font=\scriptsize,align=left]{nếu URL chưa\\gửi trên tab này} (p4);
-\draw[rel] (p5.east) to[bend left=28] node[right,font=\scriptsize,align=left]{cổng kết nối\\đang mở} (p4.east);
-\draw[assoc] (p4.east) -- ++(0.80,0) |- (hk.west);
+\draw[assoc] (-7.66,8.11) -- (p1.west);
+\draw[assoc] (7.66,8.11) -- (p1.east);
+\draw[assoc] (7.66,5.06) -- (p4.east);
+\draw[dep] (p1.south west) to[out=-130,in=90] node[pos=0.53,above,sloped,fill=white,inner sep=1pt,font=\scriptsize] {$\ll$include$\gg$} (p2.north);
+\draw[dep] (p1.south) -- node[right,fill=white,inner sep=1pt,font=\scriptsize] {$\ll$include$\gg$} (p3.north);
+\draw[dep] (p1.south east) to[out=-50,in=90] node[pos=0.53,above,sloped,fill=white,inner sep=1pt,font=\scriptsize] {$\ll$include$\gg$} (p4.north);
+\draw[dep] (p4.south) -- node[right,fill=white,inner sep=1pt,font=\scriptsize] {$\ll$include$\gg$} (p5.north);
 \end{tikzpicture}
-\caption{Biểu đồ use case phân rã của UC01 ``Ghi nhận tab đang mở''}
+\caption{Biểu đồ use case phân rã của UC01 \textquotedblleft Ghi nhận tab đang mở\textquotedblright}
 \label{fig:2.2}
 \end{figure}
 
-Bốn use case con trong Hình~\ref{fig:2.2} có quan hệ phụ thuộc lẫn nhau theo thứ tự. UC02
+Quan hệ include trong Hình~\ref{fig:2.2} không mã hóa thứ tự thực thi. Luồng dưới đây giải thích trình tự nghiệp vụ.
 \textit{Lọc URL nội bộ trình duyệt} chạy trước và là điều kiện để UC03 chạy: nếu URL rỗng
 hoặc thuộc một trong các scheme \texttt{chrome://}, \texttt{edge://}, \texttt{about:},
 \texttt{file://}, \texttt{chrome-extension://}, \texttt{extension://},
@@ -250,37 +231,34 @@ việc gửi thất bại, đồng thời giới hạn thời gian chờ để e
 \subsubsection{Phân rã use case ``Khử URL trùng lặp''}
 \label{subsubsection:2.2.2.2}
 
-UC03 là use case được nhắc tới nhiều nhất khi đọc mã nguồn, vì nó quyết định danh sách URL
-mà Hakinet nhận được. Hình~\ref{fig:2.3} phân rã UC03 thành ba use case con.
+UC03 là use case được nhắc tới nhiều nhất khi đọc mã nguồn, vì nó quyết định danh sách URL mà Hakinet nhận được. Hình~\ref{fig:2.3} cho thấy UC03 bao hàm thao tác tra bảng ghi nhớ (UC08), được mở rộng bằng thao tác ghi nhớ URL vừa gửi (UC09) khi URL chưa có trong bảng. UC10 là use case riêng do sự kiện đóng hoặc thay thế tab kích hoạt.
 
 \begin{figure}[H]
 \centering
-\begin{tikzpicture}[scale=0.92,transform shape,
-  uc/.style={draw,ellipse,align=center,inner sep=2pt,text width=3.4cm,minimum height=0.9cm,font=\small},
-  actor/.style={align=center,font=\small}
+\begin{tikzpicture}[scale=0.82,transform shape,
+  uc/.style={draw,ellipse,align=center,inner sep=2pt,text width=4.0cm,minimum height=0.92cm,font=\small},
+  actorlabel/.style={align=center,font=\scriptsize,text width=2.4cm},
+  dep/.style={-{Triangle[open,length=2.0mm,width=1.8mm]},dashed,thick},
+  assoc/.style={semithick}
 ]
-\node[uc] (c0) at (0,7.8) {Khử URL\\trùng lặp};
-\node[uc] (c1) at (0,5.35) {Tra bảng ghi nhớ\\URL của tab};
-\node[uc] (c2) at (0,2.90) {Ghi nhớ URL\\vừa gửi};
-\node[uc] (c3) at (0,0.45) {Xóa ghi nhớ khi tab\\đóng hoặc bị replace};
+\draw[thick] (-6.4,0.25) rectangle (6.4,9.0);
+\node[font=\bfseries\small,fill=white,inner sep=2pt,anchor=north west] at (-5.45,8.97) {Extension};
+\node[uc] (c0) at (0,7.9) {UC03\\Khử URL trùng lặp};
+\node[uc] (c1) at (-3.2,4.9) {UC08\\Tra bảng ghi nhớ URL của tab};
+\node[uc] (c2) at (3.2,4.9) {UC09\\Ghi nhớ URL vừa gửi};
+\node[uc] (c3) at (0,1.45) {UC10\\Xóa ghi nhớ khi tab đóng hoặc bị replace};
 
-\begin{scope}[on background layer]
-\node[draw,dashed,rounded corners,fit=(c1)(c2)(c3),inner sep=17pt] (box03) {};
-\node[font=\bfseries\small,fill=white,inner sep=1pt,anchor=south] at ([yshift=4pt]box03.north) {Phân rã UC03};
-\end{scope}
-
-\node[actor] (br) at (6.1,0.45) {\textbf{Trình duyệt}\\\textbf{Chromium}};
-\draw (br) -- (c3);
-\draw (c0.east) .. controls (2.05,7.8) and (2.05,2.90) ..
-  node[right,font=\scriptsize,pos=0.58] {$\ll$include$\gg$} (c2.east);
-\draw (c1) -- node[right,font=\scriptsize,align=left]{nếu URL chưa có\\trong bảng ghi nhớ} (c2);
-\draw (c2) -- (c3);
+\pic at (7.4,1.45) {uml actor};
+\node[actorlabel] at (7.4,0.28) {Trình duyệt\\Chromium};
+\draw[assoc] (7.16,1.51) -- (c3.east);
+\draw[dep] (c0.south west) to[out=-150,in=90] node[pos=0.55,above,sloped,fill=white,inner sep=1pt,font=\scriptsize] {$\ll$include$\gg$} (c1.north);
+\draw[dep] (c2.north west) to[out=130,in=-35] node[pos=0.48,right,fill=white,inner sep=1pt,font=\scriptsize] {$\ll$extend$\gg$} node[pos=0.72,right,fill=white,inner sep=1pt,font=\tiny] {\shortstack[l]{[URL chưa có trong\\bảng ghi nhớ]}} (c0.east);
 \end{tikzpicture}
-\caption{Biểu đồ use case phân rã của UC03 ``Khử URL trùng lặp''}
+\caption{Biểu đồ use case phân rã của UC03 \textquotedblleft Khử URL trùng lặp\textquotedblright}
 \label{fig:2.3}
 \end{figure}
 
-UC03 được phân rã thành ba use case con. UC08 \textit{Tra bảng ghi nhớ URL của tab} đọc
+UC08 \textit{Tra bảng ghi nhớ URL của tab} đọc
 bảng ghi nhớ mà khóa là mã tab, nên cùng một URL mở ở hai tab khác nhau vẫn được gửi hai
 lần; điều này đúng với nghiệp vụ vì thời gian sử dụng được tính theo từng tab đang hiển
 thị. UC09 \textit{Ghi nhớ URL vừa gửi} cập nhật bảng ghi nhớ ngay sau khi extension gọi
@@ -313,84 +291,88 @@ nhóm chức năng liên quan tới việc đưa URL từ trình duyệt sang Ha
   lane/.style={align=center,font=\bfseries\small},
   act/.style={draw,rounded corners=3pt,align=center,text width=3.65cm,inner sep=4pt,font=\scriptsize,minimum height=0.70cm},
   dec/.style={draw,diamond,aspect=2.8,align=center,text width=3.05cm,inner sep=2pt,font=\scriptsize},
-  term/.style={draw,circle,inner sep=1.6pt},
-  fl/.style={-{Latex[length=2.2mm]},thick},
-  fld/.style={-{Latex[length=2.2mm]},thick,dashed}
+  merge/.style={draw,diamond,aspect=1,minimum size=8mm,inner sep=0pt},
+  initial/.style={draw,circle,fill=black,minimum size=3.2mm,inner sep=0pt},
+  flowfinal/.style={draw,circle,minimum size=4mm,inner sep=0pt},
+  fork/.style={draw,fill=black,minimum width=0.8cm,minimum height=1.2pt,inner sep=0pt},
+  guard/.style={font=\tiny,fill=white,inner sep=1pt},
+  fl/.style={-{Latex[length=2.2mm]},thick}
 ]
-% lanes
-\draw[thick] ( -9.0,-1.55) -- ( -9.0,12.05);
-\draw[thick] ( -3.6,-1.55) -- ( -3.6,12.05);
-\draw[thick] (  3.4,-1.55) -- (  3.4,12.05);
-\draw[thick] (  9.0,-1.55) -- (  9.0,12.05);
-\draw[thick] ( -9.0,12.05) -- (9.0,12.05);
-\draw[thick] ( -9.0,-1.55) -- (9.0,-1.55);
-\draw[thick] ( -9.0,10.95) -- (9.0,10.95);
+\draw[thick] (-9.0,-1.55) -- (-9.0,12.05);
+\draw[thick] (-3.6,-1.55) -- (-3.6,12.05);
+\draw[thick] ( 3.4,-1.55) -- ( 3.4,12.05);
+\draw[thick] ( 9.0,-1.55) -- ( 9.0,12.05);
+\draw[thick] (-9.0,12.05) -- (9.0,12.05);
+\draw[thick] (-9.0,-1.55) -- (9.0,-1.55);
+\draw[thick] (-9.0,10.95) -- (9.0,10.95);
 \node[lane] at (-6.3,11.52) {Trình duyệt};
 \node[lane] at (0,11.52) {Extension};
 \node[lane] at (6.2,11.52) {Hakinet};
 
-% start
-\node[term,fill=black] (start) at (-6.3,10.25) {};
-\draw[fl] (start) -- (-6.3,9.80);
-
-% browser
+\node[initial] (start) at (-6.3,10.25) {};
 \node[act] (c1) at (-6.3,9.35) {Người dùng đổi tab, đổi URL, đổi cửa sổ, hoặc trình duyệt khởi động};
 \node[act] (c2) at (-6.3,7.75) {Bắn sự kiện tab, navigation hoặc focus vào work allowlist};
-% extension
+\draw[fl] (start) -- (c1);
+\draw[fl] (c1) -- (c2);
+
 \node[act] (c3) at (0,10.20) {Lấy URL của tab đang mở};
 \node[dec] (d1) at (0,8.85) {URL nội bộ hoặc rỗng?};
 \node[dec] (d2) at (0,7.05) {URL đã gửi trên tab này?};
 \node[act] (c4) at (0,5.35) {Lấy lại kết nối Native Host};
-\node[dec] (d3) at (0,3.75) {Gửi tới Native Host được?};
+\node[dec] (d3) at (0,3.75) {Gửi tới Native Host thành công?};
 \node[act] (c5) at (0,2.00) {Đóng cổng giao tiếp, giải phóng trạng thái chờ};
-\node[act] (wait) at (0,0.45) {Chờ sự kiện tab tiếp theo};
+\node[merge] (mEarly) at (-1.8,0.90) {};
+\node[merge] (m1) at (0,0.90) {};
+\node[act] (wait) at (0,-0.10) {Chờ sự kiện tab tiếp theo};
+\node[flowfinal] (endE) at (0,-1.10) {};
+\draw[thick] (endE.north west) -- (endE.south east);
+\draw[thick] (endE.south west) -- (endE.north east);
+
 \node[act] (h1) at (6.2,10.20) {Nhận URL qua mã IPC \texttt{WEB} trên named pipe \texttt{hkn-agent-ipc-name}};
 \node[act] (h2) at (6.2,8.65) {Tách tên miền và cập nhật điểm đo thời gian};
 \node[act] (h3) at (6.2,7.05) {Cộng thời lượng vào quỹ thời gian của tên miền đó};
 \node[dec] (h4) at (6.2,5.45) {Quỹ thời gian đã vượt?};
 \node[act] (h5) at (6.2,3.40) {Phân loại tên miền theo nhóm an toàn và áp quy tắc chặn đã cấu hình};
 \node[act] (h6) at (6.2,1.75) {Trả cờ chặn khi kết quả xử lý có mã \texttt{serverCode} bằng 1};
-\node[act] (h7) at (6.2,0.20) {Cập nhật báo cáo và gợi ý thời gian dùng web};
-\node[term,fill=black,inner sep=2.6pt] (stopi) at (6.2,-1.05) {};
+\node[merge] (m2) at (6.2,0.85) {};
+\node[act] (h7) at (6.2,-0.20) {Cập nhật báo cáo và gợi ý thời gian dùng web};
+\node[flowfinal] (endH) at (6.2,-1.10) {};
+\draw[thick] (endH.north west) -- (endH.south east);
+\draw[thick] (endH.south west) -- (endH.north east);
 
-% flows: browser
-\draw[fl] (c1) -- (c2);
-\draw[fl] (c2.east) -- node[above,font=\scriptsize,pos=0.5]{sự kiện} (c3.west);
-
-% flows: extension
+\draw[fl] (c2.east) -- node[above,font=\scriptsize,pos=0.5] {sự kiện} (c3.west);
 \draw[fl] (c3) -- (d1);
-\draw[fl] (d1) -- (d2);
-\node[font=\scriptsize,anchor=west,fill=white,inner sep=1pt] at (1.65,7.95) {không};
-\draw[fl] (d2) -- (c4);
-\node[font=\scriptsize,anchor=west,fill=white,inner sep=1pt] at (1.65,6.20) {chưa};
+\draw[fl] (d1) -- node[right,guard] {[URL hợp lệ]} (d2);
+\draw[fl] (d1.west) -- (-3.25,8.85) -- (-3.25,1.45) -- (mEarly.north);
+\node[guard,anchor=east] at (-3.20,8.45) {[URL rỗng/nội bộ]};
+\draw[fl] (d2) -- node[right,guard] {[chưa gửi trên tab]} (c4);
+\draw[fl] (d2.west) -- (-2.55,7.05) -- (-2.55,0.90) -- (mEarly.west);
+\node[guard,anchor=east] at (-2.90,6.72) {[đã gửi]};
 \draw[fl] (c4) -- (d3);
-\draw[fl] (d3.east) -- (3.65,3.75) -- (3.65,10.20) -- (h1.west);
-\node[font=\scriptsize,anchor=east,fill=white,inner sep=1pt] at (3.55,4.08) {có};
-\draw[fl] (d1.west) -- (-2.8,8.25) -- (-2.8,0.15) -- (-2.0,0.15);
-\node[font=\scriptsize,anchor=east,fill=white,inner sep=1pt] at (-2.3,8.50) {có};
-\draw[fl] (d2.west) -- (-2.5,6.45) -- (-2.5,0.75) -- (-2.0,0.75);
-\node[font=\scriptsize,anchor=east,fill=white,inner sep=1pt] at (-2.25,6.72) {rồi};
-\draw[fl] (d3.west) -- (-2.45,3.10) -- (-2.45,2.00) -- (c5.west);
-\node[font=\scriptsize,anchor=east,fill=white,inner sep=1pt] at (-2.35,3.30) {không};
-\draw[fl] (c5) -- (wait);
+\node[fork] (fork) at (3.0,3.75) {};
+\draw[fl] (d3.east) -- node[above,guard] {[thành công]} (fork.west);
+\draw[fl] (d3.west) -- (-2.60,3.75) -- (-2.60,2.00) -- node[above,guard,pos=0.45] {[gửi thất bại]} (c5.west);
+\draw[fl] (c5.south) -- (m1.north);
+\draw[fl] (mEarly.east) -- (m1.west);
+\draw[fl] (m1) -- (wait);
+\draw[fl] (wait) -- (endE);
 
-% flows: hakinet
+\draw[fl] (fork.north) -- (3.0,10.20) -- (h1.west);
+\draw[fl] (fork.east) -- (3.65,3.75) -- (3.65,0.90) -- (m1.east);
 \draw[fl] (h1) -- (h2);
 \draw[fl] (h2) -- (h3);
 \draw[fl] (h3) -- (h4);
-\draw[fl] (h4) -- (h5);
-\node[font=\scriptsize,anchor=east,fill=white,inner sep=1pt] at (5.20,4.45) {đã vượt};
-\draw[fl] (h4.east) -| (8.65,5.45) |- (h7.east);
-\node[font=\scriptsize,anchor=east,fill=white,inner sep=1pt] at (8.55,4.45) {chưa vượt};
+\draw[fl] (h4) -- node[left,guard] {[quỹ đã vượt]} (h5);
+\draw[fl] (h4.east) -- (8.55,5.45) -- (8.55,0.85) -- node[above,guard,pos=0.35] {[chưa vượt]} (m2.east);
 \draw[fl] (h5) -- (h6);
-\draw[fl] (h6) -- (h7);
-\draw[fl] (h7) -- (stopi);
+\draw[fl] (h6) -- (m2);
+\draw[fl] (m2) -- (h7);
+\draw[fl] (h7) -- (endH);
 
-% Hakinet returns the flag, but the extension does not read the IPC reply.
 \node[font=\scriptsize,align=center,anchor=north] at (0,-1.72)
   {$\bullet$ Hakinet trả cờ chặn qua IPC; extension không đọc phản hồi này.};
 \end{tikzpicture}
-\caption{Biểu đồ hoạt động quy trình ``Đo thời gian sử dụng web theo thời gian thực''}
+\caption{Biểu đồ hoạt động quy trình \textquotedblleft Đo thời gian sử dụng web theo thời gian thực\textquotedblright}
 \label{fig:2.4}
 \end{figure}
 
@@ -425,10 +407,13 @@ extension. Hình~\ref{fig:2.5} mô tả quy trình này.
   act/.style={draw,rounded corners=3pt,align=center,text width=6.1cm,inner sep=4pt,font=\scriptsize,minimum height=0.72cm},
   dec/.style={draw,diamond,aspect=3.2,align=center,text width=4.5cm,inner sep=2pt,font=\scriptsize},
   side/.style={draw,rounded corners=3pt,align=center,text width=5.2cm,inner sep=4pt,font=\scriptsize,minimum height=0.85cm},
-  term/.style={draw,circle,inner sep=2.6pt},
-  fl/.style={-{Latex[length=2.2mm]},thick}
+  initial/.style={draw,circle,fill=black,minimum size=3.2mm,inner sep=0pt},
+  activityfinal/.style={draw,circle,minimum size=5.6mm,inner sep=0pt},
+  flowfinal/.style={draw,circle,minimum size=4mm,inner sep=0pt},
+  fl/.style={-{Latex[length=2.2mm]},thick},
+  guard/.style={font=\scriptsize,fill=white,inner sep=1pt}
 ]
-\node[term,fill=black] (s) at (0,12.20) {};
+\node[initial] (s) at (0,12.20) {};
 \node[act] (a1) at (0,10.85) {Hakinet nhận URL từ extension, tách tên miền và tra cấu hình};
 \node[dec] (d1) at (0,9.15) {Còn trong quỹ thời gian?};
 \node[side] (o1) at (8.4,9.15) {Còn trong quỹ: tiếp tục đo và cập nhật báo cáo};
@@ -440,22 +425,36 @@ extension. Hình~\ref{fig:2.5} mô tả quy trình này.
 \node[side] (o3) at (8.4,2.75) {Trang không tự kiểm tra: bỏ qua cờ chặn, vẫn cập nhật báo cáo};
 \node[act] (a4) at (0,1.15) {Trang tự chuyển hướng hoặc hiện màn hình nhắc nhở};
 \node[act] (a5) at (0,-0.15) {Hakinet cập nhật báo cáo thời gian và gợi ý cho phụ huynh};
-\node[term] (e) at (0,-1.10) {};
+\node[activityfinal] (e) at (0,-1.10) {};
+\node[circle,fill=black,minimum size=2.5mm,inner sep=0pt] at (e.center) {};
+
+\node[flowfinal] (f1) at (8.4,7.95) {};
+\draw[thick] (f1.north west) -- (f1.south east);
+\draw[thick] (f1.south west) -- (f1.north east);
+\node[flowfinal] (f2) at (8.4,4.75) {};
+\draw[thick] (f2.north west) -- (f2.south east);
+\draw[thick] (f2.south west) -- (f2.north east);
+\node[flowfinal] (f3) at (8.4,1.55) {};
+\draw[thick] (f3.north west) -- (f3.south east);
+\draw[thick] (f3.south west) -- (f3.north east);
 
 \draw[fl] (s) -- (a1);
 \draw[fl] (a1) -- (d1);
-\draw[fl] (d1) -- node[left,font=\scriptsize,fill=white,inner sep=1pt] {không} (a2);
-\draw[fl] (d1.east) -- node[above,font=\scriptsize,fill=white,inner sep=1pt] {có} (o1.west);
+\draw[fl] (d1) -- node[left,guard] {[quỹ đã vượt]} (a2);
+\draw[fl] (d1.east) -- node[above,guard] {[còn trong quỹ]} (o1.west);
+\draw[fl] (o1) -- (f1);
 \draw[fl] (a2) -- (d2);
-\draw[fl] (d2) -- node[left,font=\scriptsize,fill=white,inner sep=1pt] {rồi} (a3);
-\draw[fl] (d2.east) -- node[above,font=\scriptsize,fill=white,inner sep=1pt] {chưa} (o2.west);
+\draw[fl] (d2) -- node[left,guard] {[đã tới hạn chặn]} (a3);
+\draw[fl] (d2.east) -- node[above,guard] {[chưa tới hạn]} (o2.west);
+\draw[fl] (o2) -- (f2);
 \draw[fl] (a3) -- (d3);
-\draw[fl] (d3) -- node[left,font=\scriptsize,fill=white,inner sep=1pt] {có} (a4);
-\draw[fl] (d3.east) -- node[above,font=\scriptsize,fill=white,inner sep=1pt] {không} (o3.west);
+\draw[fl] (d3) -- node[left,guard] {[trang tự kiểm tra]} (a4);
+\draw[fl] (d3.east) -- node[above,guard] {[trang không tự kiểm tra]} (o3.west);
+\draw[fl] (o3) -- (f3);
 \draw[fl] (a4) -- (a5);
 \draw[fl] (a5) -- (e);
 \end{tikzpicture}
-\caption{Biểu đồ hoạt động quy trình ``Áp quy tắc an toàn web theo quỹ thời gian''}
+\caption{Biểu đồ hoạt động quy trình \textquotedblleft Áp quy tắc an toàn web theo quỹ thời gian\textquotedblright}
 \label{fig:2.5}
 \end{figure}
 

@@ -34,6 +34,16 @@
 \usepackage{tikz}
 \usetikzlibrary{shapes.geometric,arrows.meta,positioning,calc,fit,backgrounds}
 
+\tikzset{
+  uml actor/.pic={
+    \draw[thick] (0,0.30) circle (0.13);
+    \draw[thick] (0,0.17) -- (0,-0.24);
+    \draw[thick] (-0.24,0.06) -- (0.24,0.06);
+    \draw[thick] (0,-0.24) -- (-0.22,-0.58);
+    \draw[thick] (0,-0.24) -- (0.22,-0.58);
+  }
+}
+
 % ==================== DANH SÁCH VÀ LIÊN KẾT ====================
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
