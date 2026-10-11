@@ -12,15 +12,4 @@ Thư mục này lưu các báo cáo của repo cùng tệp nguồn đi kèm. T�
 
 ## Danh mục
 
-### 2026 · Tuần 1–2
-
-- **Tài liệu:** Báo cáo chọn đề tài — extension hỗ trợ đo thời gian sử dụng web.
-- **Bản phát hành:** [report.pdf](reports/2026/weekly/weeks-01-02/report.pdf).
-- **Nguồn:** Chưa có tệp nguồn trong `docs/`.
-
-### 2026 · Tuần 3 (2026-10-05–2026-10-11)
-
-- **Tài liệu:** Báo cáo phân tích nghiệp vụ.
-- **Bản phát hành:** [report.pdf](reports/2026/weekly/week-03/report.pdf).
-- **Nguồn:** [report.tex](reports/2026/weekly/week-03/source/report.tex), [chapter-02-business-analysis.tex](reports/2026/weekly/week-03/source/chapter-02-business-analysis.tex), [PGF support file](reports/2026/weekly/week-03/source/pgflibraryshapes.geometric.code.tex).
-- **Bản build lưu lại:** [generated-output-2026-10-11.pdf](reports/2026/weekly/week-03/build/generated-output-2026-10-11.pdf). Bản này được dựng từ nguồn hiện tại để đối chiếu và trùng byte với PDF phát hành.
+Hiện chưa lưu báo cáo nào trong docs.
