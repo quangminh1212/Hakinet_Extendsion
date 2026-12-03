@@ -1,0 +1,283 @@
+\chapter{PHÂN TÍCH THIẾT KẾ, TRIỂN KHAI VÀ ĐÁNH GIÁ HỆ THỐNG}
+\label{chap:design}
+
+Chương này đi từ thiết kế sang xây dựng, kiểm thử, đo hiệu năng và triển khai ba thành phần thuộc mã nguồn của đồ án: tiện ích Chromium Manifest V3 (\code{service_worker.js}), \nativehost{} (\code{HakinetBrowserNativeHost.exe}) và thư viện \npw. Dịch vụ nền \agentsvc, trình cài đặt, chính sách cài tiện ích bắt buộc và trang chặn nằm ở kho mã cha; chúng chỉ được mô tả ở mức giao diện và hợp đồng thông điệp, và chỗ nào dựa vào tệp nhị phân thì có ghi rõ.
+
+Tiện ích không tính thời gian và không chặn trang. Nó chỉ phát hiện lúc tab đang hoạt động thay đổi rồi chuyển URL tới \hakinet; việc cộng dồn thời gian theo tên miền và áp quy tắc chặn thuộc về \agentsvc. Mọi số liệu thực nghiệm trong chương lấy từ các chương trình kiểm thử trong thư mục \code{experiments/}, chạy ngày 02/12/2026 trên một máy duy nhất.
+
+\section{Thiết kế kiến trúc}
+\label{sec:4-kien-truc}
+
+\subsection{Lựa chọn kiến trúc phần mềm}
+
+Tác giả tổ chức hệ thống theo kiến trúc đường ống nhiều tiến trình (\term{kiến trúc đường ống}{pipeline}), có một thành phần trung gian (\term{môi giới}{broker}) đặt đúng ranh giới tin cậy giữa trình duyệt và dịch vụ nền của hệ điều hành. Dữ liệu đi một chiều qua bốn chặng: trình duyệt phát sự kiện tab, tiện ích lọc và khử trùng, \nativehost{} đổi giao thức, \agentsvc{} xử lý nghiệp vụ. Kiến trúc ba tầng hay MVC không hợp vì tiện ích không có giao diện, không có tầng dữ liệu riêng và không điều khiển luồng nghiệp vụ.
+
+Việc chọn đường ống có môi giới đến từ ràng buộc của nền tảng. Dịch vụ nền của tiện ích Manifest V3 chạy trong hộp cát nên không mở được named pipe của Windows. Con đường tài liệu hỗ trợ để tiện ích nói chuyện với chương trình cục bộ là Native Messaging: trình duyệt khởi chạy chương trình chủ và trao đổi thông điệp JSON có tiền tố độ dài qua đầu vào/ra chuẩn \cite{chrome-native-messaging,chrome-mv3-overview}. Còn \agentsvc{} vốn có kênh IPC dùng named pipe và MessagePack. Vì thế \nativehost{} làm môi giới: hướng trình duyệt nó theo Native Messaging, hướng \agentsvc{} nó dùng nguyên thư viện \npw, nhờ vậy không phải sửa dịch vụ.
+
+Theo cách phân loại thuộc tính chất lượng của Bass và cộng sự \cite{bass-2021-sap}, hai thuộc tính quyết định thiết kế là tính sẵn sàng và quyền riêng tư. Lỗi ở chặng nào sau tiện ích cũng không được làm gián đoạn việc duyệt web, nên mọi lỗi kết nối chỉ ghi cảnh báo. \nativehost{} chỉ chuyển tiếp URL, không chuyển tiêu đề hay mã tab (xem \Muc{sec:5-rieng-tu-toi-thieu}); về bảo mật, chỉ các origin trong \code{allowed_origins} được khởi chạy \nativehost{}, còn đoạn \nativehost{} đến \agentsvc{} đi qua named pipe cục bộ. Hợp đồng giữa các chặng chỉ gồm hai định dạng thông điệp (\Muc{sec:4-du-lieu}) nên mỗi chặng thay riêng được.
+
+\subsection{Thiết kế tổng quan}
+
+Biểu đồ gói UML \cite{omg-2017-uml251} ở \Hinh{fig:4-goi} xếp hệ thống thành bốn tầng: API của trình duyệt, gói \code{extension}, gói \code{nativehost}, và dưới cùng là gói \npw{} cạnh gói \agentsvc{} của kho mã cha. Mũi tên nét đứt «use» là phụ thuộc, đường nét liền có nhãn là kênh trao đổi lúc chạy giữa hai tiến trình; gói tầng dưới không phụ thuộc gói tầng trên.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=1.0cm]
+\node[umlpkg=API của Chromium, text width=8.6cm, align=center](br)at(0,0){\code{tabs}, \code{windows}, \code{webNavigation}, \code{runtime}};
+\node[umlpkg=extension, text width=8.6cm, align=center](ex)at(0,-2.2){\code{service_worker.js}, \code{manifest.json}};
+\node[umlpkg=nativehost, text width=8.6cm, align=center](nh)at(0,-4.4){\code{Program}, \code{ServiceBridge}, \code{NativeRequest}, \code{NativeResponse}};
+\node[umlpkg=NamedPipeWrapper, text width=3.8cm, align=center](np)at(-3.3,-7.6){\code{Client}, \code{Connection}, \code{IO}, \code{IpcMessage}};
+\node[umlpkg={agent-svc (kho mã cha)}, text width=3.6cm, align=center, dashed](ag)at(3.4,-7.6){dịch vụ Windows, chỉ có tệp nhị phân};
+\draw[uml dep](ex)--node[lbl]{«use»}(br);
+\draw[uml dep](nh.south -| np.north east)--node[lbl,pos=0.5,right]{«use»}(np.north east);
+\draw[uml assoc](ex.south)--node[lbl,pos=0.5]{Native Messaging (stdio, JSON)}(nh.north);
+\draw[uml assoc](np.east)--node[lbl,above]{named pipe}node[lbl,below]{MessagePack}(ag.west);
+\end{tikzpicture}
+\caption{Biểu đồ gói của hệ thống}
+\label{fig:4-goi}
+\end{figure}
+
+Gói \code{extension} đăng ký các trình lắng nghe sự kiện, lọc URL nội bộ, khử trùng theo tab và đẩy thông điệp vào cổng native. Gói \code{nativehost} đọc, ghi khung Native Messaging, kiểm tra thông điệp, tạo \code{correlationId} và chờ phản hồi trong một thời hạn. Gói \npw{} cung cấp kết nối named pipe có kiểu, bắt tay hai pha và tuần tự hóa MessagePack \cite{msgpack-spec,messagepack-csharp}; đây là thư viện dùng chung, vì \code{NamedPipeWrapper.dll} nằm trong thư mục bin của dịch vụ. Gói \agentsvc{} vẽ nét đứt vì ngoài mã nguồn của đồ án. Hợp đồng giữa hai bên gồm tên pipe \code{hkn-agent-ipc-name} và kiểu \code{IpcMessage}, cùng được định nghĩa trong \code{Constants.cs} của \npw.
+
+\section{Thiết kế chi tiết}
+\label{sec:4-chi-tiet}
+
+\subsection{Thiết kế giao diện}
+
+Tiện ích không có giao diện người dùng: \code{manifest.json} không khai báo \code{action}, \code{popup}, trang tùy chọn hay \code{content_scripts}, nên các nội dung như bố cục hay phối màu không áp dụng. Phần hướng tới người dùng chỉ gồm biểu tượng \code{icon.png} (các kích thước 16, 32, 48, 128), tên và mô tả hiện trong trang quản lý tiện ích, và bản mô tả cửa hàng bằng tiếng Việt, tiếng Anh nêu rõ tiện ích không đọc nội dung trang, mật khẩu, dữ liệu biểu mẫu, phím bấm hay tệp. Nội dung công bố này đáp ứng yêu cầu về công khai dữ liệu và quyền tối thiểu của cửa hàng \cite{chrome-webstore-policies,chrome-webstore-userdata}. Khi một trang bị coi là cần chặn, tiện ích cũng không hiển thị gì: \nativehost{} có trả cờ \code{Blocked}, nhưng \code{service_worker.js} không đăng ký \code{port.onMessage} (ca SW-C10), còn việc điều hướng sang trang chặn do \agentsvc{} yêu cầu và giao diện của \hakinet{} thực hiện (mã \code{FORCE_BLOCK_NAVIGATE} = 104 trong \code{Constants.cs}), thuộc kho mã cha.
+
+\subsection{Thiết kế lớp và hàm chủ đạo}
+\label{sec:4-lop}
+
+\code{service_worker.js} dài 178 dòng, gồm bảy hàm, hai biến trạng thái và chín trình lắng nghe sự kiện. Bốn hàm của đường xử lý chính là: \code{isTrackableUrl} loại URL rỗng, không phải chuỗi hoặc bắt đầu bằng một trong bảy tiền tố nội bộ (so khớp sau khi đổi sang chữ thường); \code{ensureNativePort} trả về cổng native hiện có hoặc gọi \code{runtime.connectNative}, lỗi thì ghi cảnh báo và trả \code{null}; \code{disconnectNativePort} ngắt và đặt lại cổng; \code{sendActiveTab} lọc, khử trùng theo tab, lấy cổng và gửi thông điệp. Ba hàm còn lại (\code{sendTabById}, \code{sendFocusedTab}, \code{scanFocusedWindow}) chỉ tìm tab đang hoạt động theo mã tab hoặc theo cửa sổ rồi gọi \code{sendActiveTab}. Thứ tự ghi nhớ URL so với việc gửi được xét ở \Muc{sec:4-kiem-thu}.
+
+Chín trình lắng nghe là \code{tabs.onActivated}, \code{onUpdated}, \code{onReplaced}, \code{onRemoved}, \code{windows.onFocusChanged}, \code{webNavigation.onCommitted}, \code{onHistoryStateUpdated}, \code{runtime.onInstalled} và \code{onStartup} \cite{chrome-api-tabs,chrome-api-webnavigation,chrome-api-runtime}. Hai sự kiện \code{webNavigation} chỉ được xử lý khi \code{frameId} bằng 0; \code{onHistoryStateUpdated} bắt được việc ứng dụng một trang đổi URL mà không tải lại. \code{onRemoved} và \code{onReplaced} chỉ dọn bản ghi khử trùng. \code{scanFocusedWindow()} được gọi một lần khi tệp nạp, để sau khi dịch vụ nền khởi động lại tiện ích gửi lại tab đang hoạt động.
+
+Phía \nativehost{}, \code{Program} là lớp tĩnh chứa vòng lặp đọc, xử lý, ghi và giữ một \code{ServiceBridge} suốt vòng đời tiến trình. \code{ServiceBridge} sở hữu một \code{NamedPipeClient<IpcMessage>}, chỉ tạo khi có yêu cầu đầu tiên và bị hủy rồi dựng lại sau khi mất kết nối. Trong \npw, \code{NamedPipeClient} giữ một \code{NamedPipeConnection} bọc \code{PipeStreamWrapper}; \code{Worker} chạy vòng đọc và vòng ghi trên luồng riêng.
+
+\code{ForwardAsync} là phương thức chính: kiểm tra \code{Type} (so khớp \code{OrdinalIgnoreCase}) và \code{Url} không rỗng, sinh \code{correlationId}, gọi \code{EnsurePipeConnected}, đăng ký một \code{TaskCompletionSource} vào \code{pending}, đẩy \code{IpcMessage} mã WEB vào pipe rồi chờ phản hồi cùng mã hoặc hết hạn sau 5 giây. \code{EnsurePipeConnected} dùng khóa kiểm tra hai lần quanh \code{pipeGate} và tạo \code{NamedPipeClient} với \code{AutoReconnect = false}, chờ tối đa 3 giây. Cách ghép yêu cầu với phản hồi được phân tích ở \Muc{sec:5-cau-noi-ben-vung}.
+
+Biểu đồ trình tự ở \Hinh{fig:4-tt-binh-thuong} mô tả ca gửi URL của tab đang hoạt động. Hai nhánh của khung \code{alt} (\code{serverCode = 1} và các trường hợp còn lại) khác nhau chỉ ở cờ Blocked; tiện ích không đọc phản hồi nên hai nhánh giống nhau với nó. Việc điều hướng sang trang chặn \agentsvc{} làm qua kênh riêng, không có trong biểu đồ.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\seqlife{b}{0}{Trình duyệt}{12.8}\seqlife{e}{3.4}{service\_worker}{12.8}\seqlife{h}{7.0}{\nativehost}{12.8}\seqlife{s}{10.4}{agent-svc}{12.8}
+\seqact{e}{0.9}{3.6}\seqact{h}{3.0}{12.2}\seqact{s}{5.8}{8.0}
+\seqmsg{b}{e}{1.0}{onActivated / onUpdated}
+\seqself{e}{1.5}{0.5}{lọc, khử trùng}
+\seqmsg{e}{h}{2.9}{postMessage(activeTab)}
+\seqself{h}{3.5}{0.5}{kiểm tra, sinh correlationId}
+\seqmsg{h}{s}{5.8}{IpcMessage(WEB=7)}
+\seqret{s}{h}{8.0}{IpcMessage(serverCode)}
+\draw[thick] (2.5,-8.5) rectangle (11.4,-12.4);
+\node[draw,fill=white,font=\scriptsize,anchor=north west,inner sep=2pt] at (2.5,-8.5){alt};
+\node[font=\scriptsize,anchor=north west,fill=white,inner sep=1.5pt] at (3.75,-8.65){[serverCode = 1]};
+\draw[dashed] (2.5,-10.5)--(11.4,-10.5);
+\node[font=\scriptsize,anchor=north west,fill=white,inner sep=1.5pt] at (3.75,-10.65){[khác]};
+\seqret{h}{e}{9.9}{Ok, Url, Blocked = true}
+\seqret{h}{e}{12.0}{Ok, Url, Blocked = false}
+\end{tikzpicture}
+\caption{Biểu đồ trình tự: gửi URL tab đang hoạt động, hai trường hợp bị chặn và không bị chặn}
+\label{fig:4-tt-binh-thuong}
+\end{figure}
+
+Về đường lỗi của kênh pipe: nếu pipe \code{hkn-agent-ipc-name} không tồn tại hoặc không bắt tay được trong 3 giây, \code{ForwardAsync} trả lỗi “agent-svc IPC pipe is not available”. Nếu pipe kết nối được nhưng \agentsvc{} không phản hồi, sau 5 giây nó xóa mục trong \code{pending} và trả lỗi “agent-svc IPC response timed out”. Cả hai trường hợp không làm \nativehost{} chết; các ca NH-25 đến NH-28 (\Muc{sec:4-kiem-thu}) đã kiểm chứng điều đó.
+
+\subsection{Thiết kế cấu trúc dữ liệu và định dạng thông điệp}
+\label{sec:4-du-lieu}
+
+Hệ thống không dùng cơ sở dữ liệu. Tiện ích chỉ giữ dữ liệu trong bộ nhớ, còn \nativehost{} không ghi tệp hay nhật ký URL, chỉ in thông báo lỗi chung ra \code{stderr}. Mục này vì vậy mô tả các cấu trúc trong bộ nhớ và định dạng thông điệp từng chặng.
+
+Mỗi thông điệp Native Messaging là một khung gồm 4 byte độ dài (little-endian) rồi tải JSON mã hóa UTF-8 \cite{chrome-native-messaging,bray-2017-rfc8259}. Các trường của thông điệp từ tiện ích tới \nativehost{} gồm \code{type}, \code{url}, \code{title}, \code{tabId}, \code{windowId}, \code{browser} và \code{timestamp}; \nativehost{} chỉ dùng \code{type} và \code{url}, năm trường còn lại không được chuyển tiếp (ca NH-04 cho thấy thông điệp có thêm trường lạ vẫn được xử lý).
+
+Phản hồi của \nativehost{} (tuần tự hóa bằng \code{System.Text.Json} \cite{ms-system-text-json}) gồm năm trường: \code{Ok}, \code{Url}, \code{Blocked} (\code{true} khi \code{serverCode} bằng 1), \code{ServerMessage} và \code{Error}. Khóa của nó viết PascalCase vì \code{NativeResponse} không gắn \code{JsonPropertyName}, trong khi yêu cầu dùng camelCase; sự lệch này được ghi nhận là một hạn chế.
+
+Giữa \nativehost{} và \agentsvc, thông điệp là \code{IpcMessage} tuần tự hóa bằng MessagePack dạng mảng theo khóa số, đóng khung bằng 4 byte độ dài big-endian; bên đọc từ chối độ dài âm hoặc lớn hơn 10 MiB. Năm khóa nằm ở \Bang{tab:4-msgpack}. Giá trị \code{clientCode} = 7 của \code{WEB} được suy ra từ thứ tự khai báo trong kiểu liệt kê và ca NH-03 xác nhận ở phía nhận. Mã 107 (\code{WEB_FOREGROUND}) dành cho URL tiền cảnh do giao diện báo, còn \code{serverCode} khác 1 do \agentsvc{} quy định và chưa được kiểm chứng.
+
+\begin{bangbieu}{Các khóa MessagePack của \code{IpcMessage}}{tab:4-msgpack}
+\begin{tabularx}{\textwidth}{@{}cllXl@{}}
+\toprule
+\textbf{Khóa} & \textbf{Trường} & \textbf{Kiểu} & \textbf{Ý nghĩa} & \textbf{Host đặt}\\
+\midrule
+0 & \code{clientCode} & int & mã yêu cầu, \code{IPC_CODE_REQUEST} & 7 (WEB)\\
+1 & \code{serverCode} & int & mã trả lời của dịch vụ & không (mặc định 0)\\
+2 & \code{clientMessage} & string & nội dung yêu cầu & URL đầy đủ\\
+3 & \code{serverMessage} & string & nội dung trả lời & không\\
+4 & \code{correlationId} & string & mã tương quan & GUID 32 ký tự hex\\
+\bottomrule
+\end{tabularx}
+\end{bangbieu}
+
+Bộ tuần tự hóa dùng \code{MessagePackSecurity.TrustedData}; lựa chọn này chấp nhận được vì kênh là pipe cục bộ giữa các thành phần cùng một sản phẩm, và trần 10 MiB chống thông điệp quá lớn. Quyền truy cập pipe do \agentsvc{} đặt trong ACL; tác giả chưa đọc được mã dịch vụ nên chưa biết ai được kết nối, trong khi tài liệu Microsoft nói pipe không đặt DACL tường minh sẽ mặc định cho nhiều tài khoản đọc \cite{ms-named-pipe-security}, nên điểm này cần được xác minh ở phía dịch vụ.
+
+Hệ thống có ba cấu trúc trong bộ nhớ. \code{lastSentUrlByTab} là một \code{Map} từ mã tab sang URL gần nhất đã đánh dấu là đã gửi, dùng để khử trùng theo tab; mục bị xóa khi tab đóng hoặc bị thay. \code{nativePort} giữ cổng native hiện tại hoặc \code{null}. Hai cấu trúc này mất khi trình duyệt dừng dịch vụ nền lúc rảnh \cite{chrome-sw-lifecycle}; tiện ích không lưu chúng vào \code{chrome.storage} và bù bằng \code{scanFocusedWindow()} lúc nạp. Cấu trúc thứ ba là \code{pending} của \nativehost{}, kiểu \code{ConcurrentDictionary<string, TaskCompletionSource<IpcMessage>>}, ghép phản hồi với yêu cầu theo \code{correlationId}. Về giới hạn, \nativehost{} đặt trần \code{MaxNativeMessageBytes} 1 MiB cho chiều nhận, chặt hơn mức 64 MiB của giao thức \cite{chrome-native-messaging}; thời gian chờ kết nối pipe là \SI{3000}{ms} và chờ phản hồi là \SI{5000}{ms}.
+
+\Hinh{fig:4-may-trang-thai} gồm hai máy trạng thái: (a) cổng \code{nativePort} ở tiện ích và (b) kết nối pipe của \code{ServiceBridge} ở host. Ở máy (a), cổng mở khi \code{connectNative} thành công và về \code{null} khi \code{connectNative} hoặc \code{postMessage} ném lỗi, hoặc khi \code{onDisconnect} của chính cổng hiện tại chạy; phép so sánh \code{nativePort === port} giữ cho sự kiện đến muộn của cổng cũ không xóa nhầm cổng mới (ca SW-C08). Ở máy (b), pipe chỉ sang trạng thái đã kết nối khi \code{WaitForConnection} thành công trong 3 giây; khi mất kết nối, mọi yêu cầu đang chờ bị hủy.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[st/.style={draw,rounded corners=8pt,minimum width=2.6cm,minimum height=0.9cm,font=\footnotesize,align=center,fill=white}]
+\node[font=\footnotesize\bfseries]at(-1.5,3.0){(a) nativePort ở tiện ích};
+\node[start](a0)at(-6.6,1.0){};
+\node[st](a1)at(-4.6,1.0){null};
+\node[st](a2)at(1.6,1.0){cổng mở};
+\draw[uml flow](a0)--(a1);
+\draw[uml flow](a1.north east)to[bend left=25]node[lbl,above]{connectNative thành công}(a2.north west);
+\draw[uml flow](a2.south west)to[bend left=25]node[lbl,below]{onDisconnect / lỗi postMessage}(a1.south east);
+\draw[uml flow](a1.south west)to[out=-110,in=-160,looseness=9]node[lbl,left]{connectNative lỗi}(a1.west);
+\node[font=\footnotesize\bfseries]at(-1.5,-1.6){(b) pipe ở host};
+\node[start](b0)at(-6.6,-3.6){};
+\node[st](b1)at(-4.6,-3.6){chưa kết nối};
+\node[st](b2)at(1.6,-3.6){đã kết nối};
+\draw[uml flow](b0)--(b1);
+\draw[uml flow](b1.north east)to[bend left=25]node[lbl,above]{WaitForConnection $\le$ 3 s}(b2.north west);
+\draw[uml flow](b2.south west)to[bend left=25]node[lbl,below]{Disconnected: hủy các yêu cầu đang chờ}(b1.south east);
+\draw[uml flow](b1.south west)to[out=-110,in=-160,looseness=9]node[lbl,left]{quá 3 s: trả lỗi}(b1.west);
+\end{tikzpicture}
+\caption{Máy trạng thái của cổng native (a) và kết nối pipe (b)}
+\label{fig:4-may-trang-thai}
+\end{figure}
+
+\section{Xây dựng ứng dụng}
+\label{sec:4-xay-dung}
+
+Tiện ích viết bằng JavaScript trong một tệp, không dùng thư viện ngoài, theo Chromium Manifest V3 (\code{manifest_version} = 3, phiên bản 1.0.0). \nativehost{} và \npw{} viết bằng C\# nhắm \code{net8.0-windows10.0.17763.0}, dựng bằng .NET SDK 9.0.315 và chạy trên runtime 8.0.x, dùng MessagePack-CSharp 3.1.8 và \code{System.Text.Json}. Kiểm thử dịch vụ nền dùng Node.js v24.18.1 với môi trường \code{vm} và đối tượng \code{chrome} giả; kiểm thử \nativehost{} là một chương trình .NET chạy \nativehost{} như hộp đen qua đầu vào/ra chuẩn, với máy chủ pipe giả dựng bằng \npw.
+
+Sản phẩm gồm ba phần. Gói tiện ích cho cửa hàng là một tệp ZIP chứa đúng ba tệp \code{manifest.json}, \code{service_worker.js} và \code{icon.png}; tập lệnh bỏ trường \code{key} khỏi manifest, kiểm tra ZIP rồi in SHA-256. \nativehost{} cùng các thư viện đi kèm được phân phối bằng trình cài đặt, không nằm trong gói cửa hàng. Mã nguồn \npw{} dùng chung với \agentsvc. Kích thước nằm ở \Bang{tab:4-san-pham}.
+
+\begin{bangbieu}{Kích thước các sản phẩm đóng gói (byte), cấu hình Release}{tab:4-san-pham}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xr@{}}
+\toprule
+\textbf{Sản phẩm} & \textbf{Kích thước}\\
+\midrule
+\code{service_worker.js} (178 dòng) & \num{4159}\\
+\code{manifest.json} nguồn (có \code{key}) / trong gói (đã bỏ \code{key}) & 824 / 647\\
+Gói ZIP Chrome Web Store / Edge Add-ons (cùng SHA-256) & \num{19306}\\
+\code{HakinetBrowserNativeHost.exe} (apphost) & \num{152064}\\
+\code{MessagePack.dll} & \num{381952}\\
+\code{Microsoft.Windows.SDK.NET.dll} (do TFM \code{net8.0-windows10.0.17763.0}) & \num{23637048}\\
+\bottomrule
+\end{tabularx}
+\end{bangbieu}
+
+Gói tiện ích chỉ khoảng 19 KB, biểu tượng chiếm phần lớn. Ngược lại, thư mục dựng của \nativehost{} nặng vì \code{Microsoft.Windows.SDK.NET.dll} khoảng 22,5 MiB, bị kéo vào do dự án chọn TFM có hậu tố Windows trong khi \nativehost{} không gọi API Windows Runtime nào; tác giả chưa thử xuất bản dạng thu gọn nên không khẳng định giảm được bao nhiêu.
+
+Tiện ích không có giao diện nên không có ảnh chụp màn hình lúc chạy thật; thứ quan sát được là các thông điệp. Ví dụ từ thực nghiệm: thông điệp hợp lệ (NH-01) cho phản hồi có \code{Ok} bằng \code{true} và \code{Blocked} bằng \code{false}; URL bị đánh dấu (NH-02) cho \code{Blocked} bằng \code{true}; không có pipe (NH-26) cho \code{Error} bằng \code{agent-svc IPC pipe is not available} sau \SI{3151}{ms}; máy chủ im lặng (NH-25) cho \code{agent-svc IPC response timed out} sau \SI{5171}{ms}. Các chuỗi \code{ok-by-fake} và \code{blocked-by-fake} do máy chủ pipe giả đặt, không phải thông điệp của \agentsvc{} thật.
+
+\section{Kiểm thử}
+\label{sec:4-kiem-thu}
+
+Kiểm thử theo kỹ thuật hộp đen với bốn cách: phân vùng tương đương (URL nội bộ, URL web hợp lệ, giá trị không phải chuỗi), phân tích giá trị biên (độ dài khung 0, 1 MiB và 1 MiB cộng một byte, tiền tố nội bộ viết hoa), kiểm thử trạng thái cho vòng đời tab và cổng native, và kiểm thử tích hợp chạy \code{HakinetBrowserNativeHost.exe} như một tiến trình riêng với \code{NamedPipeServer} giả viết bằng \npw. Bộ thứ nhất gồm 57 ca, nạp nguyên văn \code{service_worker.js} vào \code{vm} của Node cùng \code{chrome} giả. Bộ thứ hai gồm 28 ca cho \nativehost{}, kèm kiểm tra stdout chỉ chứa khung giao thức hợp lệ. Hai bộ chạy ngày 02/12/2026 trên một máy Windows 11 Pro (Intel Core i3-10105F, 15,9 GB RAM), cấu hình Release, tại commit \code{45fb2b5}; \nativehost{} dựng bằng .NET SDK 9.0.315 và chạy trên .NET 8.0, bộ kiểm thử dịch vụ nền chạy trên Node.js v24.18.1, mỗi bộ chạy một lần. Dữ liệu từng ca (đầu vào, kết quả mong đợi, kết quả thực) nằm trong \code{experiments/results/*.json}, và cả loạt chạy lại được bằng \code{experiments/run-all.ps1} trên máy có Node.js 20 và .NET SDK 8 trở lên. Phạm vi có giới hạn: chưa chạy với trình duyệt thật (nên chưa kiểm chứng vòng đời tạm dừng của dịch vụ nền hay việc trình duyệt khởi chạy \nativehost{} qua registry), pipe là bản giả, chưa có kiểm thử đầu cuối với \agentsvc{} thật và không có khảo sát người dùng.
+
+Kết quả theo nhóm nằm ở \Bang{tab:4-kt-tong}: 85 ca, 83 ca đạt và 2 ca không đạt (tỷ lệ đạt \SI{97,6}{\percent}). Cả hai ca không đạt thuộc bộ kiểm thử tiện ích; bộ kiểm thử \nativehost{} đạt đủ 28 ca.
+
+\begin{bangbieu}{Kết quả kiểm thử theo nhóm}{tab:4-kt-tong}
+\begin{tabularx}{\textwidth}{@{}Xrr@{}}
+\toprule
+\textbf{Nhóm} & \textbf{Đạt/Tổng} & \textbf{Không đạt}\\
+\midrule
+Dịch vụ nền: bộ lọc URL & 18/18 & 0\\
+Dịch vụ nền: đặc tính danh sách đen & 5/5 & 0\\
+Dịch vụ nền: khử trùng theo tab & 5/5 & 0\\
+Dịch vụ nền: tab đang hoạt động và sự kiện tab & 6/6 & 0\\
+Dịch vụ nền: cửa sổ và khởi động & 4/4 & 0\\
+Dịch vụ nền: \code{webNavigation} & 3/3 & 0\\
+Dịch vụ nền: cổng native và thông điệp & 8/10 & 2\\
+Dịch vụ nền: chọn không gian tên & 4/4 & 0\\
+Dịch vụ nền: đăng ký sự kiện & 2/2 & 0\\
+\nativehost{} (28 ca) & 28/28 & 0\\
+\midrule
+\textbf{Tổng} & \textbf{83/85} & \textbf{2}\\
+\bottomrule
+\end{tabularx}
+\end{bangbieu}
+
+Hai ca không đạt, SW-C05 và SW-C09, có chung một nguyên nhân và chỉ ra một điểm yếu thật của mã. Trong \code{sendActiveTab}, URL được ghi vào \code{lastSentUrlByTab} trước \code{ensureNativePort} và \code{postMessage}, nên khi hai lời gọi này ném lỗi, sự kiện sau cùng URL bị khử trùng: số đo là 0 thông điệp được gửi, trong khi cần 1. Ảnh hưởng thực tế thấp nếu \nativehost{} cài đúng, vì lỗi chỉ xảy ra khi \nativehost{} chưa đăng ký hoặc cổng vừa bị ngắt. Cách sửa và phân tích nằm ở \Muc{sec:5-khu-trung}; tác giả chưa sửa mà đưa vào hướng phát triển (\Chuong{chap:conclusion}).
+
+Quá trình kiểm thử còn ghi lại vài đặc điểm không phải lỗi. Khi khung vi phạm giao thức (độ dài 0, âm, quá 1 MiB, hoặc luồng bị cắt), \nativehost{} thoát với mã 0 và không gửi phản hồi lỗi (NH-12 đến NH-17); tiện ích khi đó thấy \code{onDisconnect} và kết nối lại ở thông điệp sau (SW-C06), nhưng mới kiểm chứng ở mức giả lập. Khóa JSON không đồng nhất giữa yêu cầu và phản hồi. Host không kiểm tra định dạng URL: ở NH-21, URL không có lược đồ vẫn được chuyển tiếp. Vì chỉ chạy trên môi trường giả lập, kết quả 83/85 chỉ cho biết logic đúng với giả định về \code{chrome} giả và pipe giả, chưa nói gì về hành vi trong trình duyệt thật.
+
+\section{Đo hiệu năng thực nghiệm}
+\label{sec:4-hieu-nang}
+
+Thực nghiệm chạy ngày 02/12/2026 trên máy Intel Core i3-10105F \SI{3,70}{GHz} (4 nhân, 8 luồng), RAM \SI{15,9}{GB}, Windows 11 Pro 10.0.26200, .NET SDK 9.0.315, mã nguồn ở commit \code{45fb2b5}. Một tiến trình \nativehost{} được khởi động nóng bằng 200 thông điệp, sau đó đo 1000 mẫu; mỗi mẫu tính từ trước khi ghi khung vào stdin đến khi khung phản hồi đầy đủ xuất hiện ở stdout, dùng \code{Stopwatch}; mười phần trăm mẫu có URL gây \code{serverCode = 1}. Khởi động nguội đo 20 lần, mỗi lần tạo tiến trình mới và dừng khi nhận phản hồi đầu tiên. Giới hạn lớn nhất là pipe được thay bằng máy chủ giả phản hồi ngay trên cùng máy, nên số đo chỉ là độ trễ của tầng \nativehost{} (đọc khung, giải mã JSON, mã hóa MessagePack, pipe cục bộ, ghi khung), không gồm thời gian \agentsvc{} thật xử lý. Số liệu thu từ một máy, một lần chạy nên không tính được khoảng tin cậy.
+
+\begin{bangbieu}{Độ trễ của \nativehost{} với pipe giả (mili giây)}{tab:4-hieunang}
+\begin{tabularx}{\textwidth}{@{}Xrrrrrrr@{}}
+\toprule
+\textbf{Chỉ số} & \textbf{n} & \textbf{nhỏ nhất} & \textbf{trung vị} & \textbf{p95} & \textbf{p99} & \textbf{lớn nhất} & \textbf{độ lệch chuẩn}\\
+\midrule
+Khứ hồi (nóng) & 1000 & \num{0,123} & \num{0,182} & \num{0,228} & \num{0,329} & \num{2,489} & \num{0,1}\\
+Khởi động nguội & 20 & \num{132,028} & \num{136,194} & \num{147,97} & \num{159,868} & \num{159,868} & \num{6,588}\\
+\bottomrule
+\end{tabularx}
+\end{bangbieu}
+
+Khi tiến trình đã nóng, một vòng khứ hồi có trung vị \SI{0,182}{ms}, p99 là \SI{0,329}{ms} và lớn nhất \SI{2,489}{ms} (\Bang{tab:4-hieunang}); người dùng đổi tab theo nhịp tính bằng giây nên mức này không đáng kể. Khởi động nguội có trung vị \SI{136,194}{ms}, phần lớn là chi phí tạo tiến trình .NET, nạp runtime và kết nối pipe lần đầu, và chỉ phát sinh khi trình duyệt khởi chạy lại host. Với n = 20, p95 và p99 chỉ để tham khảo. Về bộ nhớ, tập làm việc của \nativehost{} là \SI{30,79}{MiB} sau thông điệp đầu, \SI{36,44}{MiB} sau 200 thông điệp và \SI{39,82}{MiB} sau 1200 thông điệp (đỉnh); bộ nhớ riêng là \SI{14,87}{MiB}. Mức tăng khoảng \SI{3,4}{MiB} từ thông điệp thứ 200 đến 1200 chưa đủ kết luận có rò rỉ vì chưa đo chuỗi dài hơn.
+
+Đường lỗi tốn thời gian hơn hẳn: khi \agentsvc{} không chạy, một thông điệp mất khoảng \SI{3151}{ms} (NH-26); khi \agentsvc{} im lặng, mất \SI{5171}{ms} (NH-25). Host xử lý tuần tự trên một luồng nên thông điệp đến sau phải đợi suốt thời gian đó, một hạn chế được nhắc lại ở \Chuong{chap:conclusion}. Thời gian ghi trong các ca chức năng (tệp JSON kết quả) gồm cả khởi động tiến trình, khoảng \SI{0,13}{s}, nên không phải độ trễ xử lý thuần.
+
+\section{Triển khai}
+\label{sec:4-trien-khai}
+
+\subsection{Mô hình triển khai}
+
+Biểu đồ triển khai UML ở \Hinh{fig:4-trien-khai} vẽ hệ thống trên một thiết bị Windows được quản lý. Khi tiện ích gọi \code{connectNative}, trình duyệt khởi chạy \code{HakinetBrowserNativeHost.exe} và nối stdio với nó; \nativehost{} kết nối tới \agentsvc{} qua named pipe cục bộ \cite{ms-win32-named-pipes}. \agentsvc{} là dịch vụ Windows viết bằng .NET \cite{ms-windows-service}. Tiện ích được cài từ cửa hàng của trình duyệt (Chrome Web Store cho Chrome, Brave và Cốc Cốc; Edge Add-ons cho Edge), còn \nativehost{} và native-host manifest do trình cài đặt Windows của \hakinet{} đặt lên máy. Các nút nét đứt (\agentsvc, trình cài đặt, cửa hàng) nằm ngoài mã nguồn đồ án.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[bx/.style={draw,align=center,font=\scriptsize,fill=white,minimum height=1.0cm,inner sep=3pt},ext/.style={bx,dashed}]
+\draw[thick] (-7.2,-4.2) rectangle (7.4,3.6);
+\node[font=\footnotesize\bfseries,anchor=north west]at(-7.1,3.55){«device» Máy Windows được quản lý};
+\draw (-6.8,-3.7) rectangle (-1.0,2.7);
+\node[font=\scriptsize,anchor=north west]at(-6.7,2.65){«execution environment» Chromium};
+\node[bx,text width=4.4cm](sw)at(-3.9,0.9){«artifact»\\service\_worker.js, manifest.json};
+\node[bx,text width=4.4cm](ic)at(-3.9,-1.4){«artifact»\\icon.png};
+\node[bx,text width=4.3cm](nh)at(1.9,1.0){«process»\\HakinetBrowserNativeHost.exe};
+\node[bx,text width=3.6cm](hm)at(1.7,-1.7){«artifact»\\native-host manifest (\_\_INSTALL\_DIR\_\_)};
+\node[bx,text width=2.2cm,dashed](ag)at(5.9,1.0){«Windows service»\\agent-svc\\(kho mã cha)};
+\draw[uml assoc](sw.east)--node[lbl,above]{stdio}(nh.west);
+\draw[uml assoc](nh.east)--node[lbl,above]{pipe}(ag.west);
+\draw[uml dep](-1.0,-1.7)--node[lbl,above]{đọc manifest}(hm.west);
+\node[ext,text width=2.8cm](cws)at(-5.2,-6.0){«external»\\Chrome Web Store};
+\node[ext,text width=2.8cm](edg)at(-1.8,-6.0){«external»\\Edge Add-ons};
+\node[ext,text width=3.2cm](msi)at(3.4,-6.0){«installer»\\trình cài đặt (kho mã cha)};
+\draw[uml dep](cws.north)--node[lbl,right,pos=0.7]{cài}(-5.2,-3.7);
+\draw[uml dep](edg.north)--node[lbl,right,pos=0.7]{cài}(-1.8,-3.7);
+\draw[uml dep](msi.north)--node[lbl,right,pos=0.5]{đặt \nativehost{}, manifest}(hm.south);
+\end{tikzpicture}
+\caption{Biểu đồ triển khai trên thiết bị Windows được quản lý}
+\label{fig:4-trien-khai}
+\end{figure}
+
+\subsection{Đóng gói, cài đặt bắt buộc và mức độ kiểm chứng}
+
+Tập lệnh \code{build-cws-package.ps1} kiểm tra \code{manifest_version} bằng 3, phiên bản đúng dạng số và có biểu tượng 128, chép ba tệp cần thiết, ghi lại manifest không có \code{key} (cửa hàng tự gán ID nên từ chối trường này), nén thành ZIP rồi mở lại để xác nhận đúng ba tệp. Lần chạy thực nghiệm tạo hai ZIP \num{19306} byte có cùng SHA-256. Gói này đã được đăng lên hai cửa hàng (\Muc{sec:4-phat-hanh}); bản mô tả, giải trình quyền và chính sách quyền riêng tư phải khớp luồng dữ liệu thực tế \cite{chrome-webstore-policies,chrome-webstore-userdata}.
+
+Native-host manifest (mẫu \code{native-host-manifest.template.json}) khai báo \code{name} là \code{com.hakinet.kids.browser}, \code{type} là \code{stdio}, \code{path} trỏ tới \code{HakinetBrowserNativeHost.exe} (chuỗi \code{__INSTALL_DIR__} do trình cài đặt thay) và \code{allowed_origins} có đúng hai mục ứng với ID của Chrome và Edge. Trên Windows, trình duyệt tìm manifest qua khóa registry mang tên máy chủ gốc \cite{chrome-native-messaging}; Edge tìm khóa riêng của Edge trước rồi mới quay về khóa của Chrome \cite{edge-native-messaging}. Việc ghi registry và cài tiện ích bắt buộc bằng chính sách \code{ExtensionInstallForcelist} \cite{chrome-enterprise-forcelist} do trình cài đặt ở kho mã cha làm; tác giả không có mã trình cài đặt nên chưa kiểm chứng được khóa hay chính sách nào thực sự được đặt.
+
+ID và địa chỉ cập nhật cho từng trình duyệt nằm ở \Bang{tab:4-phat-hanh}. ID dùng khi phát triển cục bộ, suy ra từ trường \code{key} trong manifest nguồn, là \code{pfaifkdhgjpndjpdjpbdjkkomgfkmbla} và không nằm trong \code{allowed_origins}, nên bản nạp tiện ích chưa đóng gói (nạp từ thư mục) sẽ không gọi được \nativehost{} nếu chưa thêm ID này (ID tính từ khóa công khai, chưa qua chạy thử). Để chạy được trên Cốc Cốc, \code{service_worker.js} dùng \code{chrome} nếu có \code{runtime}, không thì dùng \code{browser} (ca SW-B01 đến SW-B04).
+
+\subsection{Phát hành trên cửa hàng tiện ích}
+\label{sec:4-phat-hanh}
+
+Tiện ích có mục trên hai cửa hàng, Chrome Web Store và Microsoft Edge Add-ons, do tài khoản nhà phát hành của \hakinet{} đăng, với tên \textit{Hakinet Kids - Active Tab Monitor} và phiên bản 1.0.0 theo \code{manifest.json}. Mỗi cửa hàng nhận gói ZIP riêng do \code{build-cws-package.ps1} dựng, và gói Edge không được đưa lên Chrome Web Store. \Bang{tab:4-phat-hanh} liệt kê ID ghi trong \code{distribution.json}; tệp này còn có địa chỉ cập nhật tương ứng của hai kho (\code{clients2.google.com/service/update2/crx} cho Chrome và \code{edge.microsoft.com/extensionwebstorebase/v1/crx} cho Edge). Chỉ có hai ID thật sự khác nhau vì Brave và Cốc Cốc tải tiện ích từ Chrome Web Store nên dùng lại ID và địa chỉ cập nhật của Chrome; trường \code{force_install} là \code{true}, tức bộ cài đặt cài tiện ích bắt buộc. Tên tiện ích và phiên bản khớp \code{manifest.json}; phần mô tả dài trên trang cửa hàng lấy từ mục \textit{Store listing description} trong \code{README.md} (bản tiếng Việt và tiếng Anh). Có thể tra từng trang theo ID: \code{chromewebstore.google.com/detail/<ID>} và \code{microsoftedge.microsoft.com/addons/detail/<ID>}.
+
+\begin{bangbieu}{ID tiện ích và kho phát hành theo từng trình duyệt}{tab:4-phat-hanh}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}p{7.0cm}>{\raggedright\arraybackslash}p{3.0cm}@{}}
+\toprule
+\textbf{Trình duyệt} & \textbf{ID tiện ích} & \textbf{Kho} \\
+\midrule
+Chrome, Brave, Cốc Cốc & \code{odeocomdbilmmgijjknihbgkepkabpfm} & Chrome Web Store \\
+Edge & \code{oabiapfjcildcgppkcgmjejflkainjgp} & Edge Add-ons \\
+\bottomrule
+\end{tabular}
+\end{bangbieu}
+
+Thông tin trang cửa hàng cần nhất quán với hành vi thật: bản mô tả nói rõ tiện ích chỉ gửi URL của tab đang hoạt động (kèm tiêu đề tab làm siêu dữ liệu phụ) tới ứng dụng trên cùng máy, không đọc nội dung trang, mật khẩu, dữ liệu biểu mẫu, phím bấm hay tệp, và bỏ qua các URL nội bộ như \code{chrome://}, \code{edge://}, \code{about:}, \code{file://}. Ba quyền \code{tabs}, \code{webNavigation}, \code{nativeMessaging} phải được giải trình trong phần khai báo quyền, và tiện ích chỉ có ích khi máy đã cài ứng dụng \hakinet{} cùng \nativehost{}. Thư mục \code{store-assets/} có năm ảnh cho trang cửa hàng (biểu tượng, hai ảnh chụp màn hình, hai ảnh quảng bá) và tệp logo \code{extension-logo.png}; \Hinh{fig:4-store-screenshot} là ảnh chụp đầu tiên. Đây là ảnh minh họa dựng cho trang cửa hàng với tên miền ví dụ \code{learn.example}, không phải ảnh chụp lúc tiện ích chạy trên máy thật. Các số liệu như lượt cài hay đánh giá thay đổi theo thời gian nên báo cáo không nêu.
+
+\hinhanh[width=0.8\textwidth]{figures/screenshot-01-active-tab.png}{Ảnh minh họa dùng cho trang cửa hàng: trạng thái tab đang hoạt động trên tên miền ví dụ (ảnh dựng bằng đồ họa, tiện ích thật không có giao diện này)}{fig:4-store-screenshot}
+
+Tóm lại, những phần đã kiểm chứng bằng thực nghiệm là gói ZIP ba tệp bỏ \code{key}, giao thức khung và đường lỗi của \nativehost{} (28 ca, pipe giả) và logic lọc, khử trùng, cổng native (57 ca, \code{chrome} giả). Chưa kiểm chứng việc trình duyệt khởi chạy \nativehost{} qua registry, cài tiện ích bắt buộc, hành vi của \agentsvc{} khi nhận mã WEB và việc chạy trên trình duyệt thật; đồ án cũng không có số liệu người dùng.
+
+Về kết quả chính, thiết kế đạt 83/85 ca kiểm thử, độ trễ ở trạng thái nóng dưới 1 ms và gói phát hành nặng khoảng 19 KB. Hai ca không đạt đều do thứ tự ghi nhớ URL. Phần chưa kiểm chứng gồm trình duyệt thật và \agentsvc{} thật. \Chuong{chap:contrib} phân tích các khó khăn kỹ thuật dẫn tới những kết quả này và hai ca lỗi.

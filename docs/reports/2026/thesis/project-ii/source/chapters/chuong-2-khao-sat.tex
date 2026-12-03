@@ -1,0 +1,146 @@
+\chapter{KHẢO SÁT VÀ PHÂN TÍCH YÊU CẦU}
+\label{chap:requirements}
+
+% Tác nhân use case: vẽ người que, điểm nối (tên) và nhãn đặt dưới.
+\newcommand{\umlactor}[3]{\pic at (#2) {actor=};\coordinate(#1)at($(#2)+(0.25,0.3)$);
+  \node[below,align=center,font=\footnotesize,inner sep=1pt]at($(#2)+(0,-0.25)$){#3};}
+
+Chương này khảo sát các giải pháp hiện có, xác định chức năng cần xây dựng và đặt ra các yêu cầu phi chức năng cho phần mã thuộc đồ án, gồm tiện ích mở rộng, \nativehost{} và thư viện \npw. Dịch vụ \agentsvc, bộ cài đặt và chính sách cài tiện ích thuộc kho mã cha nên chỉ được mô tả ở mức giao diện và hợp đồng.
+
+\section{Khảo sát hiện trạng}
+\label{sec:2-khaosat}
+
+\subsection{Nguồn thông tin}
+
+Đồ án không phỏng vấn hay phát phiếu hỏi, nên báo cáo không có số liệu nào về nhu cầu của phụ huynh hay trẻ em. Yêu cầu được suy ra từ mục tiêu của sản phẩm \hakinet, ứng dụng giúp phụ huynh kiểm soát thời gian dùng máy của trẻ, và từ hợp đồng giao tiếp mà \agentsvc đã quy định. Kho mã cha chỉ có bản nhị phân của \agentsvc (phiên bản 1.0.22), nên hành vi của dịch vụ được xác định qua chú thích và kiểu liệt kê trong \codebr{NamedPipeWrapper/Constants.cs}: mã \code{WEB} dành cho tiện ích trình duyệt và \nativehost{}, còn \code{WEB_FOREGROUND} dành cho bộ theo dõi tiến trình ở tiền cảnh của giao diện \hakinet. Các sản phẩm thương mại chỉ được đối chiếu qua tài liệu chính thức của nhà cung cấp~\cite{google-family-link-chrome,microsoft-family-safety,qustodio-home,kaspersky-safe-kids}, vì tác giả không có điều kiện cài đặt và đo đạc. Tính năng chỉ được ghi nhận khi trang tài liệu nêu rõ; nếu không, báo cáo ghi ``không nêu'' và không suy ra sản phẩm thiếu tính năng đó.
+
+\subsection{So sánh các sản phẩm tương tự}
+
+\Bang{tab:2-sosanh} đặt bốn sản phẩm cạnh tiện ích của đồ án. Ở các cột lọc và giới hạn thời gian, phần việc của \agentsvc được ghi là của dịch vụ chứ không tính cho tiện ích.
+
+\begin{bangbieu}{So sánh các giải pháp theo tài liệu chính thức của nhà cung cấp}{tab:2-sosanh}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{2.6cm}}
+\toprule
+\textbf{Sản phẩm} & \textbf{Lọc hoặc giám sát web} & \textbf{Giới hạn thời gian} & \textbf{Báo cáo hoạt động} & \textbf{Phạm vi, ghi chú}\\
+\midrule
+Google Family Link~\cite{google-family-link-chrome} & Cho phép hoặc chặn trang web trên Chrome của trẻ; hạn chế cài tiện ích mở rộng & Không nêu trên trang này & Không nêu & Gắn với tài khoản của trẻ và Chrome\\
+Microsoft Family Safety~\cite{microsoft-family-safety} & Lọc web chỉ trên Edge; trình duyệt khác bị chặn & Có (Windows, Xbox, Android) & Không nêu & Lọc giới hạn ở một trình duyệt\\
+Qustodio~\cite{qustodio-home} & Giám sát web & Có & Có & Theo trang giới thiệu\\
+Kaspersky Safe Kids~\cite{kaspersky-safe-kids} & Lọc web, lọc trên thiết bị & Có (thời gian màn hình) & Có (web và ứng dụng) & Theo trang giới thiệu\\
+Tiện ích của đồ án & Không lọc; chuyển URL tab đang hoạt động, việc chặn do \agentsvc & Do \agentsvc & Cung cấp dữ liệu URL cho báo cáo của \hakinet & Trình duyệt Chromium trên Windows\\
+\bottomrule
+\end{tabularx}
+\end{bangbieu}
+
+Các sản phẩm thương mại đều có giám sát hoặc lọc web, giới hạn thời gian và báo cáo, nên bài toán này là nhu cầu thật. Hạn chế rõ nhất nằm ở độ phủ trình duyệt: Family Link gắn với tài khoản và Chrome, Family Safety chỉ lọc web trên Edge, nên trẻ dùng một trình duyệt Chromium khác có thể nằm ngoài tầm kiểm soát.
+
+\hakinet đã có dịch vụ nền trên Windows để tính thời gian và áp quy tắc, nhưng còn thiếu một nguồn cho biết tab nào đang hoạt động, ở URL nào, trong nhiều trình duyệt Chromium. Tiện ích của đồ án làm nguồn đó theo sự kiện: mỗi khi tab đang hoạt động đổi URL hoặc tiêu điểm cửa sổ thay đổi, URL được chuyển tới \agentsvc qua \nativehost{} và \term{ống có tên}{named pipe} của Windows. Cụm ``thời gian thực'' trong tên đề tài được hiểu như đã nêu ở \Muc{sec:1-muc-tieu}.
+
+\subsection{Các chức năng cần phát triển}
+
+Từ khảo sát trên, phần mã thuộc đồ án cần có sáu chức năng. Tiện ích phải (i) phát hiện tab đang hoạt động và các thay đổi URL, kể cả ở ứng dụng một trang; (ii) loại các URL nội bộ của trình duyệt và URL lặp lại; (iii) chuyển URL tới \nativehost{} qua cổng Native Messaging. \nativehost{} phải (iv) chuyển tiếp URL tới \agentsvc qua named pipe, ghép được yêu cầu với phản hồi, chịu được lỗi và hết thời gian chờ. Toàn hệ thống phải (v) báo lại được trạng thái khi trình duyệt hoặc \term{dịch vụ nền}{service worker} khởi động lại, và có (vi) quy trình đóng gói cho Chrome Web Store và Edge Add-ons.
+
+\section{Tổng quan chức năng}
+\label{sec:2-tongquan}
+
+Biểu đồ use case dưới đây dùng ký pháp UML 2.5.1~\cite{omg-2017-uml251}. Tiện ích không có giao diện nên người dùng chỉ tác động gián tiếp, qua việc duyệt web. \Hinh{fig:2-uc-tongquat} dùng hình chữ nhật khoanh phần mã thuộc đồ án. Ngoài ranh giới có bốn tác nhân: người dùng duyệt web và chuyển tab; trình duyệt Chromium phát các sự kiện tab, cửa sổ, điều hướng và khởi chạy \nativehost{}; \agentsvc nhận URL qua pipe; quản trị triển khai đóng gói và phát hành tiện ích. Việc tính thời gian, chặn trang, cài \nativehost{} và đặt chính sách cài tiện ích thuộc kho mã cha, nên không vẽ thành use case của hệ thống.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[scale=0.72,transform shape]
+\umlactor{u}{0,4.4}{Người dùng}
+\umlactor{b}{0,0.9}{Trình duyệt\\Chromium}
+\umlactor{q}{0,-2.6}{Quản trị\\triển khai}
+\umlactor{s}{14.6,4.4}{agent-svc}
+\node[usecase,text width=2.4cm](a1)at(4.4,4.4){UC01\\Ghi nhận tab đang hoạt động};
+\node[usecase,text width=2.4cm](a2)at(10.4,4.4){UC02\\Chuyển tiếp URL tới agent-svc};
+\node[usecase,text width=2.4cm](a3)at(4.4,0.5){UC03\\Quét cửa sổ khi khởi động};
+\node[usecase,text width=2.4cm](a4)at(4.4,-2.9){UC04\\Đóng gói bản phân phối};
+\node[sysbound={Tiện ích và Native Host},fit=(a1)(a2)(a3)(a4)](sb){};
+\draw[uml assoc](u)--(a1);
+\draw[uml assoc](b)--(a3);
+\draw[uml assoc](q)--(a4);
+\draw[uml assoc](s)--(a2);
+\draw[uml assoc](b)--(a1.south west);
+\draw[uml dep](a1)--node[lbl,above,pos=0.5]{«include»}(a2);
+\draw[uml dep](a3)--node[lbl,right,pos=0.5]{«include»}(a1);
+\end{tikzpicture}
+\caption{Biểu đồ use case tổng quát của phần mã thuộc đồ án}
+\label{fig:2-uc-tongquat}
+\end{figure}
+
+UC01 bao hàm UC02 vì mỗi lần ghi nhận hợp lệ đều kết thúc bằng việc chuyển URL tới \agentsvc; UC03 bao hàm UC01 vì việc quét khi khởi động dùng lại đúng chuỗi xử lý ghi nhận. UC01 phân rã thành lọc URL nội bộ (UC01.1), khử trùng URL theo tab (UC01.2) và gửi URL qua cổng native (UC01.3), cùng kết nối lại cổng (UC01.4) và dọn bộ nhớ khử trùng (UC01.5). UC02 do \nativehost{} thực hiện, gồm đọc khung (UC02.1), kết nối named pipe (UC02.2), gửi yêu cầu \code{WEB} rồi chờ phản hồi (UC02.3) và hai ngoại lệ (UC02.4, UC02.5).
+
+Luồng chính ghép các use case này như sau. Khi trình duyệt phát sự kiện, tiện ích kiểm tra tab có đang hoạt động và URL có thuộc loại cần theo dõi (UC01.1), URL có khác URL đã ghi nhớ cho tab (UC01.2) và cổng native có sẵn sàng (UC01.3, UC01.4). Điều kiện nào sai thì quy trình dừng lặng lẽ, không ảnh hưởng tới việc duyệt web. Sau đó \nativehost{} kiểm tra thông điệp, chuyển tiếp tới \agentsvc và đợi phản hồi. Phản hồi có quay về trình duyệt nhưng tiện ích không đăng ký trình nhận \code{port.onMessage}, nên cờ chặn trong đó không được dùng; việc chặn trang do thành phần của kho mã cha thực hiện.
+
+\section{Đặc tả chức năng}
+\label{sec:2-dactachucnang}
+
+Hai use case quyết định hành vi mà người ngoài quan sát được là UC01 và UC02; \Bang{tab:2-dt-uc01} và \Bang{tab:2-dt-uc02} theo khuôn chung gồm tên, tác nhân, tiền điều kiện, luồng chính và luồng thay thế. UC01.2, UC01.3, UC03 và UC04 được mô tả bằng văn bản. Tám use case con còn lại chỉ là các bước nhỏ trong hai use case trên: ở tiện ích gồm lọc URL nội bộ (UC01.1), giữ cổng native luôn dùng được (UC01.4) và dọn bảng khử trùng khi tab đóng hay bị thay (UC01.5); ở \nativehost{} gồm đọc khung thông điệp (UC02.1), kết nối named pipe (UC02.2), chuyển tiếp yêu cầu rồi chờ phản hồi (UC02.3), trả lỗi có kiểm soát (UC02.4) và dừng host khi khung vi phạm (UC02.5). Luồng chính và các nhánh lỗi của chúng được trình bày cùng mã nguồn và ca kiểm thử ở \Chuong{chap:design}. Việc đối chiếu từng use case với hàm trong mã nguồn và ca kiểm thử nằm ở \Chuong{chap:design}.
+
+% Bảng đặc tả: dùng môi trường bảng nổi để một use case không bị tách qua hai trang.
+\newcommand{\dactauc}[7]{%
+\begin{center}\begin{minipage}{\linewidth}\centering\captionof{table}{#2}\label{#1}\footnotesize\setstretch{1.1}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{12.2cm}@{}}
+\toprule
+\textbf{Tên} & #3\\
+\midrule
+\textbf{Tác nhân} & #4\\
+\textbf{Tiền điều kiện} & #5\\
+\textbf{Luồng chính} & #6\\
+\textbf{Luồng thay thế, ngoại lệ} & #7\\
+\bottomrule
+\end{tabular}
+\end{minipage}\end{center}}
+
+\dactauc{tab:2-dt-uc01}{Đặc tả UC01 Ghi nhận tab đang hoạt động}{UC01 Ghi nhận tab đang hoạt động}
+{Trình duyệt Chromium (kích hoạt); Người dùng (gián tiếp)}
+{Tiện ích đã được cài và bật; dịch vụ nền đang chạy hoặc được sự kiện đánh thức~\cite{chrome-sw-lifecycle}.}
+{(1) Người dùng chuyển tab, mở trang hoặc đổi cửa sổ. (2) Trình duyệt phát một sự kiện trong số \code{tabs.onActivated}, \code{tabs.onUpdated}, \code{tabs.onReplaced}, \code{windows.onFocusChanged}, \code{webNavigation.onCommitted}, \code{webNavigation.onHistoryStateUpdated}~\cite{chrome-api-tabs,chrome-api-webnavigation}. (3) Tiện ích xác định tab và kiểm tra tab đang hoạt động. (4) Tiện ích thực hiện UC01.1, UC01.2 rồi UC01.3; URL được chuyển tới \nativehost.}
+{(a) \code{tabs.onUpdated} không kèm \code{url} và chưa hoàn tất tải: bỏ qua. (b) Tab đã đóng khi truy vấn: nuốt lỗi, không gửi. (c) Không có cửa sổ nào ở tiêu điểm: không truy vấn. (d) Sự kiện điều hướng của khung con: bỏ qua. (e) Tab không ở trạng thái hoạt động: không gửi.}
+
+UC01 được kích hoạt từ chín điểm đăng ký sự kiện trong \code{service_worker.js}. Điều kiện tab đang hoạt động được kiểm tra ở mọi đường vào, nên tab nền không bao giờ được báo. Bước gửi cuối cùng (UC01.3) là đường duy nhất để tiện ích liên lạc ra ngoài trình duyệt, qua cổng do \code{runtime.connectNative} tạo~\cite{chrome-api-runtime,chrome-native-messaging}. Thông điệp là một đối tượng JSON~\cite{bray-2017-rfc8259} với bảy trường \code{type}, \code{url}, \code{title}, \code{tabId}, \code{windowId}, \code{browser} và \code{timestamp}; nếu không tạo được cổng hoặc gửi lỗi, cổng bị bỏ và lần sau được kết nối lại (UC01.4).
+
+UC01.2 khử trùng URL theo tab: tiện ích tra bộ nhớ ánh xạ mã tab sang URL gần nhất; nếu URL trùng thì dừng, nếu khác thì ghi nhớ URL mới rồi cho UC01.3 tiếp tục. Mục của tab bị xóa khi tab đóng hoặc bị thay thế, và bộ nhớ mất khi dịch vụ nền bị dừng. Thứ tự ghi nhớ so với việc gửi là một ngoại lệ về độ tin cậy, được phân tích ở \Muc{sec:5-khu-trung}.
+
+\dactauc{tab:2-dt-uc02}{Đặc tả UC02 Chuyển tiếp URL tới agent-svc}{UC02 Chuyển tiếp URL tới agent-svc}
+{Trình duyệt Chromium (khởi chạy \nativehost{}); agent-svc (nhận yêu cầu, ngoài phạm vi mã nguồn)}
+{Tên máy chủ gốc và \code{allowed_origins} đã được đăng ký~\cite{chrome-native-messaging,edge-native-messaging}; \agentsvc chạy và đã mở named pipe \code{hkn-agent-ipc-name}.}
+{(1) Host đọc khung độ dài và tải JSON. (2) Host kiểm tra \code{type} là \code{activeTab} và \code{url} không rỗng. (3) Host sinh mã tương quan và bảo đảm kết nối pipe. (4) Host gửi \code{IpcMessage} mang mã \code{WEB} (bằng 7) với URL. (5) Host chờ phản hồi cùng mã tương quan. (6) Host ghi \code{NativeResponse} gồm \code{Ok}, \code{Url}, \code{Blocked}, \code{ServerMessage}, \code{Error}.}
+{(a) JSON hỏng, \code{type} sai hoặc \code{url} rỗng: trả lỗi và tiếp tục vòng lặp. (b) Pipe không có: trả lỗi sau thời gian chờ kết nối. (c) \agentsvc im lặng: trả lỗi hết thời gian chờ phản hồi. (d) Độ dài khung không hợp lệ hoặc luồng bị cắt: \nativehost{} thoát, không trả phản hồi. (e) Mất kết nối giữa chừng: các yêu cầu chờ bị hủy và thông điệp sau dựng lại pipe.}
+
+\nativehost{} đóng thông điệp thành \code{IpcMessage} mã hóa bằng MessagePack~\cite{msgpack-spec,messagepack-csharp} rồi gửi qua named pipe~\cite{ms-win32-named-pipes}. Host xử lý từng thông điệp một, nên khi gặp lỗi hết thời gian chờ thì thông điệp đến sau phải chờ theo. Các giá trị cụ thể về kích thước tối đa và thời hạn được đối chiếu ở \Chuong{chap:design}.
+
+UC03 và UC04 không có bảng riêng. Dịch vụ nền của Manifest V3 bị trình duyệt dừng khi rảnh và chỉ được đánh thức lại bằng sự kiện~\cite{chrome-sw-lifecycle,chrome-mv3-overview}, nên UC03 liệt kê các cửa sổ kiểu \code{normal}, chọn cửa sổ đang ở tiêu điểm và chạy UC01 cho tab hoạt động của nó mỗi khi tiện ích được nạp, để \agentsvc biết ngay tab hiện tại. UC04 thuộc quy trình phát hành: tập lệnh \code{build-cws-package.ps1} kiểm tra manifest, phiên bản và biểu tượng, ghi lại manifest không có trường \code{key} vì cửa hàng không cho phép~\cite{chrome-webstore-policies}, nén ZIP cho Chrome Web Store và Edge Add-ons, rồi mở lại ZIP để so khớp danh sách tệp và in giá trị SHA-256.
+
+\section{Yêu cầu phi chức năng}
+\label{sec:2-phichucnang}
+
+Yêu cầu phi chức năng chia thành bảy nhóm là hiệu năng, độ tin cậy, riêng tư, bảo mật, tương thích trình duyệt, bảo trì và triển khai, theo cách tiếp cận chất lượng gắn với các thuộc tính như khả dụng, bảo mật, khả năng sửa đổi~\cite{bass-2021-sap}. Các chỉ tiêu định lượng do tác giả tự đặt, không xuất phát từ khảo sát người dùng. \Bang{tab:2-nfr} chỉ nêu yêu cầu, chỉ tiêu và cách kiểm chứng; số đo và mức đạt được báo cáo ở \Chuong{chap:design}.
+
+{\footnotesize\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.3cm}>{\raggedright\arraybackslash}p{6.2cm}>{\raggedright\arraybackslash}p{6.4cm}@{}}
+\caption{Yêu cầu phi chức năng, chỉ tiêu và cách kiểm chứng}\label{tab:2-nfr}\\
+\toprule
+\textbf{Mã} & \textbf{Yêu cầu và chỉ tiêu} & \textbf{Cách kiểm chứng}\\
+\midrule\endfirsthead
+\toprule
+\textbf{Mã} & \textbf{Yêu cầu và chỉ tiêu} & \textbf{Cách kiểm chứng}\\
+\midrule\endhead
+\bottomrule\endfoot
+NFR-01 & Hiệu năng: độ trễ khứ hồi của \nativehost{} ở trạng thái nóng có p99 không quá \SI{5}{ms}; khởi động nguội không quá \SI{500}{ms}; bộ nhớ làm việc không quá \SI{64}{MiB} & Đo thực nghiệm độ trễ, thời gian khởi động và bộ nhớ của \nativehost{} với pipe giả\\
+NFR-02 & Độ tin cậy: \nativehost{} không thoát vì dữ liệu hỏng ở mức thông điệp; thời gian chờ có giới hạn; tự phục hồi khi pipe có lại & Bộ ca kiểm thử tự động của \nativehost{}, gồm các ca dữ liệu hỏng, pipe vắng và phản hồi quá hạn\\
+NFR-03 & Độ tin cậy: không mất báo cáo khi kênh lỗi tạm thời & Ca kiểm thử dịch vụ nền mô phỏng lỗi kết nối và lỗi gửi\\
+NFR-04 & Riêng tư: quyền tối thiểu, không đọc nội dung trang, không lưu bền & Đọc \code{manifest.json} và mã nguồn~\cite{chrome-webstore-userdata,chrome-api-storage}; lưu ý URL đầy đủ có thể chứa chuỗi truy vấn nhạy cảm và cần được công bố~\cite{chrome-webstore-policies}\\
+NFR-05 & Bảo mật: chỉ nguồn gốc (origin) đã khai báo mới gọi được \nativehost{}; giới hạn kích thước thông điệp & Đọc cấu hình \code{allowed_origins}; ca kiểm thử khung quá lớn; quyền truy cập pipe do \agentsvc đặt, chưa xác minh~\cite{ms-named-pipe-security}\\
+NFR-06 & Tương thích: Chrome, Edge, Brave và Cốc Cốc trên Windows & Ca kiểm thử chọn không gian tên \code{chrome} hoặc \code{browser}; chạy thật trên từng trình duyệt chưa được thực hiện\\
+NFR-07 & Bảo trì: mã gọn, có bộ kiểm thử tự động, hằng số tập trung & Thống kê mã nguồn và số ca kiểm thử; đọc mã\\
+NFR-08 & Triển khai: gói nhỏ, cùng nội dung cho hai cửa hàng, không chứa \code{key} & Chạy tập lệnh đóng gói, so khớp danh sách tệp và SHA-256; cài tiện ích bắt buộc và đăng ký \nativehost{} thuộc kho mã cha, chưa xác minh mã~\cite{chrome-enterprise-forcelist}\\
+\end{longtable}}
+
+NFR-01 chỉ tính chi phí của \nativehost{}; độ trễ phía \agentsvc không nằm trong phạm vi đo. NFR-06 giới hạn ở Windows vì \nativehost{} nhắm tới \code{net8.0-windows10.0.17763.0} và được đăng ký qua registry.
+
+\section{Kết luận chương}
+\label{sec:2-ketluan}
+
+Khảo sát cho thấy các giải pháp hiện có đều đã có lọc web và giới hạn thời gian, nhưng độ phủ trình duyệt còn hẹp. Chỉ tiện ích trình duyệt cho biết địa chỉ tab đang xem mà không cần can thiệp vào nội dung trang, nên đồ án chọn hướng này, với bốn use case chính, tám yêu cầu phi chức năng có chỉ tiêu kiểm chứng và phạm vi tách rõ khỏi kho mã cha. Chương sau trình bày các công nghệ dùng để hiện thực những yêu cầu đó.

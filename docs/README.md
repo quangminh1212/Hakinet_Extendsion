@@ -12,4 +12,4 @@ Thư mục này lưu các báo cáo của repo cùng tệp nguồn đi kèm. T�
 
 ## Danh mục
 
-Hiện chưa lưu báo cáo nào trong docs.
+- `reports/2026/thesis/project-ii/` - Báo cáo đồ án học phần Project II (12/2026): "Xây dựng tiện ích mở rộng hỗ trợ ứng dụng Hakinet đo thời gian sử dụng web theo thời gian thực". Bản phát hành: [report.pdf](reports/2026/thesis/project-ii/report.pdf); nguồn LaTeX: [source/](reports/2026/thesis/project-ii/source/); đầu ra dựng: `build/main.pdf`.

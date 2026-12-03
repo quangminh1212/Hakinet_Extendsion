@@ -1,0 +1,522 @@
+{
+  "runAt": "2026-12-02T13:37:07.599Z",
+  "node": "v24.18.1",
+  "total": 57,
+  "passed": 55,
+  "failed": 2,
+  "cases": [
+    {
+      "id": "SW-U01",
+      "group": "U",
+      "goal": "URL nội bộ hoặc không hợp lệ bị bỏ qua",
+      "input": "\"chrome://settings\"",
+      "expected": "không gửi",
+      "actual": "không gửi",
+      "pass": true
+    },
+    {
+      "id": "SW-U02",
+      "group": "U",
+      "goal": "URL nội bộ hoặc không hợp lệ bị bỏ qua",
+      "input": "\"edge://settings\"",
+      "expected": "không gửi",
+      "actual": "không gửi",
+      "pass": true
+    },
+    {
+      "id": "SW-U03",
+      "group": "U",
+      "goal": "URL nội bộ hoặc không hợp lệ bị bỏ qua",
+      "input": "\"about:blank\"",
+      "expected": "không gửi",
+      "actual": "không gửi",
+      "pass": true
+    },
+    {
+      "id": "SW-U04",
+      "group": "U",
+      "goal": "URL nội bộ hoặc không hợp lệ bị bỏ qua",
+      "input": "\"file:///C:/a.txt\"",
+      "expected": "không gửi",
+      "actual": "không gửi",
+      "pass": true
+    },
+    {
+      "id": "SW-U05",
+      "group": "U",
+      "goal": "URL nội bộ hoặc không hợp lệ bị bỏ qua",
+      "input": "\"chrome-extension://abc/page.html\"",
+      "expected": "không gửi",
+      "actual": "không gửi",
+      "pass": true
+    },
+    {
+      "id": "SW-U06",
+      "group": "U",
+      "goal": "URL nội bộ hoặc không hợp lệ bị bỏ qua",
+      "input": "\"extension://abc/p\"",
+      "expected": "không gửi",
+      "actual": "không gửi",
+      "pass": true
+    },
+    {
+      "id": "SW-U07",
+      "group": "U",
+      "goal": "URL nội bộ hoặc không hợp lệ bị bỏ qua",
+      "input": "\"devtools://devtools/bundled/x.html\"",
+      "expected": "không gửi",
+      "actual": "không gửi",
+      "pass": true
+    },
+    {
+      "id": "SW-U08",
+      "group": "U",
+      "goal": "URL web hợp lệ được gửi",
+      "input": "\"http://example.com/\"",
+      "expected": "gửi 1 thông điệp",
+      "actual": "gửi 1 thông điệp",
+      "pass": true
+    },
+    {
+      "id": "SW-U09",
+      "group": "U",
+      "goal": "URL web hợp lệ được gửi",
+      "input": "\"https://example.com/a?b=1\"",
+      "expected": "gửi 1 thông điệp",
+      "actual": "gửi 1 thông điệp",
+      "pass": true
+    },
+    {
+      "id": "SW-U10",
+      "group": "U",
+      "goal": "URL nội bộ hoặc không hợp lệ bị bỏ qua",
+      "input": "\"\"",
+      "expected": "không gửi",
+      "actual": "không gửi",
+      "pass": true
+    },
+    {
+      "id": "SW-U11",
+      "group": "U",
+      "goal": "URL nội bộ hoặc không hợp lệ bị bỏ qua",
+      "input": "null",
+      "expected": "không gửi",
+      "actual": "không gửi",
+      "pass": true
+    },
+    {
+      "id": "SW-U12",
+      "group": "U",
+      "goal": "URL nội bộ hoặc không hợp lệ bị bỏ qua",
+      "input": "12345",
+      "expected": "không gửi",
+      "actual": "không gửi",
+      "pass": true
+    },
+    {
+      "id": "SW-U13",
+      "group": "U",
+      "goal": "URL nội bộ hoặc không hợp lệ bị bỏ qua",
+      "input": "undefined",
+      "expected": "không gửi",
+      "actual": "không gửi",
+      "pass": true
+    },
+    {
+      "id": "SW-U14",
+      "group": "U",
+      "goal": "URL nội bộ hoặc không hợp lệ bị bỏ qua",
+      "input": "\"CHROME://Settings\"",
+      "expected": "không gửi",
+      "actual": "không gửi",
+      "pass": true
+    },
+    {
+      "id": "SW-U15",
+      "group": "U",
+      "goal": "URL nội bộ hoặc không hợp lệ bị bỏ qua",
+      "input": "\"Edge://Flags\"",
+      "expected": "không gửi",
+      "actual": "không gửi",
+      "pass": true
+    },
+    {
+      "id": "SW-U16",
+      "group": "U",
+      "goal": "URL nội bộ hoặc không hợp lệ bị bỏ qua",
+      "input": "\"ABOUT:blank\"",
+      "expected": "không gửi",
+      "actual": "không gửi",
+      "pass": true
+    },
+    {
+      "id": "SW-U17",
+      "group": "U",
+      "goal": "URL web hợp lệ được gửi",
+      "input": "\"HTTPS://Example.COM/\"",
+      "expected": "gửi 1 thông điệp",
+      "actual": "gửi 1 thông điệp",
+      "pass": true
+    },
+    {
+      "id": "SW-U18",
+      "group": "U",
+      "goal": "URL web hợp lệ được gửi",
+      "input": "\"https://vi.wikipedia.org/wiki/Việt_Nam\"",
+      "expected": "gửi 1 thông điệp",
+      "actual": "gửi 1 thông điệp",
+      "pass": true
+    },
+    {
+      "id": "SW-X01",
+      "group": "X",
+      "goal": "Đặc tính: scheme không thuộc danh sách tiền tố nội bộ vẫn được gửi (cơ chế danh sách đen)",
+      "input": "\"brave://settings\"",
+      "expected": "gửi 1 thông điệp (không khớp tiền tố nào)",
+      "actual": "gửi 1 thông điệp",
+      "pass": true
+    },
+    {
+      "id": "SW-X02",
+      "group": "X",
+      "goal": "Đặc tính: scheme không thuộc danh sách tiền tố nội bộ vẫn được gửi (cơ chế danh sách đen)",
+      "input": "\"view-source:https://a.com/\"",
+      "expected": "gửi 1 thông điệp (không khớp tiền tố nào)",
+      "actual": "gửi 1 thông điệp",
+      "pass": true
+    },
+    {
+      "id": "SW-X03",
+      "group": "X",
+      "goal": "Đặc tính: scheme không thuộc danh sách tiền tố nội bộ vẫn được gửi (cơ chế danh sách đen)",
+      "input": "\"chrome-untrusted://x/\"",
+      "expected": "gửi 1 thông điệp (không khớp tiền tố nào)",
+      "actual": "gửi 1 thông điệp",
+      "pass": true
+    },
+    {
+      "id": "SW-X04",
+      "group": "X",
+      "goal": "Đặc tính: scheme không thuộc danh sách tiền tố nội bộ vẫn được gửi (cơ chế danh sách đen)",
+      "input": "\"data:text/html,hi\"",
+      "expected": "gửi 1 thông điệp (không khớp tiền tố nào)",
+      "actual": "gửi 1 thông điệp",
+      "pass": true
+    },
+    {
+      "id": "SW-X05",
+      "group": "X",
+      "goal": "Đặc tính: scheme không thuộc danh sách tiền tố nội bộ vẫn được gửi (cơ chế danh sách đen)",
+      "input": "\"ftp://a.com/\"",
+      "expected": "gửi 1 thông điệp (không khớp tiền tố nào)",
+      "actual": "gửi 1 thông điệp",
+      "pass": true
+    },
+    {
+      "id": "SW-D01",
+      "group": "D",
+      "goal": "Cùng URL hai lần trên một tab chỉ gửi một thông điệp",
+      "input": "onUpdated(url) rồi onUpdated(status=complete), cùng URL",
+      "expected": "1 thông điệp",
+      "actual": "1 thông điệp",
+      "pass": true
+    },
+    {
+      "id": "SW-D02",
+      "group": "D",
+      "goal": "Đổi URL trong cùng tab thì gửi lại",
+      "input": "URL A rồi URL B trên tab 1",
+      "expected": "2 thông điệp (A, B)",
+      "actual": "[\"https://a.com/\",\"https://b.com/\"]",
+      "pass": true
+    },
+    {
+      "id": "SW-D03",
+      "group": "D",
+      "goal": "Khử trùng độc lập giữa các tab",
+      "input": "cùng URL trên tab 1 và tab 2",
+      "expected": "2 thông điệp",
+      "actual": "2 thông điệp",
+      "pass": true
+    },
+    {
+      "id": "SW-D04",
+      "group": "D",
+      "goal": "onRemoved xóa ghi nhớ của tab",
+      "input": "gửi A; onRemoved(1); gửi lại A trên tab id 1",
+      "expected": "2 thông điệp",
+      "actual": "2 thông điệp",
+      "pass": true
+    },
+    {
+      "id": "SW-D05",
+      "group": "D",
+      "goal": "onReplaced xóa ghi nhớ của tab bị thay và gửi tab thay thế",
+      "input": "tab 1 gửi A; onReplaced(2,1); onUpdated tab 1 cùng URL A",
+      "expected": "tabId lần lượt 1, 2, 1",
+      "actual": "tabId [1,2,1]",
+      "pass": true
+    },
+    {
+      "id": "SW-A01",
+      "group": "A",
+      "goal": "Tab không active không gửi (onUpdated)",
+      "input": "onUpdated với tab.active=false",
+      "expected": "không gửi",
+      "actual": "0 thông điệp",
+      "pass": true
+    },
+    {
+      "id": "SW-A02",
+      "group": "A",
+      "goal": "Tab không active không gửi (onActivated rồi tabs.get)",
+      "input": "tabs.get trả active=false",
+      "expected": "không gửi",
+      "actual": "0 thông điệp",
+      "pass": true
+    },
+    {
+      "id": "SW-A03",
+      "group": "A",
+      "goal": "onActivated gửi tab đang active",
+      "input": "tab active",
+      "expected": "1 thông điệp",
+      "actual": "1 thông điệp",
+      "pass": true
+    },
+    {
+      "id": "SW-A04",
+      "group": "A",
+      "goal": "onUpdated không có url và không có status=complete bị bỏ qua",
+      "input": "changeInfo {title:\"x\"}",
+      "expected": "không gửi",
+      "actual": "0 thông điệp",
+      "pass": true
+    },
+    {
+      "id": "SW-A05",
+      "group": "A",
+      "goal": "onUpdated với status=complete gửi khi tab active",
+      "input": "changeInfo {status:\"complete\"}",
+      "expected": "1 thông điệp",
+      "actual": "1 thông điệp",
+      "pass": true
+    },
+    {
+      "id": "SW-A06",
+      "group": "A",
+      "goal": "tabs.get từ chối (tab đã đóng) được nuốt lỗi",
+      "input": "tabs.get reject với tabId không tồn tại",
+      "expected": "không gửi, không ngoại lệ",
+      "actual": "không gửi, không ngoại lệ",
+      "pass": true
+    },
+    {
+      "id": "SW-W01",
+      "group": "W",
+      "goal": "windows.onFocusChanged với WINDOW_ID_NONE không truy vấn và không gửi",
+      "input": "windowId = -1",
+      "expected": "không gửi",
+      "actual": "0 thông điệp",
+      "pass": true
+    },
+    {
+      "id": "SW-W02",
+      "group": "W",
+      "goal": "windows.onFocusChanged với cửa sổ hợp lệ gửi tab active",
+      "input": "windowId = 10",
+      "expected": "1 thông điệp, windowId=10",
+      "actual": "1 thông điệp",
+      "pass": true
+    },
+    {
+      "id": "SW-W03",
+      "group": "W",
+      "goal": "Khi nạp, scanFocusedWindow gửi tab của cửa sổ đang focus",
+      "input": "getAll trả hai cửa sổ, cửa sổ 11 focused",
+      "expected": "chỉ URL của cửa sổ 11",
+      "actual": "[\"https://focused.example/\"]",
+      "pass": true
+    },
+    {
+      "id": "SW-W04",
+      "group": "W",
+      "goal": "windows.getAll lỗi lúc khởi động được nuốt lỗi",
+      "input": "getAll reject",
+      "expected": "nạp thành công, không gửi",
+      "actual": "nạp thành công, 0 thông điệp",
+      "pass": true
+    },
+    {
+      "id": "SW-N01",
+      "group": "N",
+      "goal": "webNavigation.onCommitted bỏ qua frame con",
+      "input": "frameId = 3",
+      "expected": "không gửi",
+      "actual": "0 thông điệp",
+      "pass": true
+    },
+    {
+      "id": "SW-N02",
+      "group": "N",
+      "goal": "webNavigation.onCommitted với frameId 0 gửi tab",
+      "input": "frameId = 0",
+      "expected": "1 thông điệp",
+      "actual": "1 thông điệp",
+      "pass": true
+    },
+    {
+      "id": "SW-N03",
+      "group": "N",
+      "goal": "onHistoryStateUpdated (SPA) chỉ xử lý frameId 0",
+      "input": "frameId 2 rồi frameId 0",
+      "expected": "0 rồi 1 thông điệp",
+      "actual": "0 rồi 1 thông điệp",
+      "pass": true
+    },
+    {
+      "id": "SW-C01",
+      "group": "C",
+      "goal": "Cấu trúc thông điệp gửi đi",
+      "input": "tab {id:7, windowId:3, title:\"Tiêu đề\"}",
+      "expected": "type=activeTab, url, title, tabId=7, windowId=3, browser=chromium, timestamp nguyên; tên host com.hakinet.kids.browser",
+      "actual": "{\"keys\":\"browser,tabId,timestamp,title,type,url,windowId\",\"host\":\"com.hakinet.kids.browser\",\"type\":\"activeTab\",\"tabId\":7,\"windowId\":3,\"browser\":\"chromium\"}",
+      "pass": true
+    },
+    {
+      "id": "SW-C02",
+      "group": "C",
+      "goal": "Giá trị mặc định: title thiếu thành chuỗi rỗng, tabId/windowId không nguyên thành -1",
+      "input": "tab {id:\"x\", windowId:undefined, title:undefined}",
+      "expected": "title=\"\", tabId=-1, windowId=-1",
+      "actual": "{\"title\":\"\",\"tabId\":-1,\"windowId\":-1}",
+      "pass": true
+    },
+    {
+      "id": "SW-C03",
+      "group": "C",
+      "goal": "Tái sử dụng một cổng native cho nhiều thông điệp",
+      "input": "3 URL khác nhau lần lượt",
+      "expected": "connectNative gọi 1 lần, 3 thông điệp",
+      "actual": "connect=1, posts=3",
+      "pass": true
+    },
+    {
+      "id": "SW-C04",
+      "group": "C",
+      "goal": "Kết nối native thất bại: ghi cảnh báo, không ném ngoại lệ, tự kết nối lại ở lần gửi sau",
+      "input": "connectNative ném lỗi 1 lần; gửi A rồi B",
+      "expected": "lần 1 không gửi; lần 2 kết nối lại và gửi B; 1 cảnh báo",
+      "actual": "connect=2, posts=[\"https://b.com/\"], warn=1",
+      "pass": true
+    },
+    {
+      "id": "SW-C05",
+      "group": "C",
+      "goal": "Điểm yếu thực tế: URL gặp lỗi kết nối bị coi là đã gửi nên không được gửi lại",
+      "input": "connectNative ném lỗi 1 lần; cùng URL A xuất hiện hai lần",
+      "expected": "thiết kế lý tưởng: gửi lại A ở lần 2 (1 thông điệp)",
+      "actual": "posts=0, connect=1",
+      "pass": false
+    },
+    {
+      "id": "SW-C06",
+      "group": "C",
+      "goal": "onDisconnect đặt lại cổng; lần gửi sau kết nối lại",
+      "input": "port.onDisconnect kích hoạt rồi gửi B",
+      "expected": "connectNative 2 lần, 2 thông điệp",
+      "actual": "connect=2, posts=2",
+      "pass": true
+    },
+    {
+      "id": "SW-C07",
+      "group": "C",
+      "goal": "postMessage ném lỗi: ngắt cổng và kết nối lại ở lần sau",
+      "input": "postMessage ném lỗi 1 lần; gửi A rồi B",
+      "expected": "cổng 1 bị disconnect; B gửi qua cổng 2; 1 cảnh báo",
+      "actual": "p0.disconnected=true, connect=2, posts=[\"https://b.com/\"]",
+      "pass": true
+    },
+    {
+      "id": "SW-C08",
+      "group": "C",
+      "goal": "onDisconnect trễ của cổng cũ không xóa cổng mới (so sánh nativePort === port)",
+      "input": "cổng 0 phát onDisconnect sau khi cổng 1 đã được tạo; gửi C",
+      "expected": "chỉ 2 lần connectNative",
+      "actual": "connect=2, posts=[\"https://b.com/\",\"https://c.com/\"]",
+      "pass": true
+    },
+    {
+      "id": "SW-C09",
+      "group": "C",
+      "goal": "Điểm yếu thực tế: URL gặp lỗi postMessage bị coi là đã gửi nên không được gửi lại",
+      "input": "postMessage ném lỗi 1 lần; cùng URL A xuất hiện hai lần",
+      "expected": "thiết kế lý tưởng: gửi lại A (1 thông điệp)",
+      "actual": "posts=0",
+      "pass": false
+    },
+    {
+      "id": "SW-C10",
+      "group": "C",
+      "goal": "Mã không đăng ký trình nhận phản hồi từ host (không có port.onMessage)",
+      "input": "quét mã nguồn tìm onMessage",
+      "expected": "không có (Blocked trong phản hồi không được extension sử dụng)",
+      "actual": "không có onMessage",
+      "pass": true
+    },
+    {
+      "id": "SW-B01",
+      "group": "B",
+      "goal": "chrome.runtime có mặt thì dùng chrome",
+      "input": "chrome có runtime",
+      "expected": "gửi bình thường",
+      "actual": "1 thông điệp",
+      "pass": true
+    },
+    {
+      "id": "SW-B02",
+      "group": "B",
+      "goal": "Chỉ có browser (Cốc Cốc) thì dùng browser",
+      "input": "chrome undefined, browser có runtime",
+      "expected": "nạp và gửi bình thường",
+      "actual": "1 thông điệp",
+      "pass": true
+    },
+    {
+      "id": "SW-B03",
+      "group": "B",
+      "goal": "chrome tồn tại nhưng thiếu runtime thì dùng browser",
+      "input": "chrome={}, browser có runtime",
+      "expected": "nạp và gửi bình thường",
+      "actual": "1 thông điệp",
+      "pass": true
+    },
+    {
+      "id": "SW-B04",
+      "group": "B",
+      "goal": "Không có không gian tên nào: nạp ném TypeError (ghi nhận hành vi)",
+      "input": "không có chrome và browser",
+      "expected": "TypeError khi nạp",
+      "actual": "TypeError",
+      "pass": true
+    },
+    {
+      "id": "SW-E01",
+      "group": "E",
+      "goal": "Đăng ký đúng 9 trình lắng nghe sự kiện, mỗi loại một lần",
+      "input": "đếm listener",
+      "expected": "9 sự kiện, mỗi sự kiện 1",
+      "actual": "{\"tabsOnActivated\":1,\"tabsOnUpdated\":1,\"tabsOnReplaced\":1,\"tabsOnRemoved\":1,\"winOnFocus\":1,\"navCommitted\":1,\"navHistory\":1,\"onInstalled\":1,\"onStartup\":1}",
+      "pass": true
+    },
+    {
+      "id": "SW-E02",
+      "group": "E",
+      "goal": "Hai tab liên tiếp không trộn lẫn tabId",
+      "input": "tab 1 URL A, tab 2 URL B",
+      "expected": "tabId khớp URL",
+      "actual": "[[1,\"https://a.com/\"],[2,\"https://b.com/\"]]",
+      "pass": true
+    }
+  ]
+}

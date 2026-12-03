@@ -1,0 +1,22 @@
+\chapter{KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN}
+\label{chap:conclusion}
+
+Đồ án hoàn thành tiện ích, \nativehost{} và quy trình đóng gói; 55/57 ca kiểm thử của dịch vụ nền và 28/28 ca của \nativehost{} đạt. Các hạn chế còn lại, chủ yếu về cách kiểm chứng và phạm vi mã nguồn, là cơ sở cho hướng làm tiếp ở cuối chương.
+
+\section{Kết luận}
+\label{sec:6-ketluan}
+
+Đồ án đã dựng và kiểm thử được chuỗi truyền dữ liệu từ trình duyệt đến ranh giới của \agentsvc. Sản phẩm gồm bốn phần: (i) tiện ích Manifest V3 có một \term{dịch vụ nền}{service worker}, chỉ xin ba quyền và không dùng kịch bản nội dung; (ii) \nativehost{} viết bằng .NET 8, chuyển thông điệp từ giao thức Native Messaging sang \term{ống có tên}{named pipe} theo định dạng MessagePack; (iii) thư viện \npw{} do dự án tự duy trì; (iv) kịch bản đóng gói tạo một gói cài đặt dùng chung cho Chrome Web Store và Edge Add-ons. Kiểm thử và đo hiệu năng chạy trên đối tượng \code{chrome} giả và máy chủ pipe giả (\Muc{sec:4-kiem-thu}, \Muc{sec:4-hieu-nang}). Trong phạm vi đã đo, mã đáp ứng các hành vi đã thiết kế, trừ những ca lỗi được phân tích ở \Chuong{chap:contrib}.
+
+Sản phẩm không cùng loại với các giải pháp đã khảo sát ở \Chuong{chap:requirements} \cite{google-family-link-chrome,microsoft-family-safety,qustodio-home,kaspersky-safe-kids}. Nó chỉ là thành phần thu thập ở phía trình duyệt: phát hiện tab đang hoạt động rồi chuyển URL cho \agentsvc{} trên cùng máy, còn việc tính giờ, lưu trữ và báo cáo nằm ngoài. Vì vậy đồ án không so sánh định lượng với sản phẩm thương mại.
+
+Về thực nghiệm, chưa có thử nghiệm với người dùng thật nên đồ án không nhận định về mức độ chấp nhận hay hiệu quả sử dụng. Dịch vụ nền mới được kiểm thử trong môi trường giả dựng trên Node.js, nên vòng đời tạm dừng của nó \cite{chrome-sw-lifecycle} và việc trình duyệt khởi chạy \nativehost{} theo bản đăng ký \cite{chrome-native-messaging} chưa được kiểm chứng. Số đo hiệu năng dùng pipe giả trên một máy, chỉ phản ánh chi phí của tầng \nativehost{} chứ không phải độ trễ của \agentsvc{} thật.
+
+Về phạm vi mã nguồn, \agentsvc, bộ cài đặt, chính sách cài đặt bắt buộc tiện ích \cite{chrome-enterprise-forcelist} và trang chặn thuộc kho mã cha, nên chỉ được mô tả ở mức giao diện. Cờ \code{Blocked} do \nativehost{} trả về hiện không được tiện ích đọc, vì dịch vụ nền không đăng ký trình nhận phản hồi.
+
+\section{Hướng phát triển}
+\label{sec:6-huongphattrien}
+
+Việc cần làm trước nhất là sửa thứ tự ghi nhớ URL đã nêu ở \Muc{sec:5-khu-trung}. Trạng thái cần giữ nên đưa vào \code{chrome.storage}, kèm \code{chrome.alarms}, để không phụ thuộc vào bộ nhớ của dịch vụ nền, thứ bị trình duyệt dừng mỗi khi rảnh \cite{chrome-sw-lifecycle,chrome-api-storage,chrome-api-alarms}. Kế đến là xác nhận hai chiều: tiện ích đăng ký trình nhận phản hồi, đọc các trường \code{Ok}, \code{Blocked} và \code{Error}, và thử gửi lại khi lỗi chỉ là tạm thời. Quy ước khóa JSON giữa hai chiều cần được thống nhất với nhóm phát triển \agentsvc, vì ngữ nghĩa đầy đủ của mã phản hồi chưa được xác minh ở mức mã nguồn.
+
+Về kiểm thử, các bộ kiểm thử hiện có nên đưa vào tích hợp liên tục, rồi mở rộng thành kiểm thử đầu cuối trên trình duyệt thật cùng \agentsvc{} thật. Song song, \nativehost{} nên xử lý yêu cầu đồng thời để thông điệp sau không phải chờ thông điệp trước (\Muc{sec:5-cau-noi-ben-vung}). Để dữ liệu chính xác hơn, có thể thêm \code{chrome.idle} nhằm ghi nhận trạng thái rảnh và khóa máy, đồng thời khảo sát cửa sổ ẩn danh và các lược đồ URL chưa nằm trong danh sách loại trừ. Xa hơn, sản phẩm có thể mở sang Firefox, Safari và macOS nhờ các đặc tả chung đang được chuẩn hóa \cite{w3c-wecg}; tuy vậy Native Messaging, vị trí đăng ký \nativehost{} và named pipe đều gắn với Windows nên mỗi nền tảng mới cần thiết kế lại phần này. Việc đồng bộ nhiều thiết bị thuộc về phía máy chủ của hệ thống \hakinet{}, ngoài phạm vi của sản phẩm.

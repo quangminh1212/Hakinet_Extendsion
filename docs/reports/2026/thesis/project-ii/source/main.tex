@@ -1,0 +1,45 @@
+\documentclass[a4paper,12pt,twoside]{report}
+\input{preamble}
+
+\begin{document}
+
+% ---- Bìa, bìa lót (không đánh số trang) ----
+\pagenumbering{Alph}
+\input{frontmatter/bia}
+
+% ---- Lời cảm ơn, tóm tắt: không đánh số trang (như mẫu SOICT) ----
+\pagenumbering{gobble}
+\input{frontmatter/loi-cam-on}
+\input{frontmatter/tom-tat}
+
+% ---- Mục lục và các danh mục: số trang La Mã ----
+\clearpage
+\pagenumbering{roman}
+\phantomsection
+\tableofcontents
+
+\clearpage\phantomsection\addcontentsline{toc}{chapter}{DANH MỤC HÌNH VẼ}
+\listoffigures
+
+\clearpage\phantomsection\addcontentsline{toc}{chapter}{DANH MỤC BẢNG BIỂU}
+\listoftables
+
+\input{frontmatter/tu-viet-tat}
+
+% ---- Phần chính: số trang Ả Rập từ Chương 1 ----
+\clearpage
+\pagenumbering{arabic}
+\input{chapters/chuong-1-gioi-thieu}
+\input{chapters/chuong-2-khao-sat}
+\input{chapters/chuong-3-cong-nghe}
+\input{chapters/chuong-4-thiet-ke-trien-khai}
+\input{chapters/chuong-5-giai-phap}
+\input{chapters/chuong-6-ket-luan}
+
+% ---- Tài liệu tham khảo (IEEE) ----
+\clearpage
+\phantomsection\addcontentsline{toc}{chapter}{TÀI LIỆU THAM KHẢO}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,289 @@
+{
+  "runAt": "2026-12-02T20:39:18.0884616+07:00",
+  "hostExe": "<build-dir>/HakinetBrowserNativeHost.exe",
+  "total": 28,
+  "passed": 28,
+  "failed": 0,
+  "cases": [
+    {
+      "Id": "NH-01",
+      "Goal": "Thông điệp hợp lệ, serverCode=0 trả Ok và Blocked=false",
+      "Input": "activeTab, https://example.com/a",
+      "Expected": "Ok=true, Blocked=false, Url được lặp lại, Error rỗng",
+      "Actual": "{\"Ok\":true,\"Url\":\"https://example.com/a\",\"Blocked\":false,\"ServerMessage\":\"ok-by-fake\",\"Error\":\"\"}",
+      "Pass": true,
+      "ElapsedMs": 263.5,
+      "Notes": "stdout=101B stray=0B stderr=\"\""
+    },
+    {
+      "Id": "NH-02",
+      "Goal": "serverCode=1 trả Blocked=true",
+      "Input": "activeTab, https://block.example/x",
+      "Expected": "Ok=true, Blocked=true",
+      "Actual": "{\"Ok\":true,\"Url\":\"https://block.example/x\",\"Blocked\":true,\"ServerMessage\":\"blocked-by-fake\",\"Error\":\"\"}",
+      "Pass": true,
+      "ElapsedMs": 164.9,
+      "Notes": "stdout=107B stray=0B stderr=\"\""
+    },
+    {
+      "Id": "NH-03",
+      "Goal": "Gói IpcMessage gửi tới agent: clientCode=WEB(7), clientMessage=URL, correlationId 32 ký tự hex",
+      "Input": "https://example.com/ipc",
+      "Expected": "clientCode=7, clientMessage khớp URL, correlationId dạng Guid N",
+      "Actual": "clientCode=7, clientMessage=https://example.com/ipc, correlationId.Length=32",
+      "Pass": true,
+      "ElapsedMs": 174.5,
+      "Notes": "stdout=103B stray=0B stderr=\"\""
+    },
+    {
+      "Id": "NH-04",
+      "Goal": "Thông điệp đầy đủ như service worker gửi (có timestamp, trường lạ được bỏ qua)",
+      "Input": "JSON 7 trường + trường lạ",
+      "Expected": "Ok=true",
+      "Actual": "{\"Ok\":true,\"Url\":\"https://a.com/\",\"Blocked\":false,\"ServerMessage\":\"ok-by-fake\",\"Error\":\"\"}",
+      "Pass": true,
+      "ElapsedMs": 156.7,
+      "Notes": "stdout=94B stray=0B stderr=\"\""
+    },
+    {
+      "Id": "NH-05",
+      "Goal": "type sai bị từ chối",
+      "Input": "type=\"other\"",
+      "Expected": "Ok=false, Error=Unsupported native message type",
+      "Actual": "{\"Ok\":false,\"Url\":\"\",\"Blocked\":false,\"ServerMessage\":\"\",\"Error\":\"Unsupported native message type\"}",
+      "Pass": true,
+      "ElapsedMs": 108.2,
+      "Notes": "stdout=102B stray=0B stderr=\"\""
+    },
+    {
+      "Id": "NH-06",
+      "Goal": "type không phân biệt hoa thường (OrdinalIgnoreCase)",
+      "Input": "type=\"ACTIVETAB\"",
+      "Expected": "Ok=true",
+      "Actual": "{\"Ok\":true,\"Url\":\"https://a.com/\",\"Blocked\":false,\"ServerMessage\":\"ok-by-fake\",\"Error\":\"\"}",
+      "Pass": true,
+      "ElapsedMs": 158,
+      "Notes": "stdout=94B stray=0B stderr=\"\""
+    },
+    {
+      "Id": "NH-07",
+      "Goal": "url rỗng bị từ chối",
+      "Input": "url=\"\"",
+      "Expected": "Ok=false, Error=Active tab URL is empty",
+      "Actual": "{\"Ok\":false,\"Url\":\"\",\"Blocked\":false,\"ServerMessage\":\"\",\"Error\":\"Active tab URL is empty\"}",
+      "Pass": true,
+      "ElapsedMs": 122.9,
+      "Notes": "stdout=94B stray=0B stderr=\"\""
+    },
+    {
+      "Id": "NH-08",
+      "Goal": "url chỉ gồm khoảng trắng bị từ chối",
+      "Input": "url=\"   \"",
+      "Expected": "Ok=false, Error=Active tab URL is empty",
+      "Actual": "{\"Ok\":false,\"Url\":\"\",\"Blocked\":false,\"ServerMessage\":\"\",\"Error\":\"Active tab URL is empty\"}",
+      "Pass": true,
+      "ElapsedMs": 110.9,
+      "Notes": "stdout=94B stray=0B stderr=\"\""
+    },
+    {
+      "Id": "NH-09",
+      "Goal": "Thiếu trường url bị từ chối",
+      "Input": "{\"type\":\"activeTab\"}",
+      "Expected": "Ok=false, Error=Active tab URL is empty",
+      "Actual": "{\"Ok\":false,\"Url\":\"\",\"Blocked\":false,\"ServerMessage\":\"\",\"Error\":\"Active tab URL is empty\"}",
+      "Pass": true,
+      "ElapsedMs": 109.2,
+      "Notes": "stdout=94B stray=0B stderr=\"\""
+    },
+    {
+      "Id": "NH-10",
+      "Goal": "JSON hỏng trả lỗi xử lý, tiến trình vẫn tiếp tục phục vụ thông điệp sau",
+      "Input": "\"{not json\" rồi thông điệp hợp lệ",
+      "Expected": "phản hồi 1: Ok=false; phản hồi 2: Ok=true",
+      "Actual": "{\"Ok\":false,\"Url\":\"\",\"Blocked\":false,\"ServerMessage\":\"\",\"Error\":\"Native host processing error\"} | {\"Ok\":true,\"Url\":\"https://example.com/after\",\"Blocked\":false,\"ServerMessage\":\"ok-by-fake\",\"Error\":\"\"}",
+      "Pass": true,
+      "ElapsedMs": 236.1,
+      "Notes": "stderr=\"[HakinetNativeHost] Processing error: 'n' is an invalid start of a property name. Expected a '\"'. Path: $ | LineNumber: 0 | BytePositionInLine: 1.\""
+    },
+    {
+      "Id": "NH-11",
+      "Goal": "JSON literal null trả lỗi thông điệp rỗng",
+      "Input": "payload \"null\"",
+      "Expected": "Ok=false, Error=Empty native message",
+      "Actual": "{\"Ok\":false,\"Url\":\"\",\"Blocked\":false,\"ServerMessage\":\"\",\"Error\":\"Empty native message\"}",
+      "Pass": true,
+      "ElapsedMs": 106.8,
+      "Notes": "stdout=91B stray=0B stderr=\"\""
+    },
+    {
+      "Id": "NH-12",
+      "Goal": "Độ dài 0: host dừng, không phản hồi, không ghi rác ra stdout",
+      "Input": "4 byte độ dài = 0",
+      "Expected": "thoát mã 0, stdout 0 byte",
+      "Actual": "exited=True, exit=0, stdout=0B",
+      "Pass": true,
+      "ElapsedMs": 72.7,
+      "Notes": "stderr=\"[HakinetNativeHost] Invalid native message: Native message length 0 is outside the allowed range\""
+    },
+    {
+      "Id": "NH-13",
+      "Goal": "Độ dài vượt 1 MiB (1048577): host dừng, không đọc payload",
+      "Input": "độ dài 1048577",
+      "Expected": "thoát mã 0, stdout 0 byte, stderr nêu lỗi độ dài",
+      "Actual": "exited=True, exit=0, stdout=0B",
+      "Pass": true,
+      "ElapsedMs": 76.7,
+      "Notes": "stderr=\"[HakinetNativeHost] Invalid native message: Native message length 1048577 is outside the allowed range\""
+    },
+    {
+      "Id": "NH-14",
+      "Goal": "Độ dài âm (0xFFFFFFFF): host dừng",
+      "Input": "độ dài = -1",
+      "Expected": "thoát mã 0, stdout 0 byte",
+      "Actual": "exited=True, exit=0, stdout=0B",
+      "Pass": true,
+      "ElapsedMs": 80.6,
+      "Notes": "stderr=\"[HakinetNativeHost] Invalid native message: Native message length -1 is outside the allowed range\""
+    },
+    {
+      "Id": "NH-15",
+      "Goal": "Payload đúng 1 MiB (biên trên) được chấp nhận",
+      "Input": "JSON hợp lệ dài đúng 1048576 byte (url ~1 MiB)",
+      "Expected": "Ok=true (hoặc lỗi chuyển tiếp có kiểm soát), không treo",
+      "Actual": "payload=1048576B; {\"Ok\":true,\"Url\":\"https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "Pass": true,
+      "ElapsedMs": 194.2,
+      "Notes": "stdout=1048627B stray=0B stderr=\"\""
+    },
+    {
+      "Id": "NH-16",
+      "Goal": "Luồng bị cắt giữa payload: host dừng, không phản hồi",
+      "Input": "độ dài 100 nhưng chỉ có 10 byte rồi đóng stdin",
+      "Expected": "thoát mã 0, stdout 0 byte, stderr báo kết thúc giữa thông điệp",
+      "Actual": "exited=True, exit=0, stdout=0B",
+      "Pass": true,
+      "ElapsedMs": 67,
+      "Notes": "stderr=\"[HakinetNativeHost] Invalid native message: Native messaging stream ended mid-message\""
+    },
+    {
+      "Id": "NH-17",
+      "Goal": "Luồng bị cắt giữa 4 byte độ dài (2 byte): host dừng",
+      "Input": "2 byte rồi đóng stdin",
+      "Expected": "thoát mã 0, stdout 0 byte",
+      "Actual": "exited=True, exit=0, stdout=0B",
+      "Pass": true,
+      "ElapsedMs": 63.2,
+      "Notes": "stderr=\"[HakinetNativeHost] Invalid native message: Native messaging stream ended mid-message\""
+    },
+    {
+      "Id": "NH-18",
+      "Goal": "EOF sạch (đóng stdin ngay): host thoát mã 0, không ghi gì",
+      "Input": "đóng stdin, không gửi gì",
+      "Expected": "thoát mã 0, stdout 0 byte, stderr rỗng",
+      "Actual": "exited=True, exit=0, stdout=0B",
+      "Pass": true,
+      "ElapsedMs": 60,
+      "Notes": "stderr=\"\""
+    },
+    {
+      "Id": "NH-19",
+      "Goal": "Nhiều thông điệp liên tiếp trong một tiến trình, thứ tự phản hồi đúng (50 thông điệp xen kẽ chặn/không chặn)",
+      "Input": "50 yêu cầu, URL chẵn chứa 'block'",
+      "Expected": "50 phản hồi theo thứ tự, Blocked khớp, một lần kết nối pipe",
+      "Actual": "50/50 đúng, frames=50, stray=0B",
+      "Pass": true,
+      "ElapsedMs": 954.6,
+      "Notes": "máy chủ nhận 50 gói"
+    },
+    {
+      "Id": "NH-20",
+      "Goal": "Tiếng Việt/Unicode trong URL và title đi nguyên vẹn tới agent và trả lại",
+      "Input": "url=https://vi.wikipedia.org/wiki/Việt_Nam_\uD83D\uDE00, title=Tiêu đề",
+      "Expected": "máy chủ nhận đúng chuỗi, Url phản hồi giống hệt",
+      "Actual": "echo=https://vi.wikipedia.org/wiki/Việt_Nam_\uD83D\uDE00_ặỡ; agent=https://vi.wikipedia.org/wiki/Việt_Nam_\uD83D\uDE00_ặỡ",
+      "Pass": true,
+      "ElapsedMs": 157.2,
+      "Notes": "stdout=149B stray=0B stderr=\"\""
+    },
+    {
+      "Id": "NH-21",
+      "Goal": "URL không có scheme vẫn được chuyển tiếp (host không kiểm tra định dạng URL)",
+      "Input": "url=\"khong-phai-url\"",
+      "Expected": "Ok=true (ghi nhận hành vi)",
+      "Actual": "{\"Ok\":true,\"Url\":\"khong-phai-url\",\"Blocked\":false,\"ServerMessage\":\"ok-by-fake\",\"Error\":\"\"}",
+      "Pass": true,
+      "ElapsedMs": 153.5,
+      "Notes": "stdout=94B stray=0B stderr=\"\""
+    },
+    {
+      "Id": "NH-22",
+      "Goal": "Hai khung ghi liền trong một lần ghi (gộp gói) đều được trả lời",
+      "Input": "2 khung trong một WriteRaw",
+      "Expected": "2 phản hồi đúng thứ tự",
+      "Actual": "{\"Ok\":true,\"Url\":\"https://block.example/1\",\"Blocked\":true,\"ServerMessage\":\"blocked-by-fake\",\"Error\":\"\"} | {\"Ok\":true,\"Url\":\"https://ok.example/2\",\"Blocked\":false,\"ServerMessage\":\"ok-by-fake\",\"Error\":\"\"}",
+      "Pass": true,
+      "ElapsedMs": 161.7,
+      "Notes": ""
+    },
+    {
+      "Id": "NH-23",
+      "Goal": "Khung bị phân mảnh từng byte vẫn được ghép đúng",
+      "Input": "ghi từng byte một",
+      "Expected": "Ok=true",
+      "Actual": "{\"Ok\":true,\"Url\":\"https://example.com/frag\",\"Blocked\":false,\"ServerMessage\":\"ok-by-fake\",\"Error\":\"\"}",
+      "Pass": true,
+      "ElapsedMs": 155.8,
+      "Notes": ""
+    },
+    {
+      "Id": "NH-24",
+      "Goal": "Không có thông điệp nào bị chặn bởi stderr: chẩn đoán đi stderr, stdout chỉ chứa khung giao thức",
+      "Input": "chuỗi hỗn hợp lỗi/hợp lệ",
+      "Expected": "stdout toàn khung hợp lệ (stray=0), stderr có nhật ký lỗi",
+      "Actual": "frames=3, stray=0B",
+      "Pass": true,
+      "ElapsedMs": 193.5,
+      "Notes": "stderr=\"[HakinetNativeHost] Processing error: 'b' is an invalid start of a property name. Expected a '\"'. Path: $ | LineNumber: 0 | BytePositionInLine: 1.\""
+    },
+    {
+      "Id": "NH-25",
+      "Goal": "Máy chủ không phản hồi: hết hạn sau khoảng 5 giây, trả lỗi, host vẫn sống",
+      "Input": "máy chủ im lặng; 1 yêu cầu rồi 1 yêu cầu tiếp",
+      "Expected": "Ok=false, Error=agent-svc IPC response timed out, 4.8-6.5 s",
+      "Actual": "{\"Ok\":false,\"Url\":\"\",\"Blocked\":false,\"ServerMessage\":\"\",\"Error\":\"agent-svc IPC response timed out\"} sau 5138 ms; thông điệp kế: True",
+      "Pass": true,
+      "ElapsedMs": 5170.9,
+      "Notes": ""
+    },
+    {
+      "Id": "NH-26",
+      "Goal": "Pipe agent-svc không tồn tại: trả lỗi sau thời gian chờ kết nối (<= 3 s cộng chi phí khởi tạo)",
+      "Input": "máy chủ pipe tắt",
+      "Expected": "Ok=false, Error=agent-svc IPC pipe is not available",
+      "Actual": "{\"Ok\":false,\"Url\":\"\",\"Blocked\":false,\"ServerMessage\":\"\",\"Error\":\"agent-svc IPC pipe is not available\"}",
+      "Pass": true,
+      "ElapsedMs": 3150.9,
+      "Notes": "thời gian từ gửi tới phản hồi = 3137 ms (gồm khởi động tiến trình .NET); stderr=\"\""
+    },
+    {
+      "Id": "NH-27",
+      "Goal": "Pipe có mặt sau khi lỗi: cùng tiến trình tự kết nối lại ở thông điệp sau",
+      "Input": "lỗi rồi bật máy chủ, gửi lại",
+      "Expected": "phản hồi 1 Ok=false; phản hồi 2 Ok=true",
+      "Actual": "{\"Ok\":false,\"Url\":\"\",\"Blocked\":false,\"ServerMessage\":\"\",\"Error\":\"agent-svc IPC pipe is not available\"} | {\"Ok\":true,\"Url\":\"https://example.com/2\",\"Blocked\":false,\"ServerMessage\":\"ok-by-fake\",\"Error\":\"\"}",
+      "Pass": true,
+      "ElapsedMs": 3295.5,
+      "Notes": ""
+    },
+    {
+      "Id": "NH-28",
+      "Goal": "Máy chủ ngắt giữa chừng: thông điệp sau báo lỗi, bật lại thì phục hồi",
+      "Input": "gửi, tắt máy chủ, gửi, bật máy chủ, gửi",
+      "Expected": "Ok: true, false, true",
+      "Actual": "True,False,True | lỗi giữa: agent-svc IPC pipe is not available",
+      "Pass": true,
+      "ElapsedMs": 3826.6,
+      "Notes": ""
+    }
+  ]
+}

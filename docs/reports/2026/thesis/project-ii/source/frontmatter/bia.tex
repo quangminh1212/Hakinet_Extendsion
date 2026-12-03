@@ -1,0 +1,26 @@
+% Bìa và bìa lót theo mẫu đồ án SOICT, ĐHBK Hà Nội. Thông tin lấy từ macro trong preamble.tex (mục 1).
+% Mẫu có thêm dòng email sinh viên, "Chương trình đào tạo" và "Khoa": chưa có dữ liệu thật nên bỏ qua.
+\newcommand{\NoiDungBia}[1]{%
+\begin{center}
+{\bfseries\large \TenTruong}\\[0.6cm]
+\includegraphics[height=3.4cm]{hust-logo.png}\\[1.4cm]
+{\bfseries\fontsize{24}{30}\selectfont \LoaiTaiLieu}\\[0.4cm]
+{\large Học phần: \HocPhan}\\[1cm]
+\parbox{0.92\textwidth}{\centering\bfseries\Large\setstretch{1.2} Xây dựng tiện ích mở rộng hỗ trợ\\ ứng dụng Hakinet đo thời gian sử dụng web\\ theo thời gian thực}\\[1cm]
+{\bfseries\large \TenSinhVien}\\[2pt]
+{\large Mã số sinh viên: \MSSV}\\[3.5cm]
+\begin{tabular}{@{}ll@{}}
+\bfseries Giảng viên hướng dẫn: & \GVHD #1\\[0.5cm]
+\bfseries Trường: & \TenKhoa
+\end{tabular}
+\vfill
+{\bfseries \NoiNam}
+\end{center}}
+\begin{titlepage}
+\thispagestyle{empty}
+\NoiDungBia{}
+\newpage
+\thispagestyle{empty}
+% Bìa lót: thêm chỗ ký của giảng viên hướng dẫn như mẫu
+\NoiDungBia{\hspace{0.5cm}\underline{\hspace{3cm}}\\[2pt] & \hfill\textit{Chữ ký GVHD}}
+\end{titlepage}

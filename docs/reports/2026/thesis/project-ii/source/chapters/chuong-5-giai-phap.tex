@@ -1,0 +1,96 @@
+\chapter{CÁC GIẢI PHÁP VÀ ĐÓNG GÓP NỔI BẬT}
+\label{chap:contrib}
+
+Bốn giải pháp dưới đây là phần tác giả coi là đóng góp chính của đồ án, và mỗi giải pháp xuất phát từ một khó khăn cụ thể khi viết tiện ích cho \hakinet: bắt đủ các sự kiện làm đổi tab đang hoạt động mà không gửi trùng (\Muc{sec:5-khu-trung}); cầu nối từ Native Messaging sang named pipe biết tự phục hồi (\Muc{sec:5-cau-noi-ben-vung}); thiết kế giữ riêng tư với tập quyền tối thiểu (\Muc{sec:5-rieng-tu-toi-thieu}); và hỗ trợ nhiều trình duyệt Chromium bằng một mã nguồn (\Muc{sec:5-da-trinh-duyet}).
+
+Số liệu trong chương lấy từ các lần chạy ở \Muc{sec:4-kiem-thu}, nên chỉ phản ánh tầng do đồ án tự viết; phần cộng dồn thời gian và chặn truy cập thuộc \agentsvc ở kho mã cha và không được mô tả ở đây.
+
+% =====================================================================
+\section{Phủ sự kiện đầy đủ và khử trùng theo từng tab}
+\label{sec:5-khu-trung}
+
+\subsection{Vấn đề}
+Tiện ích cần cho \hakinet biết tab nào đang ở phía trước người dùng, nhưng trình duyệt không có một sự kiện riêng cho việc này. Người dùng có thể chuyển tab, nhập địa chỉ mới, bấm liên kết, đổi cửa sổ, hoặc xem một ứng dụng một trang (SPA) tự đổi địa chỉ bằng History API mà không nạp lại trang. Mỗi trường hợp sinh một tập sự kiện riêng trong \code{chrome.tabs} và \code{chrome.webNavigation}~\cite{chrome-api-tabs,chrome-api-webnavigation}. Đăng ký quá ít thì bỏ sót thao tác; đăng ký nhiều mà không kiểm soát thì cùng một địa chỉ bị báo nhiều lần, chẳng hạn khi sự kiện đổi địa chỉ được theo sau bởi sự kiện hoàn tất nạp trang cho chính địa chỉ đó.
+
+\subsection{Cách xử lý}
+Tiện ích đăng ký chín trình lắng nghe, chia thành bốn nhóm: chuyển tab (\code{tabs.onActivated}); đổi địa chỉ trong tab (\code{tabs.onUpdated}, \code{webNavigation.onCommitted}, \code{webNavigation.onHistoryStateUpdated}); đổi cửa sổ (\code{windows.onFocusChanged}); và vòng đời (\code{tabs.onReplaced}, \code{tabs.onRemoved}, \code{runtime.onInstalled}, \code{runtime.onStartup}). \code{onHistoryStateUpdated} giúp bắt được SPA vì kiểu điều hướng này không kích hoạt \code{onCommitted}. Mọi sự kiện điều hướng chỉ được xử lý khi \code{frameId} bằng 0, nên địa chỉ trong khung nhúng không bị báo cáo. Ngoài ra, dịch vụ nền MV3 có thể bị trình duyệt dừng khi nhàn rỗi và chỉ được nạp lại khi có sự kiện~\cite{chrome-sw-lifecycle}, nên mỗi lần tệp được nạp, tiện ích gọi \code{scanFocusedWindow} để báo lại tab đang hoạt động của cửa sổ được chọn.
+
+Mọi đường dẫn tới việc gửi đều đi qua hàm \code{sendActiveTab} (\Muc{sec:4-lop}). Hàm giữ một \code{Map} tên \code{lastSentUrlByTab} ánh xạ mã tab sang URL đã báo gần nhất. Gọi $t$ là mã tab, $u$ là URL hiện tại, $M$ là ánh xạ đó; một lần gửi xảy ra khi và chỉ khi
+\begin{equation}\label{eq:5-khu-trung}
+\mathrm{gui}(t,u)\iff \mathrm{trackable}(u)\ \wedge\ M[t]\neq u,
+\end{equation}
+và sau đó $M[t]$ được đặt bằng $u$. Điều kiện $\mathrm{trackable}(u)$ là kết quả của \code{isTrackableUrl}, hàm loại các địa chỉ rỗng, không phải chuỗi, hoặc bắt đầu bằng một trong bảy tiền tố nội bộ (\code{chrome://}, \code{edge://}, \code{about:}, \code{file://}, \code{chrome-extension://}, \code{extension://}, \code{devtools://}), so khớp không phân biệt hoa thường. Vòng đời của $M$ do hai trình lắng nghe giữ gọn: \code{onRemoved} xóa mục của tab đã đóng, còn \code{onReplaced} xóa mục của tab bị thay trước khi xử lý tab thay thế.
+
+Tác giả khử theo cặp (tab, URL) chứ không theo khoảng thời gian: cửa sổ thời gian cần một tham số không có giá trị nào được biện minh chặt chẽ, đòi hỏi bộ hẹn giờ trong khi dịch vụ nền có thể bị dừng bất cứ lúc nào, và làm mờ ranh giới với phía \hakinet. Khử theo nội dung cho kết quả là hàm xác định nên kiểm thử được bằng các ca đơn giản.
+
+Từ \eqref{eq:5-khu-trung} suy ra: với một tab còn tồn tại, không có hai thông điệp liên tiếp cùng URL; hai tab khác nhau cùng URL được khử độc lập; thay đổi chỉ ở phần mảnh hay chuỗi truy vấn vẫn tính là URL mới vì phép so sánh là so chuỗi chính xác. Khi dịch vụ nền bị dừng, \code{Map} mất và lần nạp sau quét lại, nên tab đang chọn có thể nhận thêm một thông điệp lặp nhưng không mất thông điệp nào. Tác giả không lưu bảng vào \code{chrome.storage}~\cite{chrome-api-storage} vì một thông điệp lặp rẻ hơn một trạng thái phải đồng bộ và dọn dẹp.
+
+Có hai ca biên cho thấy giới hạn của quy tắc. Thứ nhất, \code{sendActiveTab} ghi $M[t]$ trước khi lấy cổng native bằng \code{ensureNativePort} và gọi \code{postMessage}; nếu \code{connectNative} hoặc \code{postMessage} ném lỗi, URL vẫn bị coi là đã báo và thông điệp cùng URL ở sự kiện sau bị khử. Hai ca SW-C05 và SW-C09 phản ánh đúng hiện tượng này và không đạt; cách sửa là ghi nhớ URL sau khi \code{postMessage} thành công. Thứ hai, suy ra từ việc đọc mã và chưa được đo: vì khóa là mã tab, chuỗi kích hoạt tab 1 (\code{a.com}), tab 2 (\code{b.com}), rồi lại tab 1 chỉ cho ra hai thông điệp, nên phía \hakinet có thể vẫn coi \code{b.com} là trang đang hoạt động.
+
+\subsection{Kết quả kiểm thử và điểm yếu còn lại}
+Bộ kiểm thử dịch vụ nền có 57 ca, 55 ca đạt và 2 ca không đạt (SW-C05, SW-C09). Các nhóm liên quan trực tiếp đều đạt toàn bộ: bộ lọc URL 18 trên 18 ca, khử trùng theo tab 5 trên 5, sự kiện tab \code{active} 6 trên 6, cửa sổ và khởi động 4 trên 4, \code{webNavigation} 3 trên 3, đăng ký sự kiện 2 trên 2. Cụ thể, SW-D01 xác nhận hai sự kiện \code{onUpdated} cho cùng URL chỉ sinh một thông điệp, và SW-D04, SW-D05 xác nhận bộ ghi nhớ được dọn khi tab đóng hoặc bị thay.
+
+Thứ tự và số lượng sự kiện từng trình duyệt thật phát ra chưa được đo vì kiểm thử dùng \code{chrome} giả. Bộ lọc là danh sách đen với bảy tiền tố: \code{brave://}, \code{view-source:}, \code{data:} và \code{ftp://} vẫn được gửi (SW-X01 đến SW-X05). Hai điểm yếu ở trên chưa được sửa; hướng sửa dự kiến là chỉ ghi $M[t]$ sau khi \code{postMessage} thành công và đặt lại khi tab được kích hoạt, được đưa vào hướng phát triển ở \Chuong{chap:conclusion}.
+
+% =====================================================================
+\section{Cầu nối từ Native Messaging sang named pipe có khả năng tự phục hồi}
+\label{sec:5-cau-noi-ben-vung}
+
+\subsection{Vấn đề}
+Trình duyệt chỉ cho tiện ích liên lạc với chương trình cục bộ qua Native Messaging:một tiến trình độc lập nhận và gửi JSON qua luồng vào ra chuẩn, mỗi thông điệp có tiền tố 4 byte chỉ độ dài~\cite{chrome-native-messaging,bray-2017-rfc8259}. Phía \hakinet nhận dữ liệu qua 	erm{ống có tên}{named pipe}~\cite{ms-win32-named-pipes}. \nativehost{} \code{HakinetBrowserNativeHost.exe} nằm giữa hai bên và phải chịu những điều kiện nó không kiểm soát: \agentsvc có thể chưa chạy, bị khởi động lại giữa chừng hoặc không đáp, và trình duyệt có thể gửi dữ liệu sai khuôn dạng. Vòng lặp đọc luồng vào chuẩn chạy tuần tự, nên nếu việc chờ \agentsvc không có giới hạn thì mọi thông điệp đều bị chặn. Giải pháp phải bảo đảm \nativehost{} không treo, không ghép nhầm phản hồi giữa các yêu cầu, và tự nối lại khi \agentsvc trở lại.
+
+\subsection{Cách dựng cầu nối}
+Lớp \code{ServiceBridge} trong \code{Program.cs} (cấu trúc đã trình bày ở \Muc{sec:4-lop}) không mở named pipe khi khởi động mà chỉ mở ở yêu cầu đầu tiên (kết nối lười). Hàm \code{EnsurePipeConnected} đọc cờ \code{pipeConnected} ngoài khóa, chỉ khi cờ tắt mới vào khối \code{lock} kiểm tra lần nữa rồi dựng kết nối, theo mẫu khóa kiểm hai lần để nhiều luồng không dựng trùng. Thư viện \npw được đặt \code{AutoReconnect = false}; \nativehost{} tự quyết định nối lại ở yêu cầu kế tiếp sau khi sự kiện \code{Disconnected} làm tắt cờ. Mỗi lần dựng chờ tối đa 3 giây (\code{PipeConnectTimeoutMs}); quá hạn thì yêu cầu nhận lỗi \code{agent-svc IPC pipe is not available}.
+
+Với mỗi yêu cầu, \code{ForwardAsync} sinh một mã tương quan bằng \code{Guid.NewGuid().ToString("N")}, tạo \code{TaskCompletionSource} và đăng ký vào từ điển \code{pending} theo mã đó. Thông điệp \code{IpcMessage} gửi sang \agentsvc mang \code{clientCode} bằng 7 (mã \code{WEB}), \code{clientMessage} là URL và \code{correlationId}. Khi nhận phản hồi, trình xử lý \code{ServerMessage} tra mã trong \code{pending}, gỡ mục và hoàn tất \code{TaskCompletionSource}; cờ \code{RunContinuationsAsynchronously} giữ phần tiếp nối không chạy trên luồng đọc của named pipe. Việc chờ dùng \code{Task.WhenAny} giữa \code{completion.Task} và \code{Task.Delay(5000)}: hết hạn thì gỡ mục và trả lỗi \code{agent-svc IPC response timed out}, và phản hồi đến muộn sẽ bị bỏ qua vì không còn mã trong \code{pending}. Việc ghép theo mã ngăn phản hồi muộn của yêu cầu trước bị nhận nhầm cho yêu cầu sau. Khi named pipe ngắt, \code{FailPendingRequests} đặt \code{IOException} cho mọi yêu cầu đang chờ, và khối \code{finally} luôn gỡ mục khỏi \code{pending}.
+
+Về khung giao thức, \code{ReadNativeMessage} đọc 4 byte độ dài theo thứ tự byte nhỏ trước rồi đọc đúng số byte đó; độ dài không dương hoặc lớn hơn 1 MiB làm \nativehost{} dừng vòng lặp. Ngưỡng 1 MiB theo giới hạn tài liệu Chrome nêu cho hướng ngược lại~\cite{chrome-native-messaging}, được tác giả áp cho cả hướng này để chặn thông điệp lớn trước khi cấp phát bộ nhớ. Mọi thông điệp chẩn đoán đi qua \code{Console.Error}, không bao giờ ghi lên luồng ra chuẩn vì luồng này chỉ chứa khung hợp lệ. Đường đi bình thường được vẽ ở \Hinh{fig:4-tt-binh-thuong}.
+
+Các tình huống lỗi được kiểm thử hộp đen với named pipe giả (máy chủ giả lập) được bật, tắt hoặc để im lặng tùy ca. Khi \agentsvc chưa chạy, \nativehost{} chờ 3 giây rồi trả \code{pipe is not available} (NH-26, \SI{3151}{ms}); khi \agentsvc xuất hiện sau đó, cùng tiến trình nối lại ở yêu cầu kế tiếp (NH-27), và khi nó bị ngắt giữa chừng rồi bật lại, yêu cầu lúc ngắt nhận lỗi và các yêu cầu sau tự phục hồi (NH-28). Khi \agentsvc không đáp, yêu cầu hết hạn sau 5 giây (NH-25, \SI{5171}{ms}), \code{correlationId} được gỡ và máy chủ vẫn phục vụ tiếp. Khung có độ dài 0, âm, quá 1 MiB hoặc luồng bị cắt khiến máy chủ ghi lỗi ra \code{stderr}, thoát mã 0 và không ghi gì lên \code{stdout} (NH-12 đến NH-17). JSON hỏng, \code{null}, \code{type} sai hoặc \code{url} rỗng nhận \code{Failure} và máy chủ tiếp tục phục vụ (NH-05 đến NH-11); 50 yêu cầu liên tiếp được trả đúng thứ tự trên một kết nối (NH-19). \nativehost{} không ném lỗi ra ngoài vòng lặp: mỗi yêu cầu nhận đúng một khung phản hồi, trừ các vi phạm giao thức khiến vòng lặp kết thúc.
+
+\subsection{Kết quả và cái giá}
+Cả 28 ca kiểm thử \nativehost{} đều đạt. Với named pipe giả (máy chủ giả lập) phản hồi tức thời, độ trễ khứ hồi ở trạng thái nóng có trung vị dưới một mili giây (số đo đầy đủ ở \Muc{sec:4-hieu-nang}); đó là chi phí của tầng \nativehost{}, chưa tính xử lý của \agentsvc thật.
+
+Xử lý tuần tự giữ được sự đơn giản nhưng phải trả giá: khi \agentsvc vắng mặt mỗi thông điệp tốn khoảng 3 giây, khi im lặng tốn khoảng 5 giây (NH-26, NH-25), và các thông điệp sau xếp hàng trong luồng vào chuẩn. Phản hồi của \nativehost{}, gồm cờ \code{Blocked}, không được tiện ích đọc vì không có trình nhận \code{port.onMessage} (SW-C10), nên cầu nối về chức năng là kênh báo cáo một chiều. Thông điệp named pipe dùng \code{MessagePackSecurity.TrustedData}, chấp nhận được với kênh nội bộ; quyền truy cập named pipe do \agentsvc thiết lập mà đồ án không đọc được, trong khi tài liệu Microsoft cho biết quyền mặc định có thể cho người dùng khác đọc~\cite{ms-named-pipe-security}, nên mức bảo vệ thực tế chưa được xác minh.
+
+% =====================================================================
+\section{Riêng tư theo thiết kế với tập quyền tối thiểu}
+\label{sec:5-rieng-tu-toi-thieu}
+
+\subsection{Vấn đề}
+Địa chỉ các trang đang xem là dữ liệu nhạy cảm, nhất là khi người duyệt web là trẻ em. Chính sách của Chrome Web Store yêu cầu công bố rõ việc thu thập dữ liệu, bảo vệ dữ liệu khi truyền và chỉ xin quyền cần thiết~\cite{chrome-webstore-policies,chrome-webstore-userdata}. Tiện ích chỉ cần URL của tab đang hoạt động, nên thiết kế đúng là không đọc thêm gì khác.
+
+\subsection{Thu hẹp quyền và dữ liệu}
+Tệp \code{manifest.json} khai báo đúng ba quyền: \code{tabs} để đọc URL, \code{webNavigation} để bắt điều hướng kể cả SPA, và \code{nativeMessaging} để gọi \code{runtime.connectNative}. Không có \code{host_permissions}, \code{content_scripts} hay \code{scripting}. Vì không có mã chạy trong trang, tiện ích không đọc được nội dung trang, biểu mẫu, cookie hay phím gõ, chỉ nhận siêu dữ liệu tab. Theo tài liệu Chrome, \code{url} và \code{title} của tab chỉ được điền khi có quyền \code{tabs} hoặc quyền máy chủ phù hợp~\cite{chrome-api-tabs}; tác giả chọn \code{tabs} vì nó không cho đọc hay sửa nội dung trang.
+
+Dữ liệu được thu hẹp qua ba lớp. Lớp thứ nhất là \code{isTrackableUrl}, giữ các địa chỉ nội bộ và tệp cục bộ không rời tiện ích. Lớp thứ hai là thông điệp gửi tới \nativehost{} gồm bảy trường (\code{type}, \code{url}, \code{title}, \code{tabId}, \code{windowId}, \code{browser}, \code{timestamp}), và trình duyệt chỉ chuyển nó cho chương trình khai báo trong \code{allowed_origins}~\cite{chrome-native-messaging}. Lớp thứ ba ở \nativehost{}: \code{NativeRequest} chỉ khai báo sáu trường nên \code{timestamp} bị bỏ, và \code{ForwardAsync} chỉ đưa \code{url} vào \code{IpcMessage}, loại \code{title}, \code{tabId}, \code{windowId}, \code{browser}. Bảng ghi nhớ chỉ nằm trong bộ nhớ, \nativehost{} không ghi tệp và không in URL ra nhật ký, còn lỗi kết nối chỉ sinh \code{console.warn} và không ảnh hưởng việc duyệt web.
+
+\subsection{Kiểm chứng và phần còn nhạy cảm}
+Về cấu hình, manifest thật có đúng ba quyền. Về bộ lọc, 18 ca kiểm thử đều đạt, kể cả địa chỉ viết hoa như \code{CHROME://Settings} (SW-U14 đến SW-U16) và giá trị không phải chuỗi (SW-U11 đến SW-U13). Về dữ liệu, NH-03 xác nhận \code{IpcMessage} có \code{clientCode} bằng 7, \code{clientMessage} đúng URL và \code{correlationId} dài 32 ký tự; NH-04 xác nhận trường lạ và \code{timestamp} không làm \nativehost{} lỗi. Cùng với việc không có trình nhận phản hồi (SW-C10), dữ liệu duy nhất rời tiện ích và \nativehost{} trên đường tới \agentsvc là URL cùng \code{clientCode} và \code{correlationId}.
+
+Giải pháp thu hẹp bề mặt dữ liệu chứ không làm nó hết nhạy cảm. URL được gửi đầy đủ, gồm chuỗi truy vấn và phần mảnh, có thể chứa từ khóa tìm kiếm; chỉ gửi tên miền sẽ riêng tư hơn nhưng \hakinet có thể cần đường dẫn để phân loại, điều đồ án không kiểm chứng được. Bộ lọc danh sách đen để lọt \code{data:}, \code{view-source:}, \code{ftp://} (SW-X01 đến SW-X05); danh sách trắng chỉ cho \code{http} và \code{https} sẽ chặt hơn nhưng chưa áp dụng. Trường \code{title} vẫn rời trình duyệt sang \nativehost{}, dù \nativehost{} bỏ nó trước khi chuyển tiếp. Ngoài ra \nativehost{} không kiểm tra định dạng \code{url} (NH-21) và đồ án chưa kiểm tra cửa sổ ẩn danh. Các điểm này được ghi làm hướng cải tiến ở \Chuong{chap:conclusion}.
+
+% =====================================================================
+\section{Tương thích nhiều trình duyệt Chromium}
+\label{sec:5-da-trinh-duyet}
+
+\subsection{Vấn đề}
+Một đứa trẻ có thể dùng nhiều trình duyệt trên cùng máy; nếu tiện ích chỉ chạy trên Chrome thì thời gian dùng Edge, Brave hay Cốc Cốc không được ghi nhận. Cả bốn đều dựa trên Chromium và hỗ trợ MV3 theo cùng đặc tả cơ bản~\cite{chrome-mv3-overview}, nhưng khác nhau ở không gian tên giao diện (\code{chrome} hay \code{browser}), kho phân phối và địa chỉ cập nhật, ID tiện ích do từng kho cấp, và cách tìm tệp mô tả máy chủ gốc~\cite{edge-native-messaging}. Giải pháp cần một mã nguồn duy nhất và ít khác biệt cấu hình nhất.
+
+\subsection{Một mã nguồn cho bốn trình duyệt}
+Đoạn khai báo đầu tệp của dịch vụ nền chọn không gian tên theo việc \code{runtime} có tồn tại hay không, không theo tên trình duyệt: nếu \code{globalThis.chrome?.runtime} có giá trị thì dùng \code{chrome}, nếu không thì dùng \code{browser}, vì chú thích trong mã ghi rằng Cốc Cốc có thể cung cấp giao diện tương đương qua \code{browser}. Mọi lời gọi về sau đều đi qua biến \code{browserApi}.
+
+\nativehost{} dùng chung cho mọi trình duyệt. Tệp mô tả \code{native-host-manifest.template.json} chỉ liệt kê hai nguồn gốc trong \code{allowed_origins}: ID ở Chrome Web Store và ID ở Edge Add-ons (\Bang{tab:4-phat-hanh}); Brave và Cốc Cốc dùng lại ID của Chrome. Việc ghi tệp mô tả vào sổ đăng ký và đặt chính sách cài bắt buộc do trình cài đặt ở kho mã cha thực hiện~\cite{chrome-enterprise-forcelist}; kho cha chỉ có tệp nhị phân nên phần này không được kiểm chứng bằng cách đọc mã.
+
+Kịch bản \code{build-cws-package.ps1} dựng gói cửa hàng từ ba tệp (\code{manifest.json}, \code{service_worker.js}, \code{icon.png}). Chạy không tham số, nó tự gọi chính nó hai lần, một lần cho Chrome Web Store và một lần với cờ \code{-Edge}; cờ này chỉ đổi nhãn in ra nên hai gói giống hệt nhau, có cùng mã băm. Quy trình kiểm tra và đóng gói đã nêu ở \Muc{sec:4-trien-khai}.
+
+\subsection{Kết quả và phạm vi kiểm chứng}
+Bốn ca chọn không gian tên đều đạt: SW-B01 (có \code{chrome.runtime} thì dùng \code{chrome}), SW-B02 (chỉ có \code{browser}, mô phỏng Cốc Cốc), SW-B03 (\code{chrome} thiếu \code{runtime} thì chuyển sang \code{browser}) và SW-B04 (không có không gian tên nào thì lúc nạp ném \code{TypeError}, hành vi được ghi nhận). Cả hai gói chỉ gồm ba tệp và nặng khoảng 19 KB (\Muc{sec:4-xay-dung}), vì tiện ích không mang thư viện ngoài.
+
+Việc kiểm chứng chủ yếu dừng ở mức đọc mã và giả lập. Tiện ích chưa được cài và chạy trên Edge, Brave hay Cốc Cốc thật; giả thiết Cốc Cốc cung cấp \code{browser} dựa vào chú thích trong mã, và giả thiết Brave, Cốc Cốc dùng lại ID Chrome chưa được thử. Trường \code{browser} luôn là \code{chromium} nên \agentsvc không biết trình duyệt nào đã gửi. Cách Edge tìm tệp mô tả máy chủ gốc~\cite{edge-native-messaging} do trình cài đặt ở kho cha đảm nhiệm và chưa được xác minh; hai hệ quả khác liên quan tới ID cục bộ và dung lượng thư viện đã nêu ở \Muc{sec:4-trien-khai}.
+
+% =====================================================================
+\section{Tổng kết chương}
+\label{sec:5-tong-ket}
+
+Điểm yếu chung của các giải pháp là tiện ích ghi nhớ trạng thái trước khi biết thông điệp đã tới nơi, và vì kênh chỉ đi một chiều nên lỗi ở phía sau không quay về được tiện ích. Phần đa trình duyệt và phần quyền named pipe mới được kiểm chứng ở mức đọc mã và giả lập. Các giới hạn này được đưa vào hướng phát triển ở \Chuong{chap:conclusion}.

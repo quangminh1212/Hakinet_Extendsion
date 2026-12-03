@@ -1,0 +1,61 @@
+\chapter{GIỚI THIỆU ĐỀ TÀI}
+\label{chap:intro}
+
+Phụ huynh muốn biết con mình mở trang web nào trên máy tính và trong bao lâu, nhưng trình duyệt không cho tiến trình bên ngoài đọc địa chỉ của tab đang xem. Đồ án giải quyết đúng khoảng trống này, và chương đầu xác định bài toán cùng phần việc tác giả đảm nhận.
+
+\section{Đặt vấn đề}
+\label{sec:1-dat-van}
+
+Nhiều hoạt động của trẻ trên máy tính, như xem video, tra cứu bài học và chơi trò chơi trực tuyến, diễn ra trong trình duyệt, nên chỉ đo tiến trình trình duyệt thì chưa biết trẻ đang ở trang nào. Phụ huynh cần một thước đo chi tiết hơn, là thời gian trẻ thực sự xem từng tên miền, chứ không phải thời gian trình duyệt đang mở. Các dịch vụ kiểm soát của phụ huynh đều coi báo cáo hoạt động web và giới hạn thời gian là tính năng cốt lõi \cite{qustodio-home,kaspersky-safe-kids}.
+
+Khó khăn nằm ở khái niệm \term{tab đang hoạt động}{active tab}. Người dùng thường mở nhiều tab trong nhiều cửa sổ, nhưng tại mỗi thời điểm chỉ có một tab, thuộc cửa sổ đang được tập trung, là nơi họ thực sự nhìn và thao tác. Cộng thời gian của mọi tab đang mở sẽ cho kết quả lớn hơn thực tế nhiều lần. Hệ thống đo vì thế phải nhận biết ngay hai loại thay đổi: người dùng chuyển sang tab hoặc cửa sổ khác, và tab hiện tại chuyển sang một địa chỉ mới.
+
+Loại thay đổi thứ hai khó phát hiện từ bên ngoài trình duyệt. Nhiều trang web là \term{ứng dụng một trang}{Single Page Application, SPA}: thao tác của người dùng làm đổi địa chỉ qua History API mà không tải lại trang, nên hệ điều hành không nhận được tín hiệu nào. HTTPS lại mã hóa phần đường dẫn, nên bộ lọc ở tầng mạng (DNS hoặc proxy) chỉ thấy tên máy chủ, và không phân biệt được tab đang xem với tab chạy nền. Cách theo dõi cửa sổ phía hệ điều hành thì chỉ suy ra địa chỉ gián tiếp từ tiêu đề cửa sổ. Chỉ trình duyệt biết chính xác địa chỉ của tab đang hoạt động, và các trình duyệt Chromium cho tiện ích mở rộng đọc thông tin này qua các giao diện lập trình chuẩn \cite{chrome-api-tabs,chrome-api-webnavigation}. Nhận định về DNS và proxy ở đây xuất phát từ cách hoạt động chung của chúng, không phải kết quả đo của đồ án.
+
+Sản phẩm của các nhà cung cấp nền tảng thường chỉ hỗ trợ một số ít trình duyệt. Microsoft Family Safety có giới hạn thời gian dùng thiết bị, còn bộ lọc web chỉ áp dụng trong Edge \cite{microsoft-family-safety}; tài liệu quản lý Chrome của Google Family Link xoay quanh lọc trang web và hạn chế cài tiện ích \cite{google-family-link-chrome}. Đồ án không phân tích cách các sản phẩm này đo dữ liệu, vì tài liệu công khai không mô tả cơ chế bên trong.
+
+Tiện ích mở rộng giải quyết được vấn đề nguồn thông tin, nhưng với Manifest V3, tác vụ nền của tiện ích là một \term{dịch vụ nền}{service worker}; trình duyệt dừng nó khi rảnh và khởi động lại khi có sự kiện \cite{chrome-mv3-overview,chrome-sw-lifecycle}, nên biến trong bộ nhớ không giữ được lâu. Dữ liệu trong trình duyệt cũng phải đến được ứng dụng giám sát ở phía hệ điều hành thì mới cộng dồn được thời gian. Cơ chế Native Messaging của Chromium lấp khoảng trống đó: tiện ích khởi chạy một chương trình cục bộ đã đăng ký và trao đổi với nó bằng thông điệp JSON qua đầu vào và đầu ra chuẩn \cite{chrome-native-messaging,bray-2017-rfc8259}. Microsoft Edge hỗ trợ cùng cơ chế \cite{edge-native-messaging}. Đổi lại, cách này chỉ dùng được với trình duyệt Chromium có cài tiện ích, và cần đăng ký chương trình cầu nối trên máy, bước thuộc về bộ cài đặt của \hakinet chứ không thuộc tiện ích. Tác giả chọn hướng này.
+
+Bài toán của đồ án vì vậy được đặt như sau: xây dựng một thành phần chạy trong trình duyệt, báo địa chỉ của tab đang hoạt động cho ứng dụng \hakinet đã cài trên máy của trẻ ngay khi địa chỉ đó đổi. \hakinet quy đổi luồng báo cáo này thành thời gian dùng web theo tên miền và áp các quy tắc an toàn.
+
+\section{Mục tiêu và phạm vi đề tài}
+\label{sec:1-muc-tieu}
+
+Mục tiêu của đồ án là xây dựng tiện ích mở rộng Manifest V3 và chương trình cầu nối Native Messaging viết bằng .NET 8 để \hakinet nhận được địa chỉ của tab đang hoạt động trên các trình duyệt Chromium ngay khi địa chỉ đó đổi. Mục tiêu được cụ thể hóa thành bốn yêu cầu. Một là tiện ích phát hiện đủ các tình huống làm đổi tab hoạt động, gồm chuyển tab, chuyển cửa sổ, điều hướng thông thường và điều hướng trong ứng dụng một trang. Hai là tiện ích chỉ thu lượng thông tin tối thiểu là địa chỉ tab và không đọc nội dung trang, đúng với nguyên tắc thu thập tối thiểu của Chrome Web Store \cite{chrome-webstore-userdata}. Ba là chương trình cầu nối chuyển địa chỉ đến \agentsvc qua kênh cục bộ, có xử lý lỗi và thời hạn chờ. Bốn là sản phẩm được đóng gói để phân phối cho các trình duyệt Chromium phổ biến.
+
+Cụm “đo thời gian sử dụng web theo thời gian thực” trong tên đề tài cần được hiểu đúng nghĩa. Tiện ích không có bộ đếm và không ghi thời lượng; nó cung cấp luồng sự kiện cho biết, tại thời điểm có sự kiện, tab đang hoạt động là địa chỉ nào. \agentsvc mới là nơi cộng dồn thời gian, phân loại tên miền và áp giới hạn, còn việc chặn trang cũng do phía \hakinet đảm nhận. Tính thời gian thực của đồ án nằm ở độ trễ thấp của luồng sự kiện, và được kiểm chứng ở các chương sau.
+
+\Hinh{fig:1-tong-quan} vẽ kiến trúc tổng quan cùng ranh giới phạm vi. Trình duyệt Chromium chứa tiện ích mở rộng và là nơi phát sinh các sự kiện về tab. Tiện ích gửi thông điệp JSON qua Native Messaging tới chương trình cầu nối \nativehost. Chương trình này đóng gói địa chỉ bằng MessagePack rồi chuyển qua một \term{ống có tên}{named pipe} tới \agentsvc, dịch vụ nền của \hakinet chạy trên Windows. Hai đầu ống dùng chung thư viện \npw, nằm trong kho mã của đồ án; tác giả tích hợp và điều chỉnh thư viện này cho chương trình cầu nối chứ không viết từ đầu.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=1cm]
+\node[comp,text width=2.6cm,align=center,minimum height=1.6cm](ext){\textbf{Tiện ích MV3}\\(dịch vụ nền)\\theo dõi tab, lọc, khử trùng};
+\node[comp,text width=2.6cm,align=center,minimum height=1.6cm,right=2.3cm of ext](host){\textbf{\nativehost}\\cầu nối stdio\,$\leftrightarrow$\,pipe\\tương quan yêu cầu};
+\node[comp,text width=2.6cm,align=center,minimum height=1.6cm,right=1.6cm of host](svc){\textbf{\agentsvc}\\dịch vụ \hakinet\\tính giờ, phân loại, chặn};
+\begin{scope}[on background layer]
+\node[draw,rounded corners=3pt,fit=(ext),inner xsep=10pt,inner ysep=14pt,label={[font=\scriptsize,anchor=south west]north west:Trình duyệt Chromium}](br){};
+\node[draw,dashed,rounded corners=3pt,fit=(br)(host),inner xsep=8pt,inner ysep=22pt,label={[font=\scriptsize\bfseries,anchor=south west]north west:Thuộc mã nguồn của đồ án}](own){};
+\node[draw,dashed,rounded corners=3pt,fit=(svc),inner xsep=8pt,inner ysep=22pt,label={[font=\scriptsize\bfseries,anchor=south west]north west:Kho mã cha, ngoài mã nguồn đồ án}](par){};
+\end{scope}
+\draw[uml msg](ext.east)--node[lbl,above,yshift=2pt,align=center]{Native Messaging\\JSON}(host.west);
+\draw[uml msg](host.east)--node[lbl,above,yshift=2pt,align=center]{named pipe\\MessagePack}(svc.west);
+\node[font=\scriptsize,anchor=north,text width=9cm,align=center] at ($(own.south)!0.5!(par.south)+(0,-0.2)$){Thư viện \npw dùng chung cho hai đầu của named pipe};
+\end{tikzpicture}
+\caption{Kiến trúc tổng quan và ranh giới phạm vi của đồ án}
+\label{fig:1-tong-quan}
+\end{figure}
+
+Đường nét đứt tách phần thuộc mã nguồn của đồ án khỏi phần thuộc kho mã cha. Kho \code{Hakinet_Extendsion} chứa tiện ích, chương trình cầu nối \nativehost, thư viện \npw và các tập lệnh đóng gói. \agentsvc, giao diện, bộ cài đặt, cơ chế cài tiện ích bắt buộc qua chính sách trình duyệt \cite{chrome-enterprise-forcelist} và trang thông báo chặn thuộc kho mã cha \code{HakinetKid_Window}. Tác giả chỉ đọc kho này, và kho chỉ có tệp thực thi đã biên dịch, không có mã nguồn \agentsvc. Vì vậy báo cáo mô tả \agentsvc ở mức giao diện và hợp đồng thông điệp, suy ra từ mã của \npw, và nói rõ chỗ nào chưa kiểm chứng được ở mức mã nguồn.
+
+Phạm vi đồ án giới hạn ở bốn điểm. Thứ nhất, đồ án chỉ áp dụng cho các trình duyệt Chromium trên Windows (Chrome, Edge, Brave và Cốc Cốc), và hiện mới kiểm chứng bằng giả lập; Firefox và Safari nằm ngoài phạm vi. Thứ hai, tiện ích không có giao diện người dùng và không có cơ sở dữ liệu riêng, nên báo cáo thay thiết kế giao diện và lược đồ quan hệ bằng thiết kế cấu trúc thông điệp ở \Chuong{chap:design}. Thứ ba, thuật toán tính giờ, phân loại tên miền và chặn của \agentsvc không thuộc đồ án. Thứ tư, đồ án không khảo sát người dùng hay triển khai thực địa, nên không có số liệu về mức độ chấp nhận hay hiệu quả đối với trẻ.
+
+\section{Đóng góp chính của đồ án}
+\label{sec:1-dong-gop}
+
+Đồ án có bốn đóng góp, phân tích ở \Chuong{chap:contrib}. Phần khó nhất là bắt đủ các sự kiện làm đổi tab hoạt động, kể cả điều hướng trong ứng dụng một trang, mà không gửi trùng cùng một địa chỉ. Ở phía sau, \nativehost nối Native Messaging với named pipe và phải sống được qua lần khởi động lại của \agentsvc nhờ mã tương quan, thời hạn chờ, giới hạn kích thước thông điệp và tự dựng lại kết nối. Đồ án cũng giữ tiện ích ở ba quyền tối thiểu, và dùng chung một mã nguồn cho bốn trình duyệt Chromium với một quy trình đóng gói. Các bộ kiểm thử tự động của dịch vụ nền và của \nativehost là bằng chứng cho những giải pháp này; ca không đạt được giữ nguyên và phân tích như điểm yếu của thiết kế. Số liệu thực nghiệm nằm ở \Chuong{chap:design} và \Chuong{chap:contrib}; các hạn chế còn lại là cơ sở cho hướng phát triển ở \Chuong{chap:conclusion}.
+
+\section{Bố cục đồ án}
+\label{sec:1-bo-cuc}
+
+Năm chương còn lại đi từ khảo sát và yêu cầu (\Chuong{chap:requirements}), nền tảng công nghệ (\Chuong{chap:tech}), thiết kế, triển khai và kiểm thử (\Chuong{chap:design}), phân tích giải pháp (\Chuong{chap:contrib}) đến kết luận (\Chuong{chap:conclusion}).
