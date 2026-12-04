@@ -120,6 +120,13 @@ internal sealed class ServiceBridge : IDisposable
 
     public async Task<NativeResponse> ForwardAsync(NativeRequest request)
     {
+        // Focus-loss notices are acknowledged locally: agent-svc has no IPC code
+        // for them yet, so nothing is forwarded over the pipe.
+        if (string.Equals(request.Type, "focusLost", StringComparison.OrdinalIgnoreCase))
+        {
+            return new NativeResponse { Ok = true };
+        }
+
         if (!string.Equals(request.Type, "activeTab", StringComparison.OrdinalIgnoreCase))
         {
             return NativeResponse.Failure("Unsupported native message type");

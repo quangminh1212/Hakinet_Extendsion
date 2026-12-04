@@ -72,7 +72,6 @@ function sendActiveTab(tab) {
     return;
   }
 
-  lastSentUrlByTab.set(tab.id, tab.url);
   const port = ensureNativePort();
   if (!port) {
     return;
@@ -88,6 +87,11 @@ function sendActiveTab(tab) {
       browser: "chromium",
       timestamp: Date.now()
     });
+    // Only the most recent delivery is remembered, so returning to a URL seen
+    // earlier (A -> B -> A) is reported again. Remembered after a successful
+    // post so a failed send can be retried.
+    lastSentUrlByTab.clear();
+    lastSentUrlByTab.set(tab.id, tab.url);
   } catch (error) {
     console.warn("Hakinet native host send failed", error);
     disconnectNativePort();
@@ -105,8 +109,30 @@ async function sendTabById(tabId) {
   }
 }
 
+function sendFocusLost() {
+  // The browser lost OS focus: the previous tab is no longer being viewed.
+  // Forget the last URL so the same tab is reported again on return.
+  lastSentUrlByTab.clear();
+  const port = ensureNativePort();
+  if (!port) {
+    return;
+  }
+
+  try {
+    port.postMessage({
+      type: "focusLost",
+      browser: "chromium",
+      timestamp: Date.now()
+    });
+  } catch (error) {
+    console.warn("Hakinet native host send failed", error);
+    disconnectNativePort();
+  }
+}
+
 async function sendFocusedTab(windowId) {
   if (windowId === browserApi.windows.WINDOW_ID_NONE) {
+    sendFocusLost();
     return;
   }
 
