@@ -1,0 +1,42 @@
+% Sinh bởi experiments/time-accounting/make-figures.js từ results/time-accounting.json (sensitivity.titlePolling). Không sửa tay.
+\begin{tikzpicture}[font=\footnotesize,x=1cm,y=1cm]
+\definecolor{hbar}{HTML}{0072B2}\definecolor{hred}{HTML}{D55E00}\definecolor{hgrn}{HTML}{009E73}
+\draw[gray!35](0,0.00)--(7.2,0.00);\node[left]at(0,0.00){0};
+\draw[gray!35](0,1.00)--(7.2,1.00);\node[left]at(0,1.00){20};
+\draw[gray!35](0,2.00)--(7.2,2.00);\node[left]at(0,2.00){40};
+\draw[gray!35](0,3.00)--(7.2,3.00);\node[left]at(0,3.00){60};
+\draw[gray!35](0,4.00)--(7.2,4.00);\node[left]at(0,4.00){80};
+\draw[gray!35](0,5.00)--(7.2,5.00);\node[left]at(0,5.00){100};
+\node[below]at(0.00,0){1};
+\node[below]at(2.40,0){5};
+\node[below]at(4.80,0){15};
+\node[below]at(7.20,0){60};
+\draw[thick](0,0)--(7.2,0);\draw[thick](0,0)--(0,5);
+\node[below=0.5cm]at(3.6,0){Chu kỳ thăm dò tiêu đề N (giây)};\node[rotate=90]at(-1.0,2.5){Sai số tuyệt đối (\%)};
+\draw[hred,thick,solid](0.00,3.56)--(2.40,3.60)--(4.80,3.71)--(7.20,4.14);
+\fill[hred](0.00,3.56)circle(0.06);
+\fill[hred](2.40,3.60)circle(0.06);
+\fill[hred](4.80,3.71)circle(0.06);
+\fill[hred](7.20,4.14)circle(0.06);
+\draw[hbar,thick,solid](0.00,1.00)--(2.40,1.05)--(4.80,1.21)--(7.20,1.86);
+\fill[hbar](0.00,1.00)circle(0.06);
+\fill[hbar](2.40,1.05)circle(0.06);
+\fill[hbar](4.80,1.21)circle(0.06);
+\fill[hbar](7.20,1.86)circle(0.06);
+\draw[hgrn,thick,solid](0.00,0.51)--(2.40,0.59)--(4.80,0.79)--(7.20,1.65);
+\fill[hgrn](0.00,0.51)circle(0.06);
+\fill[hgrn](2.40,0.59)circle(0.06);
+\fill[hgrn](4.80,0.79)circle(0.06);
+\fill[hgrn](7.20,1.65)circle(0.06);
+\draw[hbar,thick,dashed](0.00,0.51)--(2.40,0.56)--(4.80,0.70)--(7.20,1.29);
+\fill[hbar](0.00,0.51)circle(0.06);
+\fill[hbar](2.40,0.56)circle(0.06);
+\fill[hbar](4.80,0.70)circle(0.06);
+\fill[hbar](7.20,1.29)circle(0.06);
+\draw[gray,dotted,thick](0,0.51)--(7.2,0.51);\node[anchor=south east,gray!40!black]at(7.2,0.51){S2x: \num{10,3}};
+\draw[gray,dotted,thick](0,2.69)--(7.2,2.69);\node[anchor=south east,gray!40!black]at(7.2,2.69){S1 (mã gốc): \num{53,8}};
+\draw[hred,thick,solid](7.6000000000000005,4.80)--(8.1,4.80);\node[anchor=west,font=\scriptsize,align=left,text width=4.2cm]at(8.15,4.80){Mọi trang cùng tên miền chung tiêu đề (mức URL)};
+\draw[hbar,thick,solid](7.6000000000000005,3.95)--(8.1,3.95);\node[anchor=west,font=\scriptsize,align=left,text width=4.2cm]at(8.15,3.95){Tiêu đề như kịch bản (mức URL)};
+\draw[hgrn,thick,solid](7.6000000000000005,3.10)--(8.1,3.10);\node[anchor=west,font=\scriptsize,align=left,text width=4.2cm]at(8.15,3.10){Mọi tiêu đề duy nhất (mức URL)};
+\draw[hbar,thick,dashed](7.6000000000000005,2.25)--(8.1,2.25);\node[anchor=west,font=\scriptsize,align=left,text width=4.2cm]at(8.15,2.25){Tiêu đề như kịch bản (mức tên miền)};
+\end{tikzpicture}

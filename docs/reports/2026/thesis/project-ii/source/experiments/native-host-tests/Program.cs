@@ -4,18 +4,19 @@ using System.Text;
 using System.Text.Json;
 using NamedPipeWrapper;
 
-// Cách dùng: NativeHostTests <đường dẫn HakinetBrowserNativeHost.exe> <thư mục kết quả> [tests|perf|all]
+// Cách dùng: NativeHostTests <đường dẫn HakinetBrowserNativeHost.exe> <thư mục kết quả> [tests|perf|size|burst|all]
 internal static class Program
 {
     public static int Main(string[] args)
     {
-        if (args.Length < 2) { Console.Error.WriteLine("usage: NativeHostTests <host.exe> <resultsDir> [tests|perf|all]"); return 2; }
+        if (args.Length < 2) { Console.Error.WriteLine("usage: NativeHostTests <host.exe> <resultsDir> [tests|perf|size|burst|all]"); return 2; }
         var hostExe = Path.GetFullPath(args[0]);
         var outDir = Path.GetFullPath(args[1]);
         var mode = args.Length > 2 ? args[2] : "all";
         Directory.CreateDirectory(outDir);
         if (mode is "tests" or "all") new FunctionalTests(hostExe, outDir).Run();
         if (mode is "perf" or "all") new PerfTests(hostExe, outDir).Run();
+        if (mode is "size" or "burst" or "all") new PayloadTests(hostExe, outDir).Run(size: mode is "size" or "all", burst: mode is "burst" or "all");
         return 0;
     }
 }

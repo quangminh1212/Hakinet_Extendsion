@@ -1,0 +1,29 @@
+        pending[correlationId] = completion;
+        try
+        {
+            pipe!.PushMessage(new IpcMessage
+            {
+                clientCode = WebRequestCode,
+                clientMessage = request.Url,
+                correlationId = correlationId
+            });
+
+            var finished = await Task.WhenAny(
+                completion.Task,
+                Task.Delay(IpcResponseTimeoutMs)).ConfigureAwait(false);
+
+            if (finished != completion.Task)
+            {
+                pending.TryRemove(correlationId, out _);
+                return NativeResponse.Failure("agent-svc IPC response timed out");
+            }
+
+            var response = await completion.Task.ConfigureAwait(false);
+            return new NativeResponse
+            {
+                Ok = true,
+                Url = request.Url,
+                Blocked = response.serverCode == 1,
+                ServerMessage = response.serverMessage ?? string.Empty
+            };
+        }

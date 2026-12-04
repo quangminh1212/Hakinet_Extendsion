@@ -4,7 +4,10 @@
 const vm = require('vm');
 const fs = require('fs');
 const path = require('path');
-const SW_PATH = path.resolve(__dirname, '../../../../../../../../module/hakiextendsion/service_worker.js');
+// Có thể trỏ sang bản nguồn khác (bản vá, bản ablation) qua biến môi trường HAKINET_SW_PATH.
+const SW_PATH = process.env.HAKINET_SW_PATH
+  ? path.resolve(process.env.HAKINET_SW_PATH)
+  : path.resolve(__dirname, '../../../../../../../../module/hakiextendsion/service_worker.js');
 const SW_SRC = fs.readFileSync(SW_PATH, 'utf8');
 
 function makeEvent() {
@@ -64,7 +67,7 @@ function createEnv(opts = {}) {
   else ctx.chrome = api;
   env.ctx = vm.createContext(ctx);
   env.addTab = t => { env.tabs.set(t.id, t); return t; };
-  env.load = async () => { vm.runInContext(SW_SRC, env.ctx, { filename: 'service_worker.js' }); await flush(); };
+  env.load = async () => { vm.runInContext(opts.src || SW_SRC, env.ctx, { filename: 'service_worker.js' }); await flush(); };
   return env;
 }
-module.exports = { createEnv, flush, SW_PATH };
+module.exports = { createEnv, flush, SW_PATH, SW_SRC };

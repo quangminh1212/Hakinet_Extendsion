@@ -1,0 +1,179 @@
+{
+  "experiment": "filter compare (blacklist đo thật vs whitelist http/https tính trên cùng đầu vào)",
+  "runAt": "2026-12-03T00:25:07.304Z",
+  "node": "v24.18.1",
+  "note": "Cột blacklist lấy từ trường actual của service-worker-tests.json; cột whitelist là phép kiểm tra tiền tố, không phải mã phát hành.",
+  "total": 23,
+  "blacklistSendCount": 9,
+  "whitelistSendCount": 4,
+  "differing": [
+    "SW-X01",
+    "SW-X02",
+    "SW-X03",
+    "SW-X04",
+    "SW-X05"
+  ],
+  "rows": [
+    {
+      "id": "SW-U01",
+      "input": "\"chrome://settings\"",
+      "blacklistSends": false,
+      "whitelistSends": false,
+      "differ": false
+    },
+    {
+      "id": "SW-U02",
+      "input": "\"edge://settings\"",
+      "blacklistSends": false,
+      "whitelistSends": false,
+      "differ": false
+    },
+    {
+      "id": "SW-U03",
+      "input": "\"about:blank\"",
+      "blacklistSends": false,
+      "whitelistSends": false,
+      "differ": false
+    },
+    {
+      "id": "SW-U04",
+      "input": "\"file:///C:/a.txt\"",
+      "blacklistSends": false,
+      "whitelistSends": false,
+      "differ": false
+    },
+    {
+      "id": "SW-U05",
+      "input": "\"chrome-extension://abc/page.html\"",
+      "blacklistSends": false,
+      "whitelistSends": false,
+      "differ": false
+    },
+    {
+      "id": "SW-U06",
+      "input": "\"extension://abc/p\"",
+      "blacklistSends": false,
+      "whitelistSends": false,
+      "differ": false
+    },
+    {
+      "id": "SW-U07",
+      "input": "\"devtools://devtools/bundled/x.html\"",
+      "blacklistSends": false,
+      "whitelistSends": false,
+      "differ": false
+    },
+    {
+      "id": "SW-U08",
+      "input": "\"http://example.com/\"",
+      "blacklistSends": true,
+      "whitelistSends": true,
+      "differ": false
+    },
+    {
+      "id": "SW-U09",
+      "input": "\"https://example.com/a?b=1\"",
+      "blacklistSends": true,
+      "whitelistSends": true,
+      "differ": false
+    },
+    {
+      "id": "SW-U10",
+      "input": "\"\"",
+      "blacklistSends": false,
+      "whitelistSends": false,
+      "differ": false
+    },
+    {
+      "id": "SW-U11",
+      "input": "null",
+      "blacklistSends": false,
+      "whitelistSends": false,
+      "differ": false
+    },
+    {
+      "id": "SW-U12",
+      "input": "12345",
+      "blacklistSends": false,
+      "whitelistSends": false,
+      "differ": false
+    },
+    {
+      "id": "SW-U13",
+      "input": "undefined",
+      "blacklistSends": false,
+      "whitelistSends": false,
+      "differ": false
+    },
+    {
+      "id": "SW-U14",
+      "input": "\"CHROME://Settings\"",
+      "blacklistSends": false,
+      "whitelistSends": false,
+      "differ": false
+    },
+    {
+      "id": "SW-U15",
+      "input": "\"Edge://Flags\"",
+      "blacklistSends": false,
+      "whitelistSends": false,
+      "differ": false
+    },
+    {
+      "id": "SW-U16",
+      "input": "\"ABOUT:blank\"",
+      "blacklistSends": false,
+      "whitelistSends": false,
+      "differ": false
+    },
+    {
+      "id": "SW-U17",
+      "input": "\"HTTPS://Example.COM/\"",
+      "blacklistSends": true,
+      "whitelistSends": true,
+      "differ": false
+    },
+    {
+      "id": "SW-U18",
+      "input": "\"https://vi.wikipedia.org/wiki/Việt_Nam\"",
+      "blacklistSends": true,
+      "whitelistSends": true,
+      "differ": false
+    },
+    {
+      "id": "SW-X01",
+      "input": "\"brave://settings\"",
+      "blacklistSends": true,
+      "whitelistSends": false,
+      "differ": true
+    },
+    {
+      "id": "SW-X02",
+      "input": "\"view-source:https://a.com/\"",
+      "blacklistSends": true,
+      "whitelistSends": false,
+      "differ": true
+    },
+    {
+      "id": "SW-X03",
+      "input": "\"chrome-untrusted://x/\"",
+      "blacklistSends": true,
+      "whitelistSends": false,
+      "differ": true
+    },
+    {
+      "id": "SW-X04",
+      "input": "\"data:text/html,hi\"",
+      "blacklistSends": true,
+      "whitelistSends": false,
+      "differ": true
+    },
+    {
+      "id": "SW-X05",
+      "input": "\"ftp://a.com/\"",
+      "blacklistSends": true,
+      "whitelistSends": false,
+      "differ": true
+    }
+  ]
+}

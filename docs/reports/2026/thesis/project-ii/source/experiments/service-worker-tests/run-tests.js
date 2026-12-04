@@ -244,7 +244,9 @@ T('SW-E02', 'E', 'Hai tab liên tiếp không trộn lẫn tabId', 'tab 1 URL A,
     if (r.ok) pass++;
   }
   const doc = { runAt: new Date().toISOString(), node: process.version, total: out.length, passed: pass, failed: out.length - pass, cases: out };
-  fs.writeFileSync(path.join(__dirname, '../results/service-worker-tests.json'), JSON.stringify(doc, null, 2), 'utf8');
+  const outPath = process.env.HAKINET_RESULTS_OUT ? path.resolve(process.env.HAKINET_RESULTS_OUT) : path.join(__dirname, '../results/service-worker-tests.json');
+  doc.source = require('./harness').SW_PATH;
+  fs.writeFileSync(outPath, JSON.stringify(doc, null, 2), 'utf8');
   console.log(`total=${out.length} passed=${pass} failed=${out.length - pass}`);
   out.filter(o => !o.pass).forEach(o => console.log('FAIL', o.id, o.goal, '|', o.actual));
 })();

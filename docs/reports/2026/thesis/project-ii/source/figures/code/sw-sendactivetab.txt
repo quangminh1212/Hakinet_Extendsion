@@ -1,0 +1,31 @@
+function sendActiveTab(tab) {
+  if (!tab || !isTrackableUrl(tab.url)) {
+    return;
+  }
+
+  const previousUrl = lastSentUrlByTab.get(tab.id);
+  if (previousUrl === tab.url) {
+    return;
+  }
+
+  lastSentUrlByTab.set(tab.id, tab.url);
+  const port = ensureNativePort();
+  if (!port) {
+    return;
+  }
+
+  try {
+    port.postMessage({
+      type: "activeTab",
+      url: tab.url,
+      title: tab.title || "",
+      tabId: Number.isInteger(tab.id) ? tab.id : -1,
+      windowId: Number.isInteger(tab.windowId) ? tab.windowId : -1,
+      browser: "chromium",
+      timestamp: Date.now()
+    });
+  } catch (error) {
+    console.warn("Hakinet native host send failed", error);
+    disconnectNativePort();
+  }
+}

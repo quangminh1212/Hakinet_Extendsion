@@ -6,6 +6,7 @@
 - `frontmatter/`: `bia.tex` (bìa + bìa lót), `loi-cam-on.tex`, `tom-tat.tex`, `tu-viet-tat.tex`. Mỗi tệp tự mở đầu bằng `\chuongkhongso{TIÊU ĐỀ}` (tiêu đề không đánh số, có trong mục lục).
 - `chapters/chuong-N-*.tex`: mỗi tệp tự chứa `\chapter{TIÊU ĐỀ VIẾT HOA}` và `\label{chap:...}`. Nhãn chương: `chap:intro`, `chap:requirements`, `chap:tech`, `chap:design`, `chap:contrib`, `chap:conclusion`.
 - `references.bib`, `figures/` (ảnh store-assets và hình mới), `experiments/` (dữ liệu thực nghiệm).
+- `figures/gen-*.tex` và `figures/code/` do `experiments/make-figures.py` và `experiments/make-ch5-figures.js` sinh từ `experiments/results/*.json`; không sửa tay, chạy lại script khi dữ liệu đổi. Danh sách thực nghiệm (E1 khử trùng, E2 bản vá, E3 kích thước/thông lượng, so sánh bộ lọc) nằm trong `experiments/README.md`.
 - Không sửa `main.tex`/`preamble.tex` nếu không cần; cần thêm gói hoặc macro thì báo agent khung.
 
 ## 2. Build
@@ -99,3 +100,20 @@ Mọi `tikzpicture` tự có cỡ chữ `\small`, giãn dòng đơn, mũi tên S
 - Không có `pdftoppm`, `biber`, `pdflatex`; dùng `render-pages.py` và BibTeX (IEEEtran).
 - Công thức dùng font toán Computer Modern (chữ thường Times); cảnh báo "Font shape ... not available" là vô hại.
 - Hyphenation tiếng Anh bật mặc định nên từ tiếng Anh dài có thể bị ngắt dòng bằng dấu gạch nối.
+
+## 7. Quy tắc trình bày đã áp dụng (rà soát cuối)
+Nguồn: mẫu đồ án SOICT/HUST (tệp mẫu trong thư mục dự án) cùng quy định chung của trường; chỗ mẫu không nói thì dùng thông lệ thông thường và ghi rõ dưới đây.
+- Khổ A4, chữ Times 13 pt, giãn dòng 1,3-1,5 (đặt bằng `\setstretch{1.1}`, tương đương khoảng 1,3 của Word; `\onehalfspacing` chỉ khoảng 1,25 nên không dùng); danh mục tài liệu tham khảo cỡ `\small`, giãn dòng đơn; đoạn thụt đầu dòng; trang đánh số La Mã cho phần đầu, số Ả Rập từ Chương 1.
+- Đề mục đánh số nhiều cấp (1, 1.1, 1.1.1); mỗi chương bắt đầu trang mới.
+- Hình, bảng, mã nguồn, công thức đánh số theo chương (Hình 2.1, Bảng 4.3); mọi mục đều được tham chiếu trong văn bản (`\Hinh`, `\Bang`, `\Muc`, `\Chuong`).
+- Mọi bảng có nguồn hoặc ghi chú khi số liệu lấy từ tệp kết quả; dùng `\num`/`\SI` với dấu phẩy thập phân.
+- Mục lục, danh mục hình, danh mục bảng, danh mục từ viết tắt và tài liệu tham khảo (IEEE, BibTeX) đều có.
+- Tổng số trang 60-66 (hiện 66: 11 trang La Mã + phần chính và tài liệu tham khảo).
+- Hình quá rộng thì bọc `\resizebox{\linewidth}{!}{..}`; không để Overfull đáng kể (còn 10 cảnh báo, lớn nhất 9,2 pt trong một ô bảng).
+- build/ chỉ giữ `main.pdf`; `report.pdf` phải giống `build/main.pdf` (cmp). Build lại sẽ sinh thêm `main.log`, xóa đi nếu cần.
+
+**Điểm mẫu im lặng (cần giáo viên hướng dẫn quyết):**
+- Vị trí chú thích bảng: mẫu SOICT đặt DƯỚI bảng, tài liệu này đặt TRÊN bảng (mục 4). Chưa đổi.
+- Giãn dòng và cỡ chữ trong bảng, trong listing, và chú thích dưới hình: mẫu không quy định, dùng cỡ nhỏ hơn thân văn bản.
+- Cách đặt hình/bảng chuyển trang (float) và để trống cuối chương: mẫu không nói, chấp nhận khoảng trống.
+- Định dạng tài liệu tham khảo cho tài liệu web: mẫu không nói, dùng IEEE kèm ngày truy cập.

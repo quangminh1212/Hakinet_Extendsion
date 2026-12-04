@@ -1,0 +1,8 @@
+function isTrackableUrl(url) {
+  if (typeof url !== "string" || url.length === 0) {
+    return false;
+  }
+
+  const lowerUrl = url.toLowerCase();
+  return !INTERNAL_SCHEME_PREFIXES.some(prefix => lowerUrl.startsWith(prefix));
+}

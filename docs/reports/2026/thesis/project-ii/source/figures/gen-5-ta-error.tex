@@ -1,0 +1,55 @@
+% Sinh bởi experiments/time-accounting/make-figures.js từ results/time-accounting.json (overall.url). Không sửa tay.
+\begin{tikzpicture}[font=\footnotesize,x=1cm,y=1cm]
+\definecolor{hbar}{HTML}{0072B2}\definecolor{hred}{HTML}{D55E00}\definecolor{hgrn}{HTML}{009E73}
+\draw[gray!35](0.00,0)--(0.00,6.82);\node[below]at(0.00,0){0};
+\draw[gray!35](1.58,0)--(1.58,6.82);\node[below]at(1.58,0){50};
+\draw[gray!35](3.17,0)--(3.17,6.82);\node[below]at(3.17,0){100};
+\draw[gray!35](4.75,0)--(4.75,6.82);\node[below]at(4.75,0){150};
+\draw[gray!35](6.33,0)--(6.33,6.82);\node[below]at(6.33,0){200};
+\node[anchor=east,align=right]at(-0.1,6.51){S1 sự kiện tab (mã gốc)};
+\fill[hred](0,6.28)rectangle(1.306,6.74);
+\fill[hbar](1.306,6.28)rectangle(1.703,6.74);
+\node[anchor=west]at(1.783,6.51){\num{53,8}};
+\node[anchor=east,align=right]at(-0.1,5.89){S1d bỏ khử trùng};
+\fill[hred](0,5.66)rectangle(1.039,6.12);
+\fill[hbar](1.039,5.66)rectangle(1.169,6.12);
+\node[anchor=west]at(1.249,5.89){\num{36,9}};
+\node[anchor=east,align=right]at(-0.1,5.27){S2o gốc + tiêu điểm/rảnh};
+\fill[hred](0,5.04)rectangle(0.462,5.50);
+\fill[hbar](0.462,5.04)rectangle(1.444,5.50);
+\node[anchor=west]at(1.524,5.27){\num{45,6}};
+\node[anchor=east,align=right]at(-0.1,4.65){S2 sửa + tiêu điểm/rảnh};
+\fill[hred](0,4.42)rectangle(0.195,4.88);
+\fill[hbar](0.195,4.42)rectangle(0.909,4.88);
+\node[anchor=west]at(0.989,4.65){\num{28,7}};
+\node[anchor=east,align=right]at(-0.1,4.03){S2x S2, không cắt khi phát tiếng};
+\fill[hred](0,3.80)rectangle(0.195,4.26);
+\fill[hbar](0.195,3.80)rectangle(0.325,4.26);
+\node[anchor=west]at(0.405,4.03){\num{10,3}};
+\node[anchor=east,align=right]at(-0.1,3.41){S3 tiêu đề, N=1 s};
+\fill[hred](0,3.18)rectangle(0.478,3.64);
+\fill[hbar](0.478,3.18)rectangle(0.632,3.64);
+\node[anchor=west]at(0.712,3.41){\num{20,0}};
+\node[anchor=east,align=right]at(-0.1,2.79){S3 tiêu đề, N=5 s};
+\fill[hred](0,2.56)rectangle(0.485,3.02);
+\fill[hbar](0.485,2.56)rectangle(0.668,3.02);
+\node[anchor=west]at(0.748,2.79){\num{21,1}};
+\node[anchor=east,align=right]at(-0.1,2.17){S3 tiêu đề, N=15 s};
+\fill[hred](0,1.94)rectangle(0.506,2.40);
+\fill[hbar](0.506,1.94)rectangle(0.763,2.40);
+\node[anchor=west]at(0.843,2.17){\num{24,1}};
+\node[anchor=east,align=right]at(-0.1,1.55){S4 chỉ DNS};
+\fill[hred](0,1.32)rectangle(4.076,1.78);
+\fill[hbar](4.076,1.32)rectangle(7.242,1.78);
+\node[anchor=west]at(7.322,1.55){\num{228,7}};
+\node[anchor=east,align=right]at(-0.1,0.93){S5 lịch sử (tại T)};
+\fill[hred](0,0.70)rectangle(0.000,1.16);
+\fill[hbar](0.000,0.70)rectangle(2.928,1.16);
+\node[anchor=west]at(3.008,0.93){\num{92,5}};
+\node[anchor=east,align=right]at(-0.1,0.31){S5f lịch sử (đóng tại T)};
+\fill[hred](0,0.08)rectangle(2.498,0.54);
+\fill[hbar](2.498,0.08)rectangle(2.628,0.54);
+\node[anchor=west]at(2.708,0.31){\num{83,0}};
+\node[below=0.45cm]at(3.80,0){Sai số tuyệt đối theo URL / thời lượng chân lý (\%)};
+\begin{scope}[shift={(1.90,7.27)}]\fill[hred](0,0)rectangle(0.3,0.22);\node[right]at(0.35,0.11){Thừa (gán quá mức)};\fill[hbar](3.5,0)rectangle(3.8,0.22);\node[right]at(3.85,0.11){Thiếu (bỏ sót)};\end{scope}
+\end{tikzpicture}

@@ -1,0 +1,213 @@
+{
+  "runAt": "2026-12-03T07:23:30.1084703\u002B07:00",
+  "environment": {
+    "os": "Microsoft Windows 10.0.26200",
+    "runtime": ".NET 8.0.28",
+    "cpu": "Intel64 Family 6 Model 165 Stepping 3, GenuineIntel",
+    "logicalProcessors": 8
+  },
+  "note": "M\u00E1y ch\u1EE7 pipe gi\u1EA3 ph\u1EA3n h\u1ED3i t\u1EE9c th\u1EDDi; s\u1ED1 li\u1EC7u l\u00E0 \u0111\u1ED9 tr\u1EC5 c\u1EE7a t\u1EA7ng native host v\u00E0 pipe c\u1EE5c b\u1ED9, kh\u00F4ng ph\u1EA3i c\u1EE7a agent-svc th\u1EADt.",
+  "sizeLatencyMs": [
+    {
+      "n": 200,
+      "min": 0.208,
+      "median": 0.293,
+      "mean": 0.355,
+      "p95": 0.697,
+      "max": 1.701,
+      "stddev": 0.205,
+      "urlBytes": 100,
+      "payloadBytes": 211,
+      "warmup": 20,
+      "frames": 220,
+      "strayStdoutBytes": 0
+    },
+    {
+      "n": 200,
+      "min": 0.274,
+      "median": 0.44,
+      "mean": 1.039,
+      "p95": 2.604,
+      "max": 26.698,
+      "stddev": 2.543,
+      "urlBytes": 1024,
+      "payloadBytes": 1135,
+      "warmup": 20,
+      "frames": 220,
+      "strayStdoutBytes": 0
+    },
+    {
+      "n": 200,
+      "min": 0.307,
+      "median": 0.414,
+      "mean": 1.554,
+      "p95": 1.432,
+      "max": 161.72,
+      "stddev": 11.481,
+      "urlBytes": 4096,
+      "payloadBytes": 4207,
+      "warmup": 20,
+      "frames": 220,
+      "strayStdoutBytes": 0
+    },
+    {
+      "n": 200,
+      "min": 0.367,
+      "median": 0.555,
+      "mean": 0.734,
+      "p95": 1.692,
+      "max": 5.246,
+      "stddev": 0.552,
+      "urlBytes": 16384,
+      "payloadBytes": 16495,
+      "warmup": 20,
+      "frames": 220,
+      "strayStdoutBytes": 0
+    },
+    {
+      "n": 200,
+      "min": 0.67,
+      "median": 1.338,
+      "mean": 2.48,
+      "p95": 4.428,
+      "max": 127.685,
+      "stddev": 9.41,
+      "urlBytes": 65536,
+      "payloadBytes": 65647,
+      "warmup": 20,
+      "frames": 220,
+      "strayStdoutBytes": 0
+    },
+    {
+      "n": 100,
+      "min": 1.484,
+      "median": 2.837,
+      "mean": 3.007,
+      "p95": 4.631,
+      "max": 10.354,
+      "stddev": 1.101,
+      "urlBytes": 262144,
+      "payloadBytes": 262255,
+      "warmup": 20,
+      "frames": 120,
+      "strayStdoutBytes": 0
+    },
+    {
+      "n": 100,
+      "min": 2.984,
+      "median": 6.4,
+      "mean": 9.6,
+      "p95": 14.689,
+      "max": 230.845,
+      "stddev": 22.57,
+      "urlBytes": 524288,
+      "payloadBytes": 524399,
+      "warmup": 20,
+      "frames": 120,
+      "strayStdoutBytes": 0
+    },
+    {
+      "n": 100,
+      "min": 4.524,
+      "median": 8.369,
+      "mean": 9.731,
+      "p95": 24.308,
+      "max": 29.798,
+      "stddev": 5.404,
+      "urlBytes": 1048000,
+      "payloadBytes": 1048111,
+      "warmup": 20,
+      "frames": 120,
+      "strayStdoutBytes": 0
+    }
+  ],
+  "burst": {
+    "messagesPerRun": 1000,
+    "warmup": 200,
+    "runs": 5,
+    "sequential": [
+      {
+        "run": 1,
+        "totalMs": 335.9,
+        "messagesPerSecond": 2977.1,
+        "meanMsPerMessage": 0.336,
+        "framesTotal": 1200,
+        "strayStdoutBytes": 0
+      },
+      {
+        "run": 2,
+        "totalMs": 291.2,
+        "messagesPerSecond": 3433.6,
+        "meanMsPerMessage": 0.291,
+        "framesTotal": 1200,
+        "strayStdoutBytes": 0
+      },
+      {
+        "run": 3,
+        "totalMs": 326.8,
+        "messagesPerSecond": 3059.9,
+        "meanMsPerMessage": 0.327,
+        "framesTotal": 1200,
+        "strayStdoutBytes": 0
+      },
+      {
+        "run": 4,
+        "totalMs": 322.2,
+        "messagesPerSecond": 3103.3,
+        "meanMsPerMessage": 0.322,
+        "framesTotal": 1200,
+        "strayStdoutBytes": 0
+      },
+      {
+        "run": 5,
+        "totalMs": 279.5,
+        "messagesPerSecond": 3578.4,
+        "meanMsPerMessage": 0.279,
+        "framesTotal": 1200,
+        "strayStdoutBytes": 0
+      }
+    ],
+    "pipelined": [
+      {
+        "run": 1,
+        "totalMs": 277.2,
+        "messagesPerSecond": 3607.8,
+        "meanMsPerMessage": 0.277,
+        "framesTotal": 1200,
+        "strayStdoutBytes": 0
+      },
+      {
+        "run": 2,
+        "totalMs": 265.7,
+        "messagesPerSecond": 3763,
+        "meanMsPerMessage": 0.266,
+        "framesTotal": 1200,
+        "strayStdoutBytes": 0
+      },
+      {
+        "run": 3,
+        "totalMs": 232.6,
+        "messagesPerSecond": 4299.6,
+        "meanMsPerMessage": 0.233,
+        "framesTotal": 1200,
+        "strayStdoutBytes": 0
+      },
+      {
+        "run": 4,
+        "totalMs": 278.5,
+        "messagesPerSecond": 3591.3,
+        "meanMsPerMessage": 0.278,
+        "framesTotal": 1200,
+        "strayStdoutBytes": 0
+      },
+      {
+        "run": 5,
+        "totalMs": 282.7,
+        "messagesPerSecond": 3537.9,
+        "meanMsPerMessage": 0.283,
+        "framesTotal": 1200,
+        "strayStdoutBytes": 0
+      }
+    ]
+  }
+}

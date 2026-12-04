@@ -1,0 +1,322 @@
+[
+  {
+    "subject": "Google Family Link (Chrome)",
+    "topic": "Kiểm soát web trong Chrome",
+    "claim_vi": "Family Link cho phụ huynh chọn mức lọc (cho phép tất cả, cố chặn trang người lớn, chỉ cho phép trang đã duyệt) và chặn/duyệt từng trang hoặc cả tên miền. Trang trợ giúp chỉ mô tả việc kiểm soát truy cập, không mô tả danh sách URL đã xem hay thời gian theo từng trang.",
+    "evidence": "Trang hướng dẫn quản lý Chrome cho trẻ liệt kê ba mức lọc, danh sách chặn/duyệt theo trang hoặc miền, và yêu cầu truy cập; không có mục báo cáo lịch sử duyệt web hay thời lượng theo trang.",
+    "source_url": "https://support.google.com/families/answer/7680868?hl=en",
+    "source_kind": "vendor-help",
+    "confidence": "explicit",
+    "bibkey": "pm-familylink-chrome"
+  },
+  {
+    "subject": "Google Family Link (Chrome)",
+    "topic": "Điểm yếu / cách vượt",
+    "claim_vi": "Google tự nêu chế độ khách và việc thêm người dùng mới trên Chromebook có thể giúp trẻ vượt qua thiết lập Family Link nên phụ huynh cần tắt; Chrome có giám sát không có chế độ ẩn danh.",
+    "evidence": "Trang trợ giúp cảnh báo guest mode/thêm người dùng cho phép lách cài đặt; chế độ riêng tư không khả dụng với tài khoản có giám sát; lịch sử Chrome phụ thuộc kiểm soát Hoạt động Google của trẻ.",
+    "source_url": "https://support.google.com/families/answer/7680868?hl=en",
+    "source_kind": "vendor-help",
+    "confidence": "explicit",
+    "bibkey": "pm-familylink-chrome"
+  },
+  {
+    "subject": "Google Family Link",
+    "topic": "Phạm vi thiết bị",
+    "claim_vi": "Giám sát đầy đủ của Family Link chỉ áp dụng cho Android 5.0 trở lên và Chromebook (Chrome OS 71+); trên iPhone, iPad và máy tính khác ngoài Chromebook phần lớn công cụ giám sát không hoạt động. Nghĩa là không có kênh giám sát tab trên Chrome desktop Windows/macOS.",
+    "evidence": "Trang liệt kê thiết bị được giám sát và nêu trên iPhone/iPad/máy tính khác trẻ có thể đăng nhập nhưng hầu hết công cụ giám sát không hoạt động.",
+    "source_url": "https://support.google.com/families/answer/9116646",
+    "source_kind": "vendor-help",
+    "confidence": "explicit",
+    "bibkey": "pm-familylink-devices"
+  },
+  {
+    "subject": "Google Family Link",
+    "topic": "Cách đo thời gian dùng",
+    "claim_vi": "Family Link đo thời gian theo ứng dụng, chỉ tính khi ứng dụng mở và hiện trên màn hình (không tính chạy nền); báo cáo hoạt động hỗ trợ Android và Chromebook. Trang không nói gì về thời lượng theo từng trang web trong Chrome.",
+    "evidence": "Trang quản lý ứng dụng Play nêu thời gian chỉ được theo dõi khi ứng dụng mở và đang hiển thị; mục Chrome websites không được đề cập.",
+    "source_url": "https://support.google.com/families/answer/7103028?hl=en",
+    "source_kind": "vendor-help",
+    "confidence": "explicit",
+    "bibkey": "pm-familylink-apptime"
+  },
+  {
+    "subject": "Apple Screen Time (framework Screen Time)",
+    "topic": "API cho trình duyệt báo cáo URL",
+    "claim_vi": "Apple có khung Screen Time công khai cho trình duyệt: lớp STWebpageController dùng để báo cáo mức dùng web và chặn trang bị phụ huynh cấm, có thuộc tính url, urlIsPlayingVideo, urlIsPictureInPicture. Tức là phía trình duyệt tự khai báo URL đang hiển thị cho hệ điều hành, hệ điều hành không tự suy ra.",
+    "evidence": "Tài liệu mô tả mỗi trang/tab cần một webpage controller đặt lên trên nội dung; controller phản ánh thay đổi như bắt đầu/dừng phát media và che nội dung khi phụ huynh chặn URL hiện tại; có thuộc tính suppressUsageRecording.",
+    "source_url": "https://developer.apple.com/documentation/screentime/stwebpagecontroller.md",
+    "source_kind": "official-doc",
+    "confidence": "explicit",
+    "bibkey": "pm-apple-stwebpage"
+  },
+  {
+    "subject": "Apple Screen Time (framework Screen Time)",
+    "topic": "Phạm vi framework",
+    "claim_vi": "Tổng quan framework nêu mục đích giúp phụ huynh giám sát việc dùng web của trẻ: báo cáo dữ liệu dùng web, xóa lịch sử, phản ứng khi phụ huynh chặn URL. Các API này vô hiệu trên ứng dụng iPhone/iPad chạy tương thích trong visionOS.",
+    "evidence": "Trang tổng quan Screen Time liệt kê STWebpageController, STScreenTimeConfigurationObserver, STWebHistory và ghi chú visionOS.",
+    "source_url": "https://developer.apple.com/documentation/screentime.md",
+    "source_kind": "official-doc",
+    "confidence": "explicit",
+    "bibkey": "pm-apple-screentime-fw"
+  },
+  {
+    "subject": "Apple Screen Time (Family Controls / Device Activity)",
+    "topic": "Quyền riêng tư của dữ liệu dùng",
+    "claim_vi": "Theo phiên WWDC22, ứng dụng của nhà phát triển tham chiếu ứng dụng và trang web qua token mờ (opaque), và báo cáo dùng được hiển thị trong một extension riêng, giúp người dùng giữ quyền riêng tư. Nhà phát triển ứng dụng phụ huynh vì vậy không tự nhiên lấy được danh sách URL thô.",
+    "evidence": "Phiên nêu Family Controls cung cấp token mờ để nhận diện ứng dụng và trang web; Device Activity gọi mã khi đầu/cuối khung thời gian hoặc khi mức dùng vượt ngưỡng; báo cáo là giao diện bảo vệ quyền riêng tư; phiên không liệt kê đầy đủ những gì nhà phát triển không thấy.",
+    "source_url": "https://developer.apple.com/videos/play/wwdc2022/110336/",
+    "source_kind": "official-doc",
+    "confidence": "explicit",
+    "bibkey": "pm-apple-wwdc22"
+  },
+  {
+    "subject": "Apple Screen Time",
+    "topic": "Dữ liệu Apple thu thập",
+    "claim_vi": "Apple tuyên bố không thu thập dữ liệu dùng ứng dụng hay web cụ thể từ Screen Time; dữ liệu đồng bộ giữa thiết bị qua CloudKit mã hóa đầu cuối, và xóa lịch sử Safari cũng xóa dữ liệu dùng tương ứng. Tài liệu không giải thích cách ghi nhận hoạt động theo từng trang trong Safari.",
+    "evidence": "Hướng dẫn bảo mật Apple nêu Screen Time theo dõi mức dùng ứng dụng/web, đồng bộ mã hóa, và câu nói rằng Apple không thu thập dữ liệu cụ thể; ngày xuất bản trang là 18/02/2021.",
+    "source_url": "https://support.apple.com/en-ae/guide/security/secd8831e732/web",
+    "source_kind": "official-doc",
+    "confidence": "explicit",
+    "bibkey": "pm-apple-security"
+  },
+  {
+    "subject": "Apple Screen Time",
+    "topic": "Giới hạn thời gian và lọc web",
+    "claim_vi": "Giới hạn thời gian của Screen Time áp dụng theo danh mục ứng dụng; với web, Apple cung cấp lọc (Limit Adult Websites), danh sách cho phép/chặn từng trang và Ask to Browse. Trang hướng dẫn không mô tả báo cáo các trang con đã xem hay giới hạn thời gian theo trang web.",
+    "evidence": "Trang hướng dẫn phụ huynh nêu Time Allowances theo danh mục, Schedules, lọc nội dung web, chặn trang; không có mục lịch sử trang web hay giới hạn web riêng; một số tính năng web mới yêu cầu iOS 27.",
+    "source_url": "https://support.apple.com/en-us/HT201304",
+    "source_kind": "vendor-help",
+    "confidence": "explicit",
+    "bibkey": "pm-apple-parental"
+  },
+  {
+    "subject": "Apple Screen Time (Ask to Browse)",
+    "topic": "Cơ chế chặn theo trang",
+    "claim_vi": "Ask to Browse yêu cầu trẻ xin duyệt trước khi mở trang web mới trong Safari hoặc trình duyệt được hỗ trợ; bật mặc định cho trẻ dưới 13. Đây là cơ chế cho phép/chặn theo trang, không phải đo thời lượng xem.",
+    "evidence": "Trang mô tả quy trình duyệt, danh sách đã duyệt, yêu cầu hết hạn sau 24 giờ, và nêu chỉ áp dụng cho Safari và trình duyệt được hỗ trợ (không nêu tên các trình duyệt đó).",
+    "source_url": "https://support.apple.com/127512",
+    "source_kind": "vendor-help",
+    "confidence": "explicit",
+    "bibkey": "pm-apple-asktobrowse"
+  },
+  {
+    "subject": "Android UsageStatsManager",
+    "topic": "Dữ liệu cung cấp và quyền",
+    "claim_vi": "UsageStatsManager cung cấp thống kê dùng thiết bị theo gói ứng dụng, gộp theo ngày/tuần/tháng/năm, và phần lớn phương thức cần quyền PACKAGE_USAGE_STATS do người dùng cấp trong Cài đặt. Dữ liệu ở mức ứng dụng, không có URL hay tab.",
+    "evidence": "Tài liệu mô tả queryUsageStats, queryEvents, queryAndAggregateUsageStats trả dữ liệu theo gói; sự kiện chỉ lưu vài ngày; quyền PACKAGE_USAGE_STATS phải được người dùng cấp qua Settings.",
+    "source_url": "https://developer.android.com/reference/android/app/usage/UsageStatsManager",
+    "source_kind": "official-doc",
+    "confidence": "explicit",
+    "bibkey": "pm-android-usagestats"
+  },
+  {
+    "subject": "Android UsageEvents",
+    "topic": "Độ chi tiết sự kiện",
+    "claim_vi": "Sự kiện dùng của Android gồm ACTIVITY_RESUMED/PAUSED với tên gói và tên lớp Activity, trạng thái màn hình, khóa màn hình, dịch vụ nền; không có trường URL hay tiêu đề tab. Vì thế một trình duyệt chỉ hiện ra như một ứng dụng duy nhất.",
+    "evidence": "Danh sách hằng số UsageEvents.Event chỉ có sự kiện vòng đời Activity, màn hình, keyguard, foreground service, standby bucket, user interaction; phương thức lấy dữ liệu chỉ có package, class, thời điểm.",
+    "source_url": "https://developer.android.com/reference/android/app/usage/UsageEvents.Event",
+    "source_kind": "official-doc",
+    "confidence": "explicit",
+    "bibkey": "pm-android-usageevents"
+  },
+  {
+    "subject": "Android AccessibilityService",
+    "topic": "Khả năng quan sát",
+    "claim_vi": "Dịch vụ trợ năng nhận sự kiện từ toàn hệ thống và, nếu khai báo canRetrieveWindowContent, đọc được cây giao diện (văn bản trên màn hình), đồng thời có thể thực hiện thao tác thay người dùng. Tài liệu Android coi đây là công cụ chuyên biệt chỉ nên làm khi xây công cụ hỗ trợ tổng quát.",
+    "evidence": "Hướng dẫn nêu onAccessibilityEvent, AccessibilityNodeInfo, cờ canRetrieveWindowContent, performAction, cảnh báo typeAllMask tốn tài nguyên, và ghi chú chỉ xây khi làm công cụ hỗ trợ đa năng.",
+    "source_url": "https://developer.android.com/guide/topics/ui/accessibility/service",
+    "source_kind": "official-doc",
+    "confidence": "explicit",
+    "bibkey": "pm-android-a11y"
+  },
+  {
+    "subject": "Google Play (chính sách AccessibilityService)",
+    "topic": "Hạn chế chính sách",
+    "claim_vi": "Chính sách Google Play định nghĩa công cụ trợ năng là ứng dụng chủ yếu giúp người khuyết tật và liệt kê rõ ứng dụng giám sát không đủ điều kiện. Ứng dụng khác dùng API này phải có thông báo nổi bật trong ứng dụng kèm sự đồng ý, và khai báo trong Play Console.",
+    "evidence": "Trang chính sách nêu cờ isAccessibilityTool, liệt kê antivirus, tự động hóa, trợ lý, ứng dụng giám sát... không đủ điều kiện; yêu cầu thông báo trong ứng dụng, khai báo cho API 31+, video minh họa; vi phạm có thể bị đình chỉ. Trang này không nêu ngoại lệ riêng cho ứng dụng kiểm soát phụ huynh.",
+    "source_url": "https://support.google.com/googleplay/android-developer/answer/10964491?hl=en",
+    "source_kind": "official-doc",
+    "confidence": "explicit",
+    "bibkey": "pm-play-a11y"
+  },
+  {
+    "subject": "Android VpnService",
+    "topic": "Lọc web bằng VPN cục bộ",
+    "claim_vi": "VpnService cho ứng dụng tạo giao diện mạng ảo và đọc mọi gói IP gửi vào đó, nên có thể lọc theo tên miền/IP trên điện thoại. Hệ thống buộc người dùng đồng ý, hiện thông báo thường trực, chỉ một VPN chạy tại một thời điểm và quyền có thể bị thu hồi bất cứ lúc nào.",
+    "evidence": "Tài liệu nêu mỗi lần đọc descriptor trả về một gói IP đi ra, cần VpnService.prepare() và hộp thoại đồng ý, onRevoke() khi bị thu hồi, VPN mới thay VPN cũ; ghi nhận việc chặn gói gây lo ngại bảo mật lớn. Tài liệu không nêu cách xem URL trong lưu lượng đã mã hóa.",
+    "source_url": "https://developer.android.com/reference/android/net/VpnService",
+    "source_kind": "official-doc",
+    "confidence": "explicit",
+    "bibkey": "pm-android-vpn"
+  },
+  {
+    "subject": "Microsoft Family Safety",
+    "topic": "Báo cáo hoạt động web",
+    "claim_vi": "Microsoft Family Safety báo cáo các trang web đã truy cập và từ khóa tìm kiếm Bing, nhưng chỉ khi thành viên dùng trình duyệt được hỗ trợ và đăng nhập tài khoản Microsoft; hoạt động trên trình duyệt khác không được báo cáo. Có thêm thời gian dùng ứng dụng và trò chơi theo ngày/tuần.",
+    "evidence": "Trang nêu web and search activity cho trình duyệt được hỗ trợ, ghi rõ trình duyệt khác không báo cáo được (không nêu tên trình duyệt hỗ trợ); báo cáo ứng dụng/trò chơi có thời lượng; thu thập từ Windows, Xbox, Android; cần bật báo cáo riêng cho từng loại.",
+    "source_url": "https://support.microsoft.com/en-us/help/12441",
+    "source_kind": "vendor-help",
+    "confidence": "explicit",
+    "bibkey": "pm-msft-familysafety"
+  },
+  {
+    "subject": "OpenDNS FamilyShield",
+    "topic": "Cơ chế lọc DNS",
+    "claim_vi": "FamilyShield là bộ phân giải DNS (208.67.222.123 và 208.67.220.123) đặt trên thiết bị hoặc router, chặn tên miền thuộc nhóm nội dung người lớn theo cấu hình có sẵn. Tài liệu Cisco không nêu tính năng ghi nhật ký, báo cáo hay đo thời lượng.",
+    "evidence": "Tài liệu Cisco nói lọc xảy ra ở bước phân giải tên, danh mục cố định, không bằng proxy hay kiểm tra nội dung của tường lửa; không đề cập logging/thống kê/thời gian.",
+    "source_url": "https://www.cisco.com/c/en/us/support/docs/security/umbrella/225803-understand-opendns-familyshield.html",
+    "source_kind": "official-doc",
+    "confidence": "explicit",
+    "bibkey": "pm-opendns-cisco"
+  },
+  {
+    "subject": "OpenDNS FamilyShield",
+    "topic": "Cách vượt",
+    "claim_vi": "Tài liệu Cisco thừa nhận có thể vượt FamilyShield bằng cách đổi cài đặt DNS, dùng VPN hoặc bật DNS-over-HTTPS trong trình duyệt. Lọc chỉ ở mức tên miền theo danh mục, không phải đo thời gian hay thấy URL.",
+    "evidence": "Mục hạn chế liệt kê đổi DNS, VPN, DoH và cấu hình DNS khác ghi đè lên bộ lọc.",
+    "source_url": "https://www.cisco.com/c/en/us/support/docs/security/umbrella/225803-understand-opendns-familyshield.html",
+    "source_kind": "official-doc",
+    "confidence": "explicit",
+    "bibkey": "pm-opendns-cisco"
+  },
+  {
+    "subject": "CleanBrowsing",
+    "topic": "Cơ chế lọc DNS",
+    "claim_vi": "CleanBrowsing là dịch vụ lọc DNS với ba bộ lọc (Family, Adult, Security), hỗ trợ DoT và DoH. Chỉ bộ lọc Family chặn tên miền proxy và VPN; bộ Adult cho phép chúng. Trang bộ lọc không mô tả nhật ký truy vấn hay báo cáo thời lượng.",
+    "evidence": "Trang liệt kê chức năng từng bộ lọc, địa chỉ resolver và tên máy chủ DoT, URL DoH; bản trả phí có cấu hình, bản miễn phí bị điều tiết; phần phân tích trên trang chỉ nói về thống kê website, không nói về log DNS. Trang không giải thích việc trình duyệt dùng DoH riêng có vượt được hay không.",
+    "source_url": "https://cleanbrowsing.org/filters",
+    "source_kind": "vendor-help",
+    "confidence": "explicit",
+    "bibkey": "pm-cleanbrowsing"
+  },
+  {
+    "subject": "NextDNS",
+    "topic": "Quan sát được gì",
+    "claim_vi": "NextDNS lọc ở mức DNS và nói có phân tích cùng nhật ký thời gian thực về hoạt động thiết bị, lưu từ một giờ đến hai năm hoặc tắt hẳn. Dữ liệu là truy vấn DNS (tên miền), nên không có URL đầy đủ; nhà cung cấp không nêu thời lượng xem theo tab.",
+    "evidence": "Trang chủ nêu kiểm soát phụ huynh theo danh mục, Recreation Time giới hạn khung giờ truy cập, phân tích và log thời gian thực, hỗ trợ DoH/DoT; tài liệu API nêu phân tích truy vấn theo miền, thiết bị, kết quả lọc và log từng truy vấn.",
+    "source_url": "https://nextdns.io/",
+    "source_kind": "vendor-help",
+    "confidence": "explicit",
+    "bibkey": "pm-nextdns"
+  },
+  {
+    "subject": "NextDNS",
+    "topic": "Điểm yếu / cách vượt",
+    "claim_vi": "Trong diễn đàn hỗ trợ NextDNS, một người dùng báo rằng chọn NextDNS trong cài đặt DNS bảo mật của Chrome/Firefox dùng điểm cuối chung không có hồ sơ, làm mất luật và kiểm soát phụ huynh, và tùy chọn Block Bypass Methods không chặn được. Đây là ý kiến người dùng, chưa có phản hồi từ nhà cung cấp.",
+    "evidence": "Chuỗi thảo luận mô tả điểm cuối dns.nextdns.io không có profile ID; chặn bằng IP không khả thi vì dùng chung anycast; cách tạm là thêm tên miền vào denylist; chuỗi không có phản hồi từ đội NextDNS.",
+    "source_url": "https://help.nextdns.io/t/p8yjj64/feature-request-block-generic-nextdns-endpoint-dns-nextdns-io-to-prevent-profile-bypass-in-browsers",
+    "source_kind": "blog",
+    "confidence": "inferred",
+    "bibkey": "pm-nextdns-forum"
+  },
+  {
+    "subject": "DNS-over-HTTPS (RFC 8484)",
+    "topic": "Tác động tới lọc DNS",
+    "claim_vi": "RFC 8484 định nghĩa gửi truy vấn DNS qua HTTPS và nêu trong phần cân nhắc vận hành rằng hệ thống lọc hoặc kiểm tra dựa trên DNS không mã hóa sẽ không hoạt động với kênh này. Đây là nền tảng chuẩn cho lập luận rằng lọc DNS ở router dễ bị vượt khi trình duyệt dùng DoH riêng.",
+    "evidence": "RFC 8484 (Hoffman, McManus, 10/2018, Proposed Standard): DoH dùng TLS cho toàn vẹn và bảo mật; mục Operational Considerations nêu hệ thống lọc dựa trên DNS truyền không bảo mật sẽ không hoạt động.",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc8484",
+    "source_kind": "rfc",
+    "confidence": "explicit",
+    "bibkey": "pm-rfc8484"
+  },
+  {
+    "subject": "Circle Home Plus",
+    "topic": "Cơ chế ở bộ định tuyến",
+    "claim_vi": "Theo bài đánh giá của SafeWise, Circle Home Plus cắm vào router và dùng ARP spoofing để chặn lưu lượng tới thiết bị rồi đối chiếu với cài đặt. Đây là nhận định của bên đánh giá, không phải tài liệu kỹ thuật của hãng.",
+    "evidence": "Bài đánh giá nói Circle dùng cùng kỹ thuật với tin tặc là ARP spoofing và không giải thích sâu hơn cơ chế; thiết bị chưa gán hồ sơ vẫn ở trạng thái không quản lý.",
+    "source_url": "https://www.safewise.com/kids-safety/parental-control-apps/disney-circle-home-plus/",
+    "source_kind": "blog",
+    "confidence": "inferred",
+    "bibkey": "pm-circle-safewise"
+  },
+  {
+    "subject": "Circle Home Plus",
+    "topic": "Quan sát được gì và cách vượt",
+    "claim_vi": "Bài đánh giá cho biết lịch sử duyệt của Circle chỉ hiện miền như youtube.com chứ không có video hay trang cụ thể, hạn mức thời gian đếm theo bước năm phút, và VPN che hoạt động của thiết bị khỏi Circle. Trẻ cũng có thể chuyển sang thiết bị khác chưa gán hồ sơ.",
+    "evidence": "Bài đánh giá nêu lịch sử duyệt yếu ở mức miền, thời gian theo bước năm phút, VPN ẩn hoạt động và vô hiệu lọc nội dung, đề xuất bật lọc VPN, và trẻ đổi sang thiết bị khác.",
+    "source_url": "https://www.safewise.com/kids-safety/parental-control-apps/disney-circle-home-plus/",
+    "source_kind": "blog",
+    "confidence": "inferred",
+    "bibkey": "pm-circle-safewise"
+  },
+  {
+    "subject": "Nghiên cứu học thuật: Feal và cộng sự, PoPETs 2020",
+    "topic": "Quyền và thu thập dữ liệu trên Android",
+    "claim_vi": "Nghiên cứu đầu tiên chuyên sâu về quyền riêng tư của ứng dụng kiểm soát phụ huynh Android phân tích 46 ứng dụng từ 43 nhà phát triển bằng phân tích tĩnh và động: trung bình xin nhiều quyền hơn 150 ứng dụng hàng đầu Play, 11% gửi dữ liệu cá nhân không mã hóa, 34% thu thập không có đồng ý phù hợp, 72% chia sẻ với bên thứ ba mà chính sách không nêu.",
+    "evidence": "Tóm tắt bài PoPETs 2020(2):314-335, DOI 10.2478/popets-2020-0029; các ứng dụng giám sát việc dùng ứng dụng, duyệt web, cuộc gọi, tin nhắn và cần quyền hệ thống đặc quyền.",
+    "source_url": "https://petsymposium.org/popets/2020/popets-2020-0029.php",
+    "source_kind": "academic",
+    "confidence": "explicit",
+    "bibkey": "pm-feal-popets"
+  },
+  {
+    "subject": "Nghiên cứu học thuật: Maier và cộng sự, PoPETs 2025",
+    "topic": "Cơ chế giám sát trên Android",
+    "claim_vi": "Nghiên cứu so sánh 20 ứng dụng cài ngoài cửa hàng với 20 ứng dụng trên Google Play: AccessibilityService được dùng bởi 20/20 ứng dụng cài ngoài và 14/20 ứng dụng trên Play, để xem nội dung màn hình và điều khiển thiết bị. Phần xem này không đếm riêng số ứng dụng đọc lịch sử trình duyệt.",
+    "evidence": "Bảng của bài (arXiv 2504.16087, PoPETs 2025(2):107-124) ghi Accessibility 20/20 so với 14/20; Device Admin 16 và 15; overlay 13 và 14; lịch sử trình duyệt được xếp là tính năng cơ bản nhưng không đếm; VPN chỉ được nhắc như trở ngại khi bắt lưu lượng. Tôi chỉ đọc khoảng 100.000 ký tự đầu của bản HTML.",
+    "source_url": "https://arxiv.org/abs/2504.16087",
+    "source_kind": "academic",
+    "confidence": "explicit",
+    "bibkey": "pm-maier-pets25"
+  },
+  {
+    "subject": "Nghiên cứu học thuật: Maier và cộng sự, PoPETs 2025",
+    "topic": "Che giấu và quyền lực",
+    "claim_vi": "Ứng dụng cài ngoài cửa hàng thường tự che giấu (17/20 dùng tên và biểu tượng ngụy trang, hướng dẫn tắt Play Protect), trung bình 44,4 quyền so với 34,9 quyền của ứng dụng trên Play; 8/20 ứng dụng cài ngoài có dấu hiệu stalkerware. Điều này cho thấy giám sát bằng trợ năng dễ trượt sang giám sát lén lút.",
+    "evidence": "Số liệu trong bài: obfuscation 17 so với 0, quyền trung bình 44,4 (21 nguy hiểm) so với 34,9 (11,8), 8/20 có chỉ báo stalkerware, 17 ứng dụng trên Play có cơ chế nhắc nhở giám sát.",
+    "source_url": "https://arxiv.org/abs/2504.16087",
+    "source_kind": "academic",
+    "confidence": "explicit",
+    "bibkey": "pm-maier-pets25"
+  },
+  {
+    "subject": "Nghiên cứu học thuật: Ali và cộng sự, ACSAC 2020",
+    "topic": "Phân loại kỹ thuật giám sát",
+    "claim_vi": "Bài phân tích 8 thiết bị mạng, 8 ứng dụng Windows, 10 tiện ích Chrome và 29 ứng dụng Android (13 giải pháp) mô tả các kỹ thuật: trên Android dùng trợ năng, quản trị thiết bị, VPN, trình duyệt riêng, quyền đọc lịch sử; trên Windows chặn TLS bằng chứng chỉ gốc và giám sát ứng dụng kèm thời lượng; tiện ích Chrome dùng API Chrome để lấy URL, chuyển hướng lưu lượng, đọc và sửa nội dung trang.",
+    "evidence": "Mục nền tảng của bài: Android accessibility cho phép giám sát hành động, lấy nội dung cửa sổ, ghi phím, chèn JavaScript; Windows dùng TLS interception và giám sát mức dùng/thời lượng ứng dụng; Chrome extension có thể lấy URL đang truy cập. Bài ACSAC 2020, DOI 10.1145/3427228.3427287, arXiv 2012.06502.",
+    "source_url": "https://arxiv.org/abs/2012.06502",
+    "source_kind": "academic",
+    "confidence": "explicit",
+    "bibkey": "pm-ali-acsac20"
+  },
+  {
+    "subject": "Nghiên cứu học thuật: Ali và cộng sự, ACSAC 2020",
+    "topic": "Điểm yếu của tiện ích Chrome",
+    "claim_vi": "Trong 10 tiện ích Chrome kiểm soát phụ huynh, 4 tiện ích gửi tên miền được truy cập về máy chủ để kiểm tra chặn và 2 trong số đó gửi cả URL đầy đủ, có thể làm lộ thông tin cá nhân không cần thiết; một nửa gửi dữ liệu hành vi duyệt web tới Google Analytics. Đây là bằng chứng tiện ích đọc được URL nhưng thiết kế gửi dữ liệu ra ngoài là rủi ro.",
+    "evidence": "Phần kết quả: bốn tiện ích gửi miền yêu cầu tới máy chủ, 2/10 gửi URL đầy đủ, một tiện ích rò URL trang trước qua Referer, một nửa gửi hành vi duyệt tới Google Analytics. Tôi đọc văn bản bản PDF do công cụ lưu về, bố cục hai cột có thể lẫn.",
+    "source_url": "https://arxiv.org/pdf/2012.06502",
+    "source_kind": "academic",
+    "confidence": "explicit",
+    "bibkey": "pm-ali-acsac20"
+  },
+  {
+    "subject": "Nghiên cứu học thuật: Ali và cộng sự, ACSAC 2020",
+    "topic": "Lọc DNS/mạng và rò rỉ URL ở Android",
+    "claim_vi": "Một số thiết bị mạng (KoalaSafe, Blocksi) gắn địa chỉ MAC, phiên bản firmware và số sê-ri vào truy vấn DNS gửi đi, cho phép kẻ đứng giữa theo dõi hoạt động web của trẻ; ứng dụng Android MMGuardian gửi URL đã duyệt (mã hóa Base64) tới bộ phân loại bên thứ ba Komodia qua HTTP không mã hóa.",
+    "evidence": "Bài nêu KoalaSafe và Blocksi nhúng MAC/firmware/serial vào DNS, HomeHalo gửi yêu cầu HTTP kèm MAC để phân loại miền, MMGuardian gửi URL qua HTTP tới Komodia; tác giả nói hãng đang xử lý cùng Komodia.",
+    "source_url": "https://arxiv.org/abs/2012.06502",
+    "source_kind": "academic",
+    "confidence": "explicit",
+    "bibkey": "pm-ali-acsac20"
+  },
+  {
+    "subject": "Nghiên cứu học thuật: Ali và cộng sự, ACSAC 2020",
+    "topic": "Hạn chế khi đo đạc",
+    "claim_vi": "Bài ghi nhận nhiều giải pháp dùng VPN, ghim chứng chỉ SSL và giao thức riêng làm khó phân tích lưu lượng, và với ứng dụng dùng VPN lọc web, nhóm tác giả đã xóa cấu hình VPN trên thiết bị trẻ để chặn bắt lưu lượng. Điều này cho thấy VPN cục bộ là cơ chế lọc phổ biến và bản thân nó có thể bị gỡ nếu có quyền can thiệp.",
+    "evidence": "Mục thách thức phân tích: ứng dụng dùng VPN và ghim chứng chỉ; tác giả xóa cấu hình VPN trong cài đặt Android của máy trẻ, và nêu rằng kết quả có thể là mức thấp nhất của mức lộ thực tế.",
+    "source_url": "https://arxiv.org/abs/2012.06502",
+    "source_kind": "academic",
+    "confidence": "explicit",
+    "bibkey": "pm-ali-acsac20"
+  },
+  {
+    "subject": "Các dịch vụ lọc DNS và router nói chung",
+    "topic": "Theo dõi thời lượng",
+    "claim_vi": "Trong các nguồn đã đọc, không dịch vụ DNS nào (OpenDNS FamilyShield, CleanBrowsing, NextDNS) nêu rõ tính năng đo thời lượng xem từng trang; chúng chỉ thấy truy vấn tên miền và NextDNS có hạn mức khung giờ truy cập (Recreation Time). Một truy vấn DNS không cho biết trang đang ở tiền cảnh hay bao lâu.",
+    "evidence": "Tài liệu Cisco không đề cập thời gian/logging; trang CleanBrowsing không mô tả log; NextDNS nêu log truy vấn và Recreation Time nhưng không nêu thời lượng theo tab. Kết luận này là suy luận từ việc các nguồn không nêu, không phải lời xác nhận của nhà cung cấp.",
+    "source_url": "https://nextdns.io/",
+    "source_kind": "vendor-help",
+    "confidence": "not_stated",
+    "bibkey": "pm-nextdns"
+  }
+]

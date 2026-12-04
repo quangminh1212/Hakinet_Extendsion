@@ -1,0 +1,86 @@
+{
+  "experiment": "E1 dedupe ablation",
+  "runAt": "2026-12-03T00:21:35.863Z",
+  "node": "v24.18.1",
+  "os": "Windows_NT 10.0.26200 x64",
+  "cpu": "Intel(R) Core(TM) i3-10105F CPU @ 3.70GHz",
+  "repetitions": 20,
+  "warmup": 0,
+  "note": "Số đếm xác định (không đo thời gian); chuỗi sự kiện là tổng hợp theo thứ tự sự kiện API, không ghi từ trình duyệt thật.",
+  "variants": {
+    "original": "module/hakiextendsion/service_worker.js",
+    "noDedupe": "bản gốc bỏ khối previousUrl === tab.url (variants.js)"
+  },
+  "scenarios": [
+    {
+      "id": "S1",
+      "name": "Tải một trang mới trong tab đang active",
+      "desc": "Với một lần tải trang: onCommitted (frame chính), hai onCommitted của iframe, onUpdated(url), onUpdated(title), onUpdated(status=complete).",
+      "events": 6,
+      "postsOriginal": 1,
+      "postsNoDedupe": 3,
+      "reductionPercent": 66.7,
+      "uniqueUrlsOriginal": 1,
+      "uniqueUrlsNoDedupe": 1,
+      "urlSequenceOriginal": [
+        "https://vi.wikipedia.org/wiki/Hakinet"
+      ],
+      "repeatsIdentical": true
+    },
+    {
+      "id": "S2",
+      "name": "Chuyển qua lại giữa hai tab 20 vòng",
+      "desc": "Tab 1 và tab 2 cùng cửa sổ, mỗi tab giữ nguyên URL; 40 sự kiện onActivated luân phiên.",
+      "events": 40,
+      "postsOriginal": 2,
+      "postsNoDedupe": 40,
+      "reductionPercent": 95,
+      "uniqueUrlsOriginal": 2,
+      "uniqueUrlsNoDedupe": 2,
+      "urlSequenceOriginal": [
+        "https://b.example/",
+        "https://a.example/"
+      ],
+      "repeatsIdentical": true
+    },
+    {
+      "id": "S3",
+      "name": "Điều hướng trang đơn (SPA) 10 bước kèm 5 lần cập nhật cùng URL",
+      "desc": "Mỗi bước pushState: onHistoryStateUpdated(frame chính) rồi onUpdated(url) với URL mới; sau đó 5 onHistoryStateUpdated mà URL không đổi.",
+      "events": 25,
+      "postsOriginal": 10,
+      "postsNoDedupe": 25,
+      "reductionPercent": 60,
+      "uniqueUrlsOriginal": 10,
+      "uniqueUrlsNoDedupe": 10,
+      "urlSequenceOriginal": [
+        "https://spa.example/video/1",
+        "https://spa.example/video/2",
+        "https://spa.example/video/3",
+        "https://spa.example/video/4",
+        "https://spa.example/video/5",
+        "https://spa.example/video/6",
+        "https://spa.example/video/7",
+        "https://spa.example/video/8",
+        "https://spa.example/video/9",
+        "https://spa.example/video/10"
+      ],
+      "repeatsIdentical": true
+    },
+    {
+      "id": "S4",
+      "name": "Chuyển tiêu điểm giữa trình duyệt và ứng dụng khác 30 lần",
+      "desc": "windows.onFocusChanged luân phiên giữa windowId=10 và WINDOW_ID_NONE (-1), tab active không đổi URL.",
+      "events": 60,
+      "postsOriginal": 1,
+      "postsNoDedupe": 30,
+      "reductionPercent": 96.7,
+      "uniqueUrlsOriginal": 1,
+      "uniqueUrlsNoDedupe": 1,
+      "urlSequenceOriginal": [
+        "https://example.com/"
+      ],
+      "repeatsIdentical": true
+    }
+  ]
+}

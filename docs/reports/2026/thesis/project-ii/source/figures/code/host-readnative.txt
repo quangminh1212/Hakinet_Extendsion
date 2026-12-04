@@ -1,0 +1,19 @@
+    private static byte[]? ReadNativeMessage(Stream input)
+    {
+        var lengthBuffer = new byte[sizeof(int)];
+        var firstRead = ReadExactly(input, lengthBuffer, allowEndOfStream: true);
+        if (!firstRead)
+        {
+            return null;
+        }
+
+        var length = BinaryPrimitives.ReadInt32LittleEndian(lengthBuffer);
+        if (length <= 0 || length > MaxNativeMessageBytes)
+        {
+            throw new InvalidDataException($"Native message length {length} is outside the allowed range");
+        }
+
+        var payload = new byte[length];
+        ReadExactly(input, payload, allowEndOfStream: false);
+        return payload;
+    }

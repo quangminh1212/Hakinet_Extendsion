@@ -1,0 +1,42 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[gray!40](0,0.000)--(11.6,0.000);\node[left,font=\small]at(0,0.000){0};
+\draw[gray!40](0,1.040)--(11.6,1.040);\node[left,font=\small]at(0,1.040){5};
+\draw[gray!40](0,2.080)--(11.6,2.080);\node[left,font=\small]at(0,2.080){10};
+\draw[gray!40](0,3.120)--(11.6,3.120);\node[left,font=\small]at(0,3.120){15};
+\draw[gray!40](0,4.160)--(11.6,4.160);\node[left,font=\small]at(0,4.160){20};
+\draw[gray!40](0,5.200)--(11.6,5.200);\node[left,font=\small]at(0,5.200){25};
+\draw(0.000,0)--(0.000,-0.1);\node[below,font=\small]at(0.000,-0.1){$10^2$};
+\draw(2.667,0)--(2.667,-0.1);\node[below,font=\small]at(2.667,-0.1){$10^3$};
+\draw(5.333,0)--(5.333,-0.1);\node[below,font=\small]at(5.333,-0.1){$10^4$};
+\draw(8.000,0)--(8.000,-0.1);\node[below,font=\small]at(8.000,-0.1){$10^5$};
+\draw(10.667,0)--(10.667,-0.1);\node[below,font=\small]at(10.667,-0.1){$10^6$};
+\draw[thick](0,0)--(11.6,0);\draw[thick](0,0)--(0,5.2);
+\node[font=\small] at (5.8,-1.05){Kích thước \code{url} (byte, thang logarit)};
+\node[rotate=90,font=\small] at (-1.05,2.6){Độ trễ khứ hồi (ms)};
+\draw[dashed,thick](10.722,0)--(10.722,5.2);\node[font=\footnotesize,rotate=90,inner sep=1pt]at(11.022,2.86){giới hạn 1 MiB};
+\draw[thick,blue!45!black] (0.000,0.061) -- (2.694,0.092) -- (4.300,0.086) -- (5.905,0.115) -- (7.511,0.278) -- (9.116,0.590) -- (9.919,1.331) -- (10.721,1.741);
+\fill[blue!45!black](0.000,0.061)circle(0.075);
+\fill[blue!45!black](2.694,0.092)circle(0.075);
+\fill[blue!45!black](4.300,0.086)circle(0.075);
+\fill[blue!45!black](5.905,0.115)circle(0.075);
+\fill[blue!45!black](7.511,0.278)circle(0.075);
+\fill[blue!45!black](9.116,0.590)circle(0.075);
+\fill[blue!45!black](9.919,1.331)circle(0.075);
+\fill[blue!45!black](10.721,1.741)circle(0.075);
+\draw[thick,red!65!black,dashed] (0.000,0.145) -- (2.694,0.542) -- (4.300,0.298) -- (5.905,0.352) -- (7.511,0.921) -- (9.116,0.963) -- (9.919,3.055) -- (10.721,5.056);
+\draw[red!65!black,fill=white](0.000,0.145)++(-0.07,-0.07)rectangle++(0.14,0.14);
+\draw[red!65!black,fill=white](2.694,0.542)++(-0.07,-0.07)rectangle++(0.14,0.14);
+\draw[red!65!black,fill=white](4.300,0.298)++(-0.07,-0.07)rectangle++(0.14,0.14);
+\draw[red!65!black,fill=white](5.905,0.352)++(-0.07,-0.07)rectangle++(0.14,0.14);
+\draw[red!65!black,fill=white](7.511,0.921)++(-0.07,-0.07)rectangle++(0.14,0.14);
+\draw[red!65!black,fill=white](9.116,0.963)++(-0.07,-0.07)rectangle++(0.14,0.14);
+\draw[red!65!black,fill=white](9.919,3.055)++(-0.07,-0.07)rectangle++(0.14,0.14);
+\draw[red!65!black,fill=white](10.721,5.056)++(-0.07,-0.07)rectangle++(0.14,0.14);
+\node[anchor=north east,font=\footnotesize,blue!45!black,inner sep=1pt]at(10.671,1.601){8,4};
+\node[anchor=south east,font=\footnotesize,red!65!black,inner sep=1pt]at(10.521,5.106){24,3};
+\node[anchor=south west,font=\footnotesize,blue!45!black,inner sep=1pt]at(0.100,0.361){0,29};
+\begin{scope}[shift={(0.4,4.9)}]
+\draw[thick,blue!45!black](0,0)--(0.7,0);\fill[blue!45!black](0.35,0)circle(0.075);\node[right,font=\small]at(0.8,0){Trung vị};
+\draw[thick,red!65!black,dashed](0,-0.5)--(0.7,-0.5);\draw[red!65!black,fill=white](0.28,-0.57)rectangle(0.42,-0.43);\node[right,font=\small]at(0.8,-0.5){p95};
+\end{scope}
+\end{tikzpicture}

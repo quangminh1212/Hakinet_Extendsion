@@ -1,0 +1,2384 @@
+{
+ "environment": {
+  "windows": "Microsoft Windows 11 Pro build 26200 / DisplayVersion 25H2",
+  "powershell": "5.1.26100.9444",
+  "node": "v24.18.1",
+  "python": "Python 3.14.0",
+  "date": "2026-12-03T23:37:14.343Z",
+  "browsers": {
+   "chrome": "149.0.7827.201",
+   "edge": "158.0.4370.45",
+   "brave": "158.1.100.59"
+  },
+  "policies_doh": "HKLM:\\SOFTWARE\\Policies\\Google\\Chrome DnsOverHttpsMode=\r\nHKCU:\\SOFTWARE\\Policies\\Google\\Chrome (khong co chinh sach)\r\nHKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge DnsOverHttpsMode=\r\nHKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave DnsOverHttpsMode=off"
+ },
+ "e1_e2_chrome": {
+  "browser": "Chrome/149.0.7827.201",
+  "base_url_note": "cong may chu cuc bo ngau nhien",
+  "states": [
+   {
+    "label": "http_local_path_query_fragment",
+    "real_url": "http://127.0.0.1:56642/p/video/watch?v=1&t=2#frag",
+    "n": 30,
+    "success": 30,
+    "values": [
+     "127.0.0.1:56642/p/video/watch?v=1&t=2#frag"
+    ],
+    "titles": [
+     "Xem video B - Google Chrome"
+    ],
+    "ms_find_and_read": {
+     "n": 30,
+     "median": 24.76,
+     "p95": 51.29,
+     "min": 22.86,
+     "max": 228.87
+    },
+    "ms_cached_read": {
+     "n": 30,
+     "median": 0.41,
+     "p95": 0.7,
+     "min": 0.31,
+     "max": 0.87
+    },
+    "fg_true": 30,
+    "focus_true": 30,
+    "errors": []
+   },
+   {
+    "label": "http_local_root",
+    "real_url": "http://127.0.0.1:56642/",
+    "n": 10,
+    "success": 10,
+    "values": [
+     "127.0.0.1:56642"
+    ],
+    "titles": [
+     "Hakinet test - Google Chrome"
+    ],
+    "ms_find_and_read": {
+     "n": 10,
+     "median": 28.96,
+     "p95": 107.59,
+     "min": 23.3,
+     "max": 107.59
+    },
+    "ms_cached_read": {
+     "n": 10,
+     "median": 0.55,
+     "p95": 0.98,
+     "min": 0.38,
+     "max": 0.98
+    },
+    "fg_true": 10,
+    "focus_true": 10,
+    "errors": []
+   },
+   {
+    "label": "https_example_com_query_fragment",
+    "real_url": "https://example.com/?q=1&r=2#frag",
+    "n": 10,
+    "success": 10,
+    "values": [
+     "example.com/?q=1&r=2#frag"
+    ],
+    "titles": [
+     "Example Domain - Google Chrome"
+    ],
+    "ms_find_and_read": {
+     "n": 10,
+     "median": 31.85,
+     "p95": 127,
+     "min": 28.3,
+     "max": 127
+    },
+    "ms_cached_read": {
+     "n": 10,
+     "median": 0.46,
+     "p95": 0.6,
+     "min": 0.38,
+     "max": 0.6
+    },
+    "fg_true": 10,
+    "focus_true": 10,
+    "errors": []
+   },
+   {
+    "label": "https_example_org_root",
+    "real_url": "https://example.org/",
+    "n": 10,
+    "success": 10,
+    "values": [
+     "example.org"
+    ],
+    "titles": [
+     "Example Domain - Google Chrome"
+    ],
+    "ms_find_and_read": {
+     "n": 10,
+     "median": 28.59,
+     "p95": 107.26,
+     "min": 23.09,
+     "max": 107.26
+    },
+    "ms_cached_read": {
+     "n": 10,
+     "median": 0.48,
+     "p95": 0.88,
+     "min": 0.39,
+     "max": 0.88
+    },
+    "fg_true": 10,
+    "focus_true": 10,
+    "errors": []
+   }
+  ],
+  "ready": {
+   "ok": true,
+   "attempts": 1,
+   "value": "about:blank",
+   "mode": "ready",
+   "ms": 164.275634765625
+  },
+  "nav_poll": {
+   "poll_reads": 56121,
+   "poll_errors": 0,
+   "poll_read_ms": {
+    "n": 56121,
+    "median": 0.9,
+    "p95": 1.37,
+    "min": 0.57,
+    "max": 47.22
+   },
+   "fg_fraction": 1,
+   "raw_url_examples": [
+    {
+     "url": "example.org",
+     "title": "Example Domain - Google Chrome"
+    },
+    {
+     "url": "127.0.0.1:56642/t/one",
+     "title": "Example Domain - Google Chrome"
+    },
+    {
+     "url": "127.0.0.1:56642/t/one",
+     "title": "Trang chung - Google Chrome"
+    },
+    {
+     "url": "127.0.0.1:56642/t/two",
+     "title": "Trang chung - Google Chrome"
+    },
+    {
+     "url": "127.0.0.1:56642/p/news/article-1?x=1",
+     "title": "Bai viet A - Google Chrome"
+    },
+    {
+     "url": "127.0.0.1:56642/p/news/article-1?x=1",
+     "title": "Xem video B - Google Chrome"
+    }
+   ],
+   "full_navigation": {
+    "n": 25,
+    "url_updated": 25,
+    "url_ms": {
+     "n": 25,
+     "median": 31.64,
+     "p95": 55.47,
+     "min": 24.05,
+     "max": 66.74
+    }
+   },
+   "spa_pushstate_title_unchanged": {
+    "n": 10,
+    "url_updated": 10,
+    "url_ms": {
+     "n": 10,
+     "median": 10.15,
+     "p95": 12.49,
+     "min": 8.92,
+     "max": 12.49
+    },
+    "title_changed_events": 0
+   },
+   "spa_pushstate_title_changed": {
+    "n": 5,
+    "url_updated": 5,
+    "url_ms": {
+     "n": 5,
+     "median": 10.19,
+     "p95": 11.58,
+     "min": 8.6,
+     "max": 11.58
+    },
+    "title_updated": 5,
+    "title_ms": {
+     "n": 5,
+     "median": 202.9,
+     "p95": 203.09,
+     "min": 201.64,
+     "max": 203.09
+    }
+   },
+   "title_latency_full_nav_when_title_differs": {
+    "n": 20,
+    "updated": 20,
+    "ms": {
+     "n": 20,
+     "median": 32.3,
+     "p95": 55.47,
+     "min": 24.18,
+     "max": 66.74
+    }
+   },
+   "same_title_pair_t_two": {
+    "n": 5,
+    "title_changed_events": 0,
+    "url_distinguishable_by_bar": 5
+   },
+   "title_formats": [
+    "Example Domain - Google Chrome",
+    "Trang chung - Google Chrome",
+    "Bai viet A - Google Chrome",
+    "Xem video B - Google Chrome",
+    "SPA demo - Google Chrome",
+    "SPA view C - Google Chrome"
+   ],
+   "per_step": [
+    {
+     "kind": "nav",
+     "path": "/t/one",
+     "url_seen": "127.0.0.1:56642/t/one",
+     "url_ms": 31.06,
+     "title_expected_changed": true,
+     "title_seen": "Trang chung - Google Chrome",
+     "title_ms": 38.44,
+     "title_at_change": "Trang chung - Google Chrome"
+    },
+    {
+     "kind": "nav",
+     "path": "/t/two",
+     "url_seen": "127.0.0.1:56642/t/two",
+     "url_ms": 24.05,
+     "title_expected_changed": false,
+     "title_seen": null,
+     "title_ms": null,
+     "title_at_change": "Trang chung - Google Chrome"
+    },
+    {
+     "kind": "nav",
+     "path": "/p/news/article-1?x=1",
+     "url_seen": "127.0.0.1:56642/p/news/article-1?x=1",
+     "url_ms": 49.71,
+     "title_expected_changed": true,
+     "title_seen": "Bai viet A - Google Chrome",
+     "title_ms": 49.71,
+     "title_at_change": "Bai viet A - Google Chrome"
+    },
+    {
+     "kind": "nav",
+     "path": "/p/video/watch?v=1",
+     "url_seen": "127.0.0.1:56642/p/video/watch?v=1",
+     "url_ms": 31.61,
+     "title_expected_changed": true,
+     "title_seen": "Xem video B - Google Chrome",
+     "title_ms": 24.18,
+     "title_at_change": "Xem video B - Google Chrome"
+    },
+    {
+     "kind": "nav",
+     "path": "/spa/start?r=1",
+     "url_seen": "127.0.0.1:56642/spa/start?r=1",
+     "url_ms": 28.37,
+     "title_expected_changed": true,
+     "title_seen": "SPA demo - Google Chrome",
+     "title_ms": 28.37,
+     "title_at_change": "SPA demo - Google Chrome"
+    },
+    {
+     "kind": "spa",
+     "path": "/spa/v1/a",
+     "url_seen": "127.0.0.1:56642/spa/v1/a",
+     "url_ms": 11.92,
+     "title_expected_changed": false,
+     "title_seen": null,
+     "title_ms": null,
+     "title_at_change": "SPA demo - Google Chrome"
+    },
+    {
+     "kind": "spa",
+     "path": "/spa/v1/b",
+     "url_seen": "127.0.0.1:56642/spa/v1/b",
+     "url_ms": 10.42,
+     "title_expected_changed": false,
+     "title_seen": null,
+     "title_ms": null,
+     "title_at_change": "SPA demo - Google Chrome"
+    },
+    {
+     "kind": "spa_title",
+     "path": "/spa/v1/c",
+     "url_seen": "127.0.0.1:56642/spa/v1/c",
+     "url_ms": 10.74,
+     "title_expected_changed": true,
+     "title_seen": "SPA view C - Google Chrome",
+     "title_ms": 202.94,
+     "title_at_change": "SPA view C - Google Chrome"
+    },
+    {
+     "kind": "nav",
+     "path": "/t/one",
+     "url_seen": "127.0.0.1:56642/t/one",
+     "url_ms": 34.18,
+     "title_expected_changed": true,
+     "title_seen": "Trang chung - Google Chrome",
+     "title_ms": 34.18,
+     "title_at_change": "Trang chung - Google Chrome"
+    },
+    {
+     "kind": "nav",
+     "path": "/t/two",
+     "url_seen": "127.0.0.1:56642/t/two",
+     "url_ms": 31.29,
+     "title_expected_changed": false,
+     "title_seen": null,
+     "title_ms": null,
+     "title_at_change": "Trang chung - Google Chrome"
+    },
+    {
+     "kind": "nav",
+     "path": "/p/news/article-1?x=2",
+     "url_seen": "127.0.0.1:56642/p/news/article-1?x=2",
+     "url_ms": 53.52,
+     "title_expected_changed": true,
+     "title_seen": "Bai viet A - Google Chrome",
+     "title_ms": 53.52,
+     "title_at_change": "Bai viet A - Google Chrome"
+    },
+    {
+     "kind": "nav",
+     "path": "/p/video/watch?v=2",
+     "url_seen": "127.0.0.1:56642/p/video/watch?v=2",
+     "url_ms": 35.3,
+     "title_expected_changed": true,
+     "title_seen": "Xem video B - Google Chrome",
+     "title_ms": 35.3,
+     "title_at_change": "Xem video B - Google Chrome"
+    },
+    {
+     "kind": "nav",
+     "path": "/spa/start?r=2",
+     "url_seen": "127.0.0.1:56642/spa/start?r=2",
+     "url_ms": 30.02,
+     "title_expected_changed": true,
+     "title_seen": "SPA demo - Google Chrome",
+     "title_ms": 30.02,
+     "title_at_change": "SPA demo - Google Chrome"
+    },
+    {
+     "kind": "spa",
+     "path": "/spa/v2/a",
+     "url_seen": "127.0.0.1:56642/spa/v2/a",
+     "url_ms": 11.15,
+     "title_expected_changed": false,
+     "title_seen": null,
+     "title_ms": null,
+     "title_at_change": "SPA demo - Google Chrome"
+    },
+    {
+     "kind": "spa",
+     "path": "/spa/v2/b",
+     "url_seen": "127.0.0.1:56642/spa/v2/b",
+     "url_ms": 8.92,
+     "title_expected_changed": false,
+     "title_seen": null,
+     "title_ms": null,
+     "title_at_change": "SPA demo - Google Chrome"
+    },
+    {
+     "kind": "spa_title",
+     "path": "/spa/v2/c",
+     "url_seen": "127.0.0.1:56642/spa/v2/c",
+     "url_ms": 9.66,
+     "title_expected_changed": true,
+     "title_seen": "SPA view C - Google Chrome",
+     "title_ms": 202.39,
+     "title_at_change": "SPA view C - Google Chrome"
+    },
+    {
+     "kind": "nav",
+     "path": "/t/one",
+     "url_seen": "127.0.0.1:56642/t/one",
+     "url_ms": 28.23,
+     "title_expected_changed": true,
+     "title_seen": "Trang chung - Google Chrome",
+     "title_ms": 28.23,
+     "title_at_change": "Trang chung - Google Chrome"
+    },
+    {
+     "kind": "nav",
+     "path": "/t/two",
+     "url_seen": "127.0.0.1:56642/t/two",
+     "url_ms": 33.62,
+     "title_expected_changed": false,
+     "title_seen": null,
+     "title_ms": null,
+     "title_at_change": "Trang chung - Google Chrome"
+    },
+    {
+     "kind": "nav",
+     "path": "/p/news/article-1?x=3",
+     "url_seen": "127.0.0.1:56642/p/news/article-1?x=3",
+     "url_ms": 66.74,
+     "title_expected_changed": true,
+     "title_seen": "Bai viet A - Google Chrome",
+     "title_ms": 66.74,
+     "title_at_change": "Bai viet A - Google Chrome"
+    },
+    {
+     "kind": "nav",
+     "path": "/p/video/watch?v=3",
+     "url_seen": "127.0.0.1:56642/p/video/watch?v=3",
+     "url_ms": 31.64,
+     "title_expected_changed": true,
+     "title_seen": "Xem video B - Google Chrome",
+     "title_ms": 31.64,
+     "title_at_change": "Xem video B - Google Chrome"
+    },
+    {
+     "kind": "nav",
+     "path": "/spa/start?r=3",
+     "url_seen": "127.0.0.1:56642/spa/start?r=3",
+     "url_ms": 28.65,
+     "title_expected_changed": true,
+     "title_seen": "SPA demo - Google Chrome",
+     "title_ms": 28.65,
+     "title_at_change": "SPA demo - Google Chrome"
+    },
+    {
+     "kind": "spa",
+     "path": "/spa/v3/a",
+     "url_seen": "127.0.0.1:56642/spa/v3/a",
+     "url_ms": 9.1,
+     "title_expected_changed": false,
+     "title_seen": null,
+     "title_ms": null,
+     "title_at_change": "SPA demo - Google Chrome"
+    },
+    {
+     "kind": "spa",
+     "path": "/spa/v3/b",
+     "url_seen": "127.0.0.1:56642/spa/v3/b",
+     "url_ms": 12.49,
+     "title_expected_changed": false,
+     "title_seen": null,
+     "title_ms": null,
+     "title_at_change": "SPA demo - Google Chrome"
+    },
+    {
+     "kind": "spa_title",
+     "path": "/spa/v3/c",
+     "url_seen": "127.0.0.1:56642/spa/v3/c",
+     "url_ms": 8.6,
+     "title_expected_changed": true,
+     "title_seen": "SPA view C - Google Chrome",
+     "title_ms": 202.9,
+     "title_at_change": "SPA view C - Google Chrome"
+    },
+    {
+     "kind": "nav",
+     "path": "/t/one",
+     "url_seen": "127.0.0.1:56642/t/one",
+     "url_ms": 32.95,
+     "title_expected_changed": true,
+     "title_seen": "Trang chung - Google Chrome",
+     "title_ms": 32.95,
+     "title_at_change": "Trang chung - Google Chrome"
+    },
+    {
+     "kind": "nav",
+     "path": "/t/two",
+     "url_seen": "127.0.0.1:56642/t/two",
+     "url_ms": 32.34,
+     "title_expected_changed": false,
+     "title_seen": null,
+     "title_ms": null,
+     "title_at_change": "Trang chung - Google Chrome"
+    },
+    {
+     "kind": "nav",
+     "path": "/p/news/article-1?x=4",
+     "url_seen": "127.0.0.1:56642/p/news/article-1?x=4",
+     "url_ms": 55.47,
+     "title_expected_changed": true,
+     "title_seen": "Bai viet A - Google Chrome",
+     "title_ms": 55.47,
+     "title_at_change": "Bai viet A - Google Chrome"
+    },
+    {
+     "kind": "nav",
+     "path": "/p/video/watch?v=4",
+     "url_seen": "127.0.0.1:56642/p/video/watch?v=4",
+     "url_ms": 28.84,
+     "title_expected_changed": true,
+     "title_seen": "Xem video B - Google Chrome",
+     "title_ms": 28.84,
+     "title_at_change": "Xem video B - Google Chrome"
+    },
+    {
+     "kind": "nav",
+     "path": "/spa/start?r=4",
+     "url_seen": "127.0.0.1:56642/spa/start?r=4",
+     "url_ms": 30.25,
+     "title_expected_changed": true,
+     "title_seen": "SPA demo - Google Chrome",
+     "title_ms": 30.25,
+     "title_at_change": "SPA demo - Google Chrome"
+    },
+    {
+     "kind": "spa",
+     "path": "/spa/v4/a",
+     "url_seen": "127.0.0.1:56642/spa/v4/a",
+     "url_ms": 10.12,
+     "title_expected_changed": false,
+     "title_seen": null,
+     "title_ms": null,
+     "title_at_change": "SPA demo - Google Chrome"
+    },
+    {
+     "kind": "spa",
+     "path": "/spa/v4/b",
+     "url_seen": "127.0.0.1:56642/spa/v4/b",
+     "url_ms": 9.57,
+     "title_expected_changed": false,
+     "title_seen": null,
+     "title_ms": null,
+     "title_at_change": "SPA demo - Google Chrome"
+    },
+    {
+     "kind": "spa_title",
+     "path": "/spa/v4/c",
+     "url_seen": "127.0.0.1:56642/spa/v4/c",
+     "url_ms": 11.58,
+     "title_expected_changed": true,
+     "title_seen": "SPA view C - Google Chrome",
+     "title_ms": 203.09,
+     "title_at_change": "SPA view C - Google Chrome"
+    },
+    {
+     "kind": "nav",
+     "path": "/t/one",
+     "url_seen": "127.0.0.1:56642/t/one",
+     "url_ms": 30.57,
+     "title_expected_changed": true,
+     "title_seen": "Trang chung - Google Chrome",
+     "title_ms": 30.57,
+     "title_at_change": "Trang chung - Google Chrome"
+    },
+    {
+     "kind": "nav",
+     "path": "/t/two",
+     "url_seen": "127.0.0.1:56642/t/two",
+     "url_ms": 32.58,
+     "title_expected_changed": false,
+     "title_seen": null,
+     "title_ms": null,
+     "title_at_change": "Trang chung - Google Chrome"
+    },
+    {
+     "kind": "nav",
+     "path": "/p/news/article-1?x=5",
+     "url_seen": "127.0.0.1:56642/p/news/article-1?x=5",
+     "url_ms": 55.07,
+     "title_expected_changed": true,
+     "title_seen": "Bai viet A - Google Chrome",
+     "title_ms": 55.07,
+     "title_at_change": "Bai viet A - Google Chrome"
+    },
+    {
+     "kind": "nav",
+     "path": "/p/video/watch?v=5",
+     "url_seen": "127.0.0.1:56642/p/video/watch?v=5",
+     "url_ms": 31.52,
+     "title_expected_changed": true,
+     "title_seen": "Xem video B - Google Chrome",
+     "title_ms": 31.52,
+     "title_at_change": "Xem video B - Google Chrome"
+    },
+    {
+     "kind": "nav",
+     "path": "/spa/start?r=5",
+     "url_seen": "127.0.0.1:56642/spa/start?r=5",
+     "url_ms": 33.41,
+     "title_expected_changed": true,
+     "title_seen": "SPA demo - Google Chrome",
+     "title_ms": 33.41,
+     "title_at_change": "SPA demo - Google Chrome"
+    },
+    {
+     "kind": "spa",
+     "path": "/spa/v5/a",
+     "url_seen": "127.0.0.1:56642/spa/v5/a",
+     "url_ms": 10.19,
+     "title_expected_changed": false,
+     "title_seen": null,
+     "title_ms": null,
+     "title_at_change": "SPA demo - Google Chrome"
+    },
+    {
+     "kind": "spa",
+     "path": "/spa/v5/b",
+     "url_seen": "127.0.0.1:56642/spa/v5/b",
+     "url_ms": 9.09,
+     "title_expected_changed": false,
+     "title_seen": null,
+     "title_ms": null,
+     "title_at_change": "SPA demo - Google Chrome"
+    },
+    {
+     "kind": "spa_title",
+     "path": "/spa/v5/c",
+     "url_seen": "127.0.0.1:56642/spa/v5/c",
+     "url_ms": 10.19,
+     "title_expected_changed": true,
+     "title_seen": "SPA view C - Google Chrome",
+     "title_ms": 201.64,
+     "title_at_change": "SPA view C - Google Chrome"
+    }
+   ]
+  },
+  "background_tab": {
+   "note": "tab A (article-1) o nen, tab B (watch?v=bgB) o truoc",
+   "ui_tree_scan_when_B_active": {
+    "tabs": [
+     "Bai viet A",
+     "Xem video B"
+    ],
+    "hits": [
+     {
+      "marker": "watch",
+      "where": "value",
+      "type": "ControlType.Edit",
+      "text": "127.0.0.1:56642/p/video/watch?v=bgB"
+     },
+     {
+      "marker": "v=bgB",
+      "where": "value",
+      "type": "ControlType.Edit",
+      "text": "127.0.0.1:56642/p/video/watch?v=bgB"
+     },
+     {
+      "marker": "watch",
+      "where": "value",
+      "type": "ControlType.Document",
+      "text": "http://127.0.0.1:56642/p/video/watch?v=bgB"
+     },
+     {
+      "marker": "v=bgB",
+      "where": "value",
+      "type": "ControlType.Document",
+      "text": "http://127.0.0.1:56642/p/video/watch?v=bgB"
+     },
+     {
+      "marker": "watch",
+      "where": "name",
+      "type": "ControlType.Text",
+      "text": "/p/video/watch?v=bgB"
+     },
+     {
+      "marker": "v=bgB",
+      "where": "name",
+      "type": "ControlType.Text",
+      "text": "/p/video/watch?v=bgB"
+     }
+    ],
+    "elements": 43,
+    "mode": "tabs",
+    "ms": 98.336181640625
+   },
+   "address_bar_when_B_active": [
+    "127.0.0.1:56642/p/video/watch?v=bgB",
+    "127.0.0.1:56642/p/video/watch?v=bgB",
+    "127.0.0.1:56642/p/video/watch?v=bgB"
+   ],
+   "address_bar_when_A_active_again": [
+    "127.0.0.1:56642/p/news/article-1?bg=1",
+    "127.0.0.1:56642/p/news/article-1?bg=1",
+    "127.0.0.1:56642/p/news/article-1?bg=1"
+   ]
+  },
+  "typing": {
+   "setvalue_result": {
+    "focus": true,
+    "value": "typed-by-uia-setvalue",
+    "mode": "setvalue"
+   },
+   "real_url_after_nav": "http://127.0.0.1:56642/p/news/article-1?typing=3",
+   "bar_after_nav_following_setvalue": [
+    {
+     "v": "typed-by-uia-setvalue",
+     "title": "Xem video B - Google Chrome"
+    },
+    {
+     "v": "typed-by-uia-setvalue",
+     "title": "Xem video B - Google Chrome"
+    },
+    {
+     "v": "typed-by-uia-setvalue",
+     "title": "Xem video B - Google Chrome"
+    }
+   ],
+   "typekeys_result": {
+    "focus": true,
+    "sent": true,
+    "value": "typed-by-uia-setvaluezq",
+    "mode": "typekeys"
+   },
+   "bar_after_nav_following_typekeys": [
+    {
+     "v": "typed-by-uia-setvaluezq",
+     "title": "Bai viet A - Google Chrome"
+    },
+    {
+     "v": "typed-by-uia-setvaluezq",
+     "title": "Bai viet A - Google Chrome"
+    },
+    {
+     "v": "typed-by-uia-setvaluezq",
+     "title": "Bai viet A - Google Chrome"
+    }
+   ]
+  },
+  "cleanup_pids": ""
+ },
+ "e1_incognito_chrome": {
+  "browser": "Chrome/149.0.7827.201",
+  "ready": {
+   "ok": true,
+   "attempts": 1,
+   "value": "about:blank",
+   "mode": "ready",
+   "ms": 183.61279296875
+  },
+  "bench": {
+   "label": "incognito",
+   "real_url": "http://127.0.0.1:61057/p/video/watch?v=incog",
+   "n": 15,
+   "success": 15,
+   "values": [
+    "127.0.0.1:61057/p/video/watch?v=incog"
+   ],
+   "titles": [
+    "Xem video B - Google Chrome"
+   ],
+   "ms_find_and_read": {
+    "n": 15,
+    "median": 28.2,
+    "p95": 444.89,
+    "min": 23.42,
+    "max": 444.89
+   },
+   "ms_cached_read": {
+    "n": 15,
+    "median": 0.5,
+    "p95": 1.06,
+    "min": 0.35,
+    "max": 1.06
+   },
+   "fg_true": 15,
+   "focus_true": 15,
+   "errors": []
+  },
+  "cleanup_pids": ""
+ },
+ "e3_chrome": {
+  "browser": "Chrome/149.0.7827.201",
+  "trials": [],
+  "browser_close_at": 1796342453891,
+  "cleanup_pids": "",
+  "poll_summary": {
+   "copy": {
+    "ok": 635,
+    "err": 0,
+    "errmsgs": {}
+   },
+   "mode_ro": {
+    "ok": 90,
+    "err": 545,
+    "errmsgs": {
+     "OperationalError: database is locked": 545
+    }
+   },
+   "immutable": {
+    "ok": 635,
+    "err": 0,
+    "errmsgs": {}
+   }
+  },
+  "timeline": [
+   {
+    "trial": 1,
+    "A_open": 1796342330685,
+    "B_open": 1796342340721,
+    "A_close": 1796342345746,
+    "B_to_C": 1796342357750,
+    "C_spa": 1796342359761,
+    "C_close": 1796342363765
+   },
+   {
+    "trial": 2,
+    "A_open": 1796342371766,
+    "B_open": 1796342381786,
+    "A_close": 1796342386807,
+    "B_to_C": 1796342398810,
+    "C_spa": 1796342400819,
+    "C_close": 1796342404824
+   },
+   {
+    "trial": 3,
+    "A_open": 1796342412824,
+    "B_open": 1796342422851,
+    "A_close": 1796342427872,
+    "B_to_C": 1796342439874,
+    "C_spa": 1796342441884,
+    "C_close": 1796342445890
+   }
+  ],
+  "server_requests": [
+   {
+    "t": 1796342330695,
+    "url": "/h/A1"
+   },
+   {
+    "t": 1796342340731,
+    "url": "/h/B1"
+   },
+   {
+    "t": 1796342357757,
+    "url": "/h/C1"
+   },
+   {
+    "t": 1796342371787,
+    "url": "/h/A2"
+   },
+   {
+    "t": 1796342381808,
+    "url": "/h/B2"
+   },
+   {
+    "t": 1796342398816,
+    "url": "/h/C2"
+   },
+   {
+    "t": 1796342412852,
+    "url": "/h/A3"
+   },
+   {
+    "t": 1796342422872,
+    "url": "/h/B3"
+   },
+   {
+    "t": 1796342439880,
+    "url": "/h/C3"
+   }
+  ],
+  "rows": [
+   {
+    "trial": 1,
+    "page": "A",
+    "path": "/h/A1",
+    "method": "copy",
+    "first_seen_s_after_nav": 10.09,
+    "visit_time_minus_request_ms": 20.53,
+    "duration_first_nonzero_at_s_after_nav": 20.25,
+    "duration_final_s": 15.03,
+    "duration_first_nonzero_value_s": 15.03
+   },
+   {
+    "trial": 1,
+    "page": "A",
+    "path": "/h/A1",
+    "method": "mode_ro",
+    "first_seen_s_after_nav": 123.37,
+    "visit_time_minus_request_ms": 20.53,
+    "duration_first_nonzero_at_s_after_nav": 123.37,
+    "duration_final_s": 15.03,
+    "duration_first_nonzero_value_s": 15.03
+   },
+   {
+    "trial": 1,
+    "page": "A",
+    "path": "/h/A1",
+    "method": "immutable",
+    "first_seen_s_after_nav": 10.1,
+    "visit_time_minus_request_ms": 20.53,
+    "duration_first_nonzero_at_s_after_nav": 20.25,
+    "duration_final_s": 15.03,
+    "duration_first_nonzero_value_s": 15.03
+   },
+   {
+    "trial": 1,
+    "page": "B",
+    "path": "/h/B1",
+    "method": "copy",
+    "first_seen_s_after_nav": 10.21,
+    "visit_time_minus_request_ms": 21.68,
+    "duration_first_nonzero_at_s_after_nav": 27.2,
+    "duration_final_s": 17.02,
+    "duration_first_nonzero_value_s": 17.02
+   },
+   {
+    "trial": 1,
+    "page": "B",
+    "path": "/h/B1",
+    "method": "mode_ro",
+    "first_seen_s_after_nav": 113.33,
+    "visit_time_minus_request_ms": 21.68,
+    "duration_first_nonzero_at_s_after_nav": 113.33,
+    "duration_final_s": 17.02,
+    "duration_first_nonzero_value_s": 17.02
+   },
+   {
+    "trial": 1,
+    "page": "B",
+    "path": "/h/B1",
+    "method": "immutable",
+    "first_seen_s_after_nav": 10.22,
+    "visit_time_minus_request_ms": 21.68,
+    "duration_first_nonzero_at_s_after_nav": 27.21,
+    "duration_final_s": 17.02,
+    "duration_first_nonzero_value_s": 17.02
+   },
+   {
+    "trial": 1,
+    "page": "C",
+    "path": "/h/C1",
+    "method": "copy",
+    "first_seen_s_after_nav": 10.17,
+    "visit_time_minus_request_ms": 10.47,
+    "duration_first_nonzero_at_s_after_nav": 10.17,
+    "duration_final_s": 2,
+    "duration_first_nonzero_value_s": 2
+   },
+   {
+    "trial": 1,
+    "page": "C",
+    "path": "/h/C1",
+    "method": "mode_ro",
+    "first_seen_s_after_nav": 96.3,
+    "visit_time_minus_request_ms": 10.47,
+    "duration_first_nonzero_at_s_after_nav": 96.3,
+    "duration_final_s": 2,
+    "duration_first_nonzero_value_s": 2
+   },
+   {
+    "trial": 1,
+    "page": "C",
+    "path": "/h/C1",
+    "method": "immutable",
+    "first_seen_s_after_nav": 10.18,
+    "visit_time_minus_request_ms": 10.47,
+    "duration_first_nonzero_at_s_after_nav": 10.18,
+    "duration_final_s": 2,
+    "duration_first_nonzero_value_s": 2
+   },
+   {
+    "trial": 1,
+    "page": "S",
+    "path": "/h/S1",
+    "method": "copy",
+    "first_seen_s_after_nav": 8.16,
+    "visit_time_minus_request_ms": null,
+    "duration_first_nonzero_at_s_after_nav": 8.16,
+    "duration_final_s": 4.02,
+    "duration_first_nonzero_value_s": 4.02
+   },
+   {
+    "trial": 1,
+    "page": "S",
+    "path": "/h/S1",
+    "method": "mode_ro",
+    "first_seen_s_after_nav": 94.29,
+    "visit_time_minus_request_ms": null,
+    "duration_first_nonzero_at_s_after_nav": 94.29,
+    "duration_final_s": 4.02,
+    "duration_first_nonzero_value_s": 4.02
+   },
+   {
+    "trial": 1,
+    "page": "S",
+    "path": "/h/S1",
+    "method": "immutable",
+    "first_seen_s_after_nav": 8.17,
+    "visit_time_minus_request_ms": null,
+    "duration_first_nonzero_at_s_after_nav": 8.17,
+    "duration_final_s": 4.02,
+    "duration_first_nonzero_value_s": 4.02
+   },
+   {
+    "trial": 2,
+    "page": "A",
+    "path": "/h/A2",
+    "method": "copy",
+    "first_seen_s_after_nav": 10.06,
+    "visit_time_minus_request_ms": 7.9,
+    "duration_first_nonzero_at_s_after_nav": 20.22,
+    "duration_final_s": 15.02,
+    "duration_first_nonzero_value_s": 15.02
+   },
+   {
+    "trial": 2,
+    "page": "A",
+    "path": "/h/A2",
+    "method": "mode_ro",
+    "first_seen_s_after_nav": 82.28,
+    "visit_time_minus_request_ms": 7.9,
+    "duration_first_nonzero_at_s_after_nav": 82.28,
+    "duration_final_s": 15.02,
+    "duration_first_nonzero_value_s": 15.02
+   },
+   {
+    "trial": 2,
+    "page": "A",
+    "path": "/h/A2",
+    "method": "immutable",
+    "first_seen_s_after_nav": 10.06,
+    "visit_time_minus_request_ms": 7.9,
+    "duration_first_nonzero_at_s_after_nav": 20.23,
+    "duration_final_s": 15.02,
+    "duration_first_nonzero_value_s": 15.02
+   },
+   {
+    "trial": 2,
+    "page": "B",
+    "path": "/h/B2",
+    "method": "copy",
+    "first_seen_s_after_nav": 10.2,
+    "visit_time_minus_request_ms": 8.46,
+    "duration_first_nonzero_at_s_after_nav": 27.22,
+    "duration_final_s": 17.01,
+    "duration_first_nonzero_value_s": 17.01
+   },
+   {
+    "trial": 2,
+    "page": "B",
+    "path": "/h/B2",
+    "method": "mode_ro",
+    "first_seen_s_after_nav": 72.26,
+    "visit_time_minus_request_ms": 8.46,
+    "duration_first_nonzero_at_s_after_nav": 72.26,
+    "duration_final_s": 17.01,
+    "duration_first_nonzero_value_s": 17.01
+   },
+   {
+    "trial": 2,
+    "page": "B",
+    "path": "/h/B2",
+    "method": "immutable",
+    "first_seen_s_after_nav": 10.21,
+    "visit_time_minus_request_ms": 8.46,
+    "duration_first_nonzero_at_s_after_nav": 27.23,
+    "duration_final_s": 17.01,
+    "duration_first_nonzero_value_s": 17.01
+   },
+   {
+    "trial": 2,
+    "page": "C",
+    "path": "/h/C2",
+    "method": "copy",
+    "first_seen_s_after_nav": 10.2,
+    "visit_time_minus_request_ms": 9.43,
+    "duration_first_nonzero_at_s_after_nav": 10.2,
+    "duration_final_s": 2,
+    "duration_first_nonzero_value_s": 2
+   },
+   {
+    "trial": 2,
+    "page": "C",
+    "path": "/h/C2",
+    "method": "mode_ro",
+    "first_seen_s_after_nav": 55.24,
+    "visit_time_minus_request_ms": 9.43,
+    "duration_first_nonzero_at_s_after_nav": 55.24,
+    "duration_final_s": 2,
+    "duration_first_nonzero_value_s": 2
+   },
+   {
+    "trial": 2,
+    "page": "C",
+    "path": "/h/C2",
+    "method": "immutable",
+    "first_seen_s_after_nav": 10.2,
+    "visit_time_minus_request_ms": 9.43,
+    "duration_first_nonzero_at_s_after_nav": 10.2,
+    "duration_final_s": 2,
+    "duration_first_nonzero_value_s": 2
+   },
+   {
+    "trial": 2,
+    "page": "S",
+    "path": "/h/S2",
+    "method": "copy",
+    "first_seen_s_after_nav": 8.19,
+    "visit_time_minus_request_ms": null,
+    "duration_first_nonzero_at_s_after_nav": 8.19,
+    "duration_final_s": 4.02,
+    "duration_first_nonzero_value_s": 4.02
+   },
+   {
+    "trial": 2,
+    "page": "S",
+    "path": "/h/S2",
+    "method": "mode_ro",
+    "first_seen_s_after_nav": 53.23,
+    "visit_time_minus_request_ms": null,
+    "duration_first_nonzero_at_s_after_nav": 53.23,
+    "duration_final_s": 4.02,
+    "duration_first_nonzero_value_s": 4.02
+   },
+   {
+    "trial": 2,
+    "page": "S",
+    "path": "/h/S2",
+    "method": "immutable",
+    "first_seen_s_after_nav": 8.2,
+    "visit_time_minus_request_ms": null,
+    "duration_first_nonzero_at_s_after_nav": 8.2,
+    "duration_final_s": 4.02,
+    "duration_first_nonzero_value_s": 4.02
+   },
+   {
+    "trial": 3,
+    "page": "A",
+    "path": "/h/A3",
+    "method": "copy",
+    "first_seen_s_after_nav": 10.22,
+    "visit_time_minus_request_ms": 8.42,
+    "duration_first_nonzero_at_s_after_nav": 20.23,
+    "duration_final_s": 15.02,
+    "duration_first_nonzero_value_s": 15.02
+   },
+   {
+    "trial": 3,
+    "page": "A",
+    "path": "/h/A3",
+    "method": "mode_ro",
+    "first_seen_s_after_nav": 41.23,
+    "visit_time_minus_request_ms": 8.42,
+    "duration_first_nonzero_at_s_after_nav": 41.23,
+    "duration_final_s": 15.02,
+    "duration_first_nonzero_value_s": 15.02
+   },
+   {
+    "trial": 3,
+    "page": "A",
+    "path": "/h/A3",
+    "method": "immutable",
+    "first_seen_s_after_nav": 10.22,
+    "visit_time_minus_request_ms": 8.42,
+    "duration_first_nonzero_at_s_after_nav": 20.24,
+    "duration_final_s": 15.02,
+    "duration_first_nonzero_value_s": 15.02
+   },
+   {
+    "trial": 3,
+    "page": "B",
+    "path": "/h/B3",
+    "method": "copy",
+    "first_seen_s_after_nav": 10.2,
+    "visit_time_minus_request_ms": 8.86,
+    "duration_first_nonzero_at_s_after_nav": 27.05,
+    "duration_final_s": 17.01,
+    "duration_first_nonzero_value_s": 17.01
+   },
+   {
+    "trial": 3,
+    "page": "B",
+    "path": "/h/B3",
+    "method": "mode_ro",
+    "first_seen_s_after_nav": 31.2,
+    "visit_time_minus_request_ms": 8.86,
+    "duration_first_nonzero_at_s_after_nav": 31.2,
+    "duration_final_s": 17.01,
+    "duration_first_nonzero_value_s": 17.01
+   },
+   {
+    "trial": 3,
+    "page": "B",
+    "path": "/h/B3",
+    "method": "immutable",
+    "first_seen_s_after_nav": 10.21,
+    "visit_time_minus_request_ms": 8.86,
+    "duration_first_nonzero_at_s_after_nav": 27.06,
+    "duration_final_s": 17.01,
+    "duration_first_nonzero_value_s": 17.01
+   },
+   {
+    "trial": 3,
+    "page": "C",
+    "path": "/h/C3",
+    "method": "copy",
+    "first_seen_s_after_nav": 10.03,
+    "visit_time_minus_request_ms": 9.71,
+    "duration_first_nonzero_at_s_after_nav": 10.03,
+    "duration_final_s": 2,
+    "duration_first_nonzero_value_s": 2
+   },
+   {
+    "trial": 3,
+    "page": "C",
+    "path": "/h/C3",
+    "method": "mode_ro",
+    "first_seen_s_after_nav": 14.18,
+    "visit_time_minus_request_ms": 9.71,
+    "duration_first_nonzero_at_s_after_nav": 14.18,
+    "duration_final_s": 2,
+    "duration_first_nonzero_value_s": 2
+   },
+   {
+    "trial": 3,
+    "page": "C",
+    "path": "/h/C3",
+    "method": "immutable",
+    "first_seen_s_after_nav": 10.03,
+    "visit_time_minus_request_ms": 9.71,
+    "duration_first_nonzero_at_s_after_nav": 10.03,
+    "duration_final_s": 2,
+    "duration_first_nonzero_value_s": 2
+   },
+   {
+    "trial": 3,
+    "page": "S",
+    "path": "/h/S3",
+    "method": "copy",
+    "first_seen_s_after_nav": 8.02,
+    "visit_time_minus_request_ms": null,
+    "duration_first_nonzero_at_s_after_nav": 8.02,
+    "duration_final_s": 4.01,
+    "duration_first_nonzero_value_s": 4.01
+   },
+   {
+    "trial": 3,
+    "page": "S",
+    "path": "/h/S3",
+    "method": "mode_ro",
+    "first_seen_s_after_nav": 12.17,
+    "visit_time_minus_request_ms": null,
+    "duration_first_nonzero_at_s_after_nav": 12.17,
+    "duration_final_s": 4.01,
+    "duration_first_nonzero_value_s": 4.01
+   },
+   {
+    "trial": 3,
+    "page": "S",
+    "path": "/h/S3",
+    "method": "immutable",
+    "first_seen_s_after_nav": 8.02,
+    "visit_time_minus_request_ms": null,
+    "duration_first_nonzero_at_s_after_nav": 8.02,
+    "duration_final_s": 4.01,
+    "duration_first_nonzero_value_s": 4.01
+   }
+  ],
+  "expected_note": "A: 10 s truoc plan tab B mo, 15 s tinh den luc dong; B: 5+12 s=17 s o truoc tab A bi dong, den luc dieu huong sang C: 19 s tong (17 s + A dong khong anh huong); C: 2+4 s=6 s sau dieu huong den khi dong; S(pushState): vao luc 2 s sau C, 4 s con lai",
+  "timeline_exact": "xem timeline (ms epoch): A_open,B_open,A_close,B_to_C,C_spa,C_close",
+  "final_after_exit": "[(1, 'http://127.0.0.1:58723/h/A1', 15.03), (2, 'http://127.0.0.1:58723/h/B1', 17.02), (3, 'http://127.0.0.1:58723/h/C1', 2.0), (4, 'http://127.0.0.1:58723/h/S1', 4.02), (5, 'http://127.0.0.1:58723/h/A2', 15.02), (6, 'http://127.0.0.1:58723/h/B2', 17.01), (7, 'http://127.0.0.1:58723/h/C2', 2.0), (8, 'http://127.0.0.1:58723/h/S2', 4.02), (9, 'http://127.0.0.1:58723/h/A3', 15.02), (10, 'http://127.0.0.1:58723/h/B3', 17.01), (11, 'http://127.0.0.1:58723/h/C3', 2.0), (12, 'http://127.0.0.1:58723/h/S3', 4.01)]",
+  "history_table_visits_total": null
+ },
+ "e3_incognito_chrome": {
+  "browser": "Chrome/149.0.7827.201",
+  "cleanup_pids": "",
+  "history_file_exists": true,
+  "rows_for_incognito_urls": "(0,)"
+ },
+ "e4_chrome": {
+  "browser": "Chrome/149.0.7827.201",
+  "steps": [
+   {
+    "label": "1_first_open_example.com",
+    "t_since_start_s": 0.52,
+    "nav_timing": [
+     {
+      "url": "https://example.com/?r=1",
+      "ip": "[2606:4700:10::6814:179a]",
+      "protocol": "h2",
+      "timing": {
+       "dnsStart": 41.453,
+       "dnsEnd": 41.475,
+       "connectStart": 41.475,
+       "connectEnd": 98.193
+      },
+      "reused": false
+     }
+    ],
+    "dnscache_after": {
+     "t": 1796342480643,
+     "displaydns_total_chars": 35074,
+     "displaydns_example_entries": [
+      {
+       "name": "www.example.net",
+       "type": 1,
+       "ttl": 296
+      },
+      {
+       "name": "www.example.net",
+       "type": 1,
+       "ttl": 296
+      },
+      {
+       "name": "www.example.net",
+       "type": 28,
+       "ttl": 296
+      },
+      {
+       "name": "www.example.net",
+       "type": 28,
+       "ttl": 296
+      }
+     ],
+     "get_dnsclientcache_example": "[{\"Entry\":\"www.example.net\",\"Type\":1,\"TimeToLive\":295},{\"Entry\":\"www.example.net\",\"Type\":1,\"TimeToLive\":295},{\"Entry\":\"www.example.net\",\"Type\":28,\"TimeToLive\":295},{\"Entry\":\"www.example.net\",\"Type\":28,\"TimeToLive\":295}]"
+    }
+   },
+   {
+    "label": "2_reload_same_tab_example.com",
+    "t_since_start_s": 4.05,
+    "nav_timing": [
+     {
+      "url": "https://example.com/?r=2",
+      "ip": "104.20.23.154",
+      "protocol": "h3",
+      "timing": {
+       "dnsStart": 0,
+       "dnsEnd": 0,
+       "connectStart": 0,
+       "connectEnd": 0
+      },
+      "reused": false
+     }
+    ],
+    "dnscache_after": {
+     "t": 1796342483879,
+     "displaydns_total_chars": 43692,
+     "displaydns_example_entries": [
+      {
+       "name": "www.example.net",
+       "type": 28,
+       "ttl": 293
+      },
+      {
+       "name": "www.example.net",
+       "type": 28,
+       "ttl": 293
+      },
+      {
+       "name": "www.example.net",
+       "type": 1,
+       "ttl": 293
+      },
+      {
+       "name": "www.example.net",
+       "type": 1,
+       "ttl": 293
+      }
+     ],
+     "get_dnsclientcache_example": "[{\"Entry\":\"www.example.net\",\"Type\":28,\"TimeToLive\":292},{\"Entry\":\"www.example.net\",\"Type\":28,\"TimeToLive\":292},{\"Entry\":\"www.example.net\",\"Type\":1,\"TimeToLive\":292},{\"Entry\":\"www.example.net\",\"Type\":1,\"TimeToLive\":292}]"
+    }
+   },
+   {
+    "label": "3_new_tab_example.com",
+    "t_since_start_s": 7.32,
+    "nav_timing": [
+     {
+      "url": "https://example.com/?r=3",
+      "ip": "104.20.23.154",
+      "protocol": "h3",
+      "timing": {
+       "dnsStart": -1,
+       "dnsEnd": -1,
+       "connectStart": -1,
+       "connectEnd": -1
+      },
+      "reused": true
+     }
+    ],
+    "dnscache_after": {
+     "t": 1796342487140,
+     "displaydns_total_chars": 43293,
+     "displaydns_example_entries": [
+      {
+       "name": "www.example.net",
+       "type": 1,
+       "ttl": 289
+      },
+      {
+       "name": "www.example.net",
+       "type": 1,
+       "ttl": 289
+      },
+      {
+       "name": "www.example.net",
+       "type": 28,
+       "ttl": 289
+      },
+      {
+       "name": "www.example.net",
+       "type": 28,
+       "ttl": 289
+      }
+     ],
+     "get_dnsclientcache_example": "[{\"Entry\":\"www.example.net\",\"Type\":1,\"TimeToLive\":289},{\"Entry\":\"www.example.net\",\"Type\":1,\"TimeToLive\":289},{\"Entry\":\"www.example.net\",\"Type\":28,\"TimeToLive\":289},{\"Entry\":\"www.example.net\",\"Type\":28,\"TimeToLive\":289}]"
+    }
+   },
+   {
+    "label": "4_after_65s_example.com",
+    "t_since_start_s": 75.55,
+    "nav_timing": [
+     {
+      "url": "https://example.com/?r=4",
+      "ip": "104.20.23.154",
+      "protocol": "h3",
+      "timing": {
+       "dnsStart": 0.549,
+       "dnsEnd": 7.887,
+       "connectStart": 8.281,
+       "connectEnd": 34.789
+      },
+      "reused": false
+     }
+    ],
+    "dnscache_after": {
+     "t": 1796342555383,
+     "displaydns_total_chars": 44125,
+     "displaydns_example_entries": [
+      {
+       "name": "www.example.net",
+       "type": 28,
+       "ttl": 221
+      },
+      {
+       "name": "www.example.net",
+       "type": 28,
+       "ttl": 221
+      },
+      {
+       "name": "www.example.net",
+       "type": 1,
+       "ttl": 221
+      },
+      {
+       "name": "www.example.net",
+       "type": 1,
+       "ttl": 221
+      }
+     ],
+     "get_dnsclientcache_example": "[{\"Entry\":\"www.example.net\",\"Type\":28,\"TimeToLive\":221},{\"Entry\":\"www.example.net\",\"Type\":28,\"TimeToLive\":221},{\"Entry\":\"www.example.net\",\"Type\":1,\"TimeToLive\":221},{\"Entry\":\"www.example.net\",\"Type\":1,\"TimeToLive\":221}]"
+    }
+   },
+   {
+    "label": "5_first_open_example.org",
+    "t_since_start_s": 78.79,
+    "nav_timing": [
+     {
+      "url": "https://example.org/",
+      "ip": "[2606:4700:10::ac42:9ded]",
+      "protocol": "h2",
+      "timing": {
+       "dnsStart": 0.28,
+       "dnsEnd": 5.352,
+       "connectStart": 6.12,
+       "connectEnd": 55.492
+      },
+      "reused": false
+     }
+    ],
+    "dnscache_after": {
+     "t": 1796342558623,
+     "displaydns_total_chars": 43738,
+     "displaydns_example_entries": [
+      {
+       "name": "www.example.net",
+       "type": 1,
+       "ttl": 218
+      },
+      {
+       "name": "www.example.net",
+       "type": 1,
+       "ttl": 218
+      },
+      {
+       "name": "www.example.net",
+       "type": 28,
+       "ttl": 218
+      },
+      {
+       "name": "www.example.net",
+       "type": 28,
+       "ttl": 218
+      }
+     ],
+     "get_dnsclientcache_example": "[{\"Entry\":\"www.example.net\",\"Type\":1,\"TimeToLive\":217},{\"Entry\":\"www.example.net\",\"Type\":1,\"TimeToLive\":217},{\"Entry\":\"www.example.net\",\"Type\":28,\"TimeToLive\":217},{\"Entry\":\"www.example.net\",\"Type\":28,\"TimeToLive\":217}]"
+    }
+   },
+   {
+    "label": "6_after_65s_wait_cache_snapshot_only",
+    "t_since_start_s": 82.03,
+    "nav_timing": [],
+    "dnscache_after": {
+     "t": 1796342559456,
+     "displaydns_total_chars": 42155,
+     "displaydns_example_entries": [
+      {
+       "name": "www.example.net",
+       "type": 28,
+       "ttl": 217
+      },
+      {
+       "name": "www.example.net",
+       "type": 28,
+       "ttl": 217
+      },
+      {
+       "name": "www.example.net",
+       "type": 1,
+       "ttl": 217
+      },
+      {
+       "name": "www.example.net",
+       "type": 1,
+       "ttl": 217
+      }
+     ],
+     "get_dnsclientcache_example": "[{\"Entry\":\"www.example.net\",\"Type\":28,\"TimeToLive\":217},{\"Entry\":\"www.example.net\",\"Type\":28,\"TimeToLive\":217},{\"Entry\":\"www.example.net\",\"Type\":1,\"TimeToLive\":217},{\"Entry\":\"www.example.net\",\"Type\":1,\"TimeToLive\":217}]"
+    }
+   }
+  ],
+  "before": {
+   "t": 1796342475362,
+   "displaydns_total_chars": 30417,
+   "displaydns_example_entries": [],
+   "get_dnsclientcache_example": null
+  },
+  "positive_control_getaddrinfo_example_net": {
+   "t": 1796342476587,
+   "displaydns_total_chars": 31775,
+   "displaydns_example_entries": [
+    {
+     "name": "www.example.net",
+     "type": 28,
+     "ttl": 300
+    },
+    {
+     "name": "www.example.net",
+     "type": 28,
+     "ttl": 300
+    },
+    {
+     "name": "www.example.net",
+     "type": 1,
+     "ttl": 300
+    },
+    {
+     "name": "www.example.net",
+     "type": 1,
+     "ttl": 300
+    }
+   ],
+   "get_dnsclientcache_example": "[{\"Entry\":\"www.example.net\",\"Type\":28,\"TimeToLive\":299},{\"Entry\":\"www.example.net\",\"Type\":28,\"TimeToLive\":299},{\"Entry\":\"www.example.net\",\"Type\":1,\"TimeToLive\":299},{\"Entry\":\"www.example.net\",\"Type\":1,\"TimeToLive\":299}]"
+  },
+  "cleanup_pids": "",
+  "local_state_dns_over_https": "khong co khoa dns_over_https trong Local State",
+  "local_state_keys_with_dns": [],
+  "after_all": {
+   "t": 1796342564884,
+   "displaydns_total_chars": 41770,
+   "displaydns_example_entries": [
+    {
+     "name": "www.example.net",
+     "type": 1,
+     "ttl": 212
+    },
+    {
+     "name": "www.example.net",
+     "type": 1,
+     "ttl": 212
+    },
+    {
+     "name": "www.example.net",
+     "type": 28,
+     "ttl": 212
+    },
+    {
+     "name": "www.example.net",
+     "type": 28,
+     "ttl": 212
+    }
+   ],
+   "get_dnsclientcache_example": "[{\"Entry\":\"www.example.net\",\"Type\":1,\"TimeToLive\":211},{\"Entry\":\"www.example.net\",\"Type\":1,\"TimeToLive\":211},{\"Entry\":\"www.example.net\",\"Type\":28,\"TimeToLive\":211},{\"Entry\":\"www.example.net\",\"Type\":28,\"TimeToLive\":211}]"
+  }
+ },
+ "e1doc_chrome": {
+  "states": [
+   {
+    "label": "http_local_path_query_fragment",
+    "real_url": "http://127.0.0.1:62939/p/video/watch?v=1&t=2#frag",
+    "n": 20,
+    "success": 20,
+    "doc_values": [
+     "http://127.0.0.1:62939/p/video/watch?v=1&t=2#frag"
+    ],
+    "bar_values": [
+     "127.0.0.1:62939/p/video/watch?v=1&t=2#frag"
+    ],
+    "ms_doc_find_and_read": {
+     "n": 20,
+     "median": 26.42,
+     "p95": 39.45,
+     "min": 22.5,
+     "max": 207.34
+    },
+    "errors": []
+   },
+   {
+    "label": "https_example_com_query_fragment",
+    "real_url": "https://example.com/?q=1&r=2#frag",
+    "n": 10,
+    "success": 10,
+    "doc_values": [
+     "https://example.com/?q=1&r=2#frag"
+    ],
+    "bar_values": [
+     "example.com/?q=1&r=2#frag"
+    ],
+    "ms_doc_find_and_read": {
+     "n": 10,
+     "median": 33.59,
+     "p95": 119.99,
+     "min": 28.64,
+     "max": 119.99
+    },
+    "errors": []
+   },
+   {
+    "label": "https_example_org_root",
+    "real_url": "https://example.org/",
+    "n": 10,
+    "success": 10,
+    "doc_values": [
+     "https://example.org/"
+    ],
+    "bar_values": [
+     "example.org"
+    ],
+    "ms_doc_find_and_read": {
+     "n": 10,
+     "median": 33.19,
+     "p95": 149.4,
+     "min": 23.48,
+     "max": 149.4
+    },
+    "errors": []
+   }
+  ],
+  "browser": "Chrome/149.0.7827.201",
+  "poll2": {
+   "reads": 32825,
+   "errs": 0,
+   "read_ms": {
+    "n": 32825,
+    "median": 0.74,
+    "p95": 1.19,
+    "min": 0.54,
+    "max": 81.32
+   },
+   "nav_bar": {
+    "n": 10,
+    "updated": 10,
+    "ms": {
+     "n": 10,
+     "median": 57.86,
+     "p95": 88.35,
+     "min": 42.43,
+     "max": 88.35
+    }
+   },
+   "nav_document": {
+    "n": 10,
+    "updated": 10,
+    "ms": {
+     "n": 10,
+     "median": 57.86,
+     "p95": 88.35,
+     "min": 42.43,
+     "max": 88.35
+    }
+   },
+   "spa_bar": {
+    "n": 10,
+    "updated": 10,
+    "ms": {
+     "n": 10,
+     "median": 9.48,
+     "p95": 11.17,
+     "min": 7.32,
+     "max": 11.17
+    }
+   },
+   "spa_document": {
+    "n": 10,
+    "updated": 0,
+    "ms": null
+   },
+   "examples": [
+    {
+     "url": "127.0.0.1:62939/spa/v1/a",
+     "t": 1796342730680.1711,
+     "ev": "change",
+     "doc": "http://127.0.0.1:62939/p/news/article-1?x=1"
+    },
+    {
+     "url": "127.0.0.1:62939/spa/v1/b",
+     "t": 1796342732484.3413,
+     "ev": "change",
+     "doc": "http://127.0.0.1:62939/p/news/article-1?x=1"
+    },
+    {
+     "url": "127.0.0.1:62939/spa/v1/b",
+     "t": 1796342734324.8545,
+     "ev": "change",
+     "doc": "http://127.0.0.1:62939/t/one?z=1"
+    },
+    {
+     "url": "127.0.0.1:62939/t/one?z=1",
+     "t": 1796342734327.9204,
+     "ev": "change",
+     "doc": "http://127.0.0.1:62939/t/one?z=1"
+    }
+   ]
+  },
+  "typing_state": {
+   "label": "after_nav_while_bar_edited",
+   "real_url": "http://127.0.0.1:62939/p/video/watch?typing=2",
+   "n": 5,
+   "success": 5,
+   "doc_values": [
+    "http://127.0.0.1:62939/p/video/watch?typing=2"
+   ],
+   "bar_values": [
+    "dang-go-vao-thanh-dia-chi"
+   ],
+   "ms_doc_find_and_read": {
+    "n": 5,
+    "median": 26.7,
+    "p95": 113.28,
+    "min": 24.89,
+    "max": 113.28
+   },
+   "errors": []
+  },
+  "background_tab_scan_for_article1": {
+   "tabs": [
+    "Bai viet A",
+    "Xem video B"
+   ],
+   "hits_for_background_url": 0,
+   "elements": 43
+  },
+  "cleanup_pids": "",
+  "incognito": {
+   "label": "incognito",
+   "real_url": "http://127.0.0.1:62939/p/video/watch?v=incog2",
+   "n": 10,
+   "success": 10,
+   "doc_values": [
+    "http://127.0.0.1:62939/p/video/watch?v=incog2"
+   ],
+   "bar_values": [
+    "127.0.0.1:62939/p/video/watch?v=incog2"
+   ],
+   "ms_doc_find_and_read": {
+    "n": 10,
+    "median": 30.86,
+    "p95": 198.53,
+    "min": 23.56,
+    "max": 198.53
+   },
+   "errors": []
+  },
+  "cleanup_pids_incog": ""
+ },
+ "e1doc_edge": {
+  "states": [
+   {
+    "label": "http_local_path_query_fragment",
+    "real_url": "http://127.0.0.1:63030/p/video/watch?v=1&t=2#frag",
+    "n": 20,
+    "success": 20,
+    "doc_values": [
+     "http://127.0.0.1:63030/p/video/watch?v=1&t=2#frag"
+    ],
+    "bar_values": [
+     "127.0.0.1:63030/p/video/watch?v=1&t=2#frag"
+    ],
+    "ms_doc_find_and_read": {
+     "n": 20,
+     "median": 27.97,
+     "p95": 58.94,
+     "min": 24.99,
+     "max": 190.04
+    },
+    "errors": []
+   },
+   {
+    "label": "https_example_com_query_fragment",
+    "real_url": "https://example.com/?q=1&r=2#frag",
+    "n": 10,
+    "success": 10,
+    "doc_values": [
+     "https://example.com/?q=1&r=2#frag"
+    ],
+    "bar_values": [
+     "https://example.com/?q=1&r=2#frag"
+    ],
+    "ms_doc_find_and_read": {
+     "n": 10,
+     "median": 35.95,
+     "p95": 122.52,
+     "min": 32.59,
+     "max": 122.52
+    },
+    "errors": []
+   },
+   {
+    "label": "https_example_org_root",
+    "real_url": "https://example.org/",
+    "n": 10,
+    "success": 10,
+    "doc_values": [
+     "https://example.org/"
+    ],
+    "bar_values": [
+     "https://example.org"
+    ],
+    "ms_doc_find_and_read": {
+     "n": 10,
+     "median": 32.39,
+     "p95": 130.5,
+     "min": 27.09,
+     "max": 130.5
+    },
+    "errors": []
+   }
+  ],
+  "browser": "Edg/158.0.4370.45",
+  "poll2": {
+   "reads": 31718,
+   "errs": 0,
+   "read_ms": {
+    "n": 31718,
+    "median": 0.76,
+    "p95": 1.22,
+    "min": 0.58,
+    "max": 75.35
+   },
+   "nav_bar": {
+    "n": 10,
+    "updated": 10,
+    "ms": {
+     "n": 10,
+     "median": 61.89,
+     "p95": 78.36,
+     "min": 56.14,
+     "max": 78.36
+    }
+   },
+   "nav_document": {
+    "n": 10,
+    "updated": 10,
+    "ms": {
+     "n": 10,
+     "median": 61.17,
+     "p95": 76.33,
+     "min": 54.55,
+     "max": 76.33
+    }
+   },
+   "spa_bar": {
+    "n": 10,
+    "updated": 10,
+    "ms": {
+     "n": 10,
+     "median": 11.81,
+     "p95": 34.1,
+     "min": 10.96,
+     "max": 34.1
+    }
+   },
+   "spa_document": {
+    "n": 10,
+    "updated": 0,
+    "ms": null
+   },
+   "examples": [
+    {
+     "url": "127.0.0.1:63030/p/news/article-1?x=1",
+     "t": 1796342809167.3625,
+     "ev": "change",
+     "doc": "http://127.0.0.1:63030/p/news/article-1?x=1"
+    },
+    {
+     "url": "127.0.0.1:63030/spa/v1/a",
+     "t": 1796342810916.6968,
+     "ev": "change",
+     "doc": "http://127.0.0.1:63030/p/news/article-1?x=1"
+    },
+    {
+     "url": "127.0.0.1:63030/spa/v1/b",
+     "t": 1796342812724.5457,
+     "ev": "change",
+     "doc": "http://127.0.0.1:63030/p/news/article-1?x=1"
+    },
+    {
+     "url": "127.0.0.1:63030/spa/v1/b",
+     "t": 1796342814574.4414,
+     "ev": "change",
+     "doc": "http://127.0.0.1:63030/t/one?z=1"
+    }
+   ]
+  },
+  "typing_state": {
+   "label": "after_nav_while_bar_edited",
+   "real_url": "http://127.0.0.1:63030/p/video/watch?typing=2",
+   "n": 5,
+   "success": 5,
+   "doc_values": [
+    "http://127.0.0.1:63030/p/video/watch?typing=2"
+   ],
+   "bar_values": [
+    "dang-go-vao-thanh-dia-chi"
+   ],
+   "ms_doc_find_and_read": {
+    "n": 5,
+    "median": 30.98,
+    "p95": 142.05,
+    "min": 27.74,
+    "max": 142.05
+   },
+   "errors": []
+  },
+  "background_tab_scan_for_article1": {
+   "tabs": [
+    "Bai viet A",
+    "Xem video B - Mức sử dụng bộ nhớ - 20,0 MB"
+   ],
+   "hits_for_background_url": 0,
+   "elements": 54
+  },
+  "cleanup_pids": "",
+  "incognito": {
+   "label": "incognito",
+   "real_url": "http://127.0.0.1:63030/p/video/watch?v=incog2",
+   "n": 10,
+   "success": 10,
+   "doc_values": [
+    "http://127.0.0.1:63030/p/video/watch?v=incog2"
+   ],
+   "bar_values": [
+    "127.0.0.1:63030/p/video/watch?v=incog2"
+   ],
+   "ms_doc_find_and_read": {
+    "n": 10,
+    "median": 28.75,
+    "p95": 123.52,
+    "min": 25.76,
+    "max": 123.52
+   },
+   "errors": []
+  },
+  "cleanup_pids_incog": ""
+ },
+ "e4_edge": {
+  "browser": "Edg/158.0.4370.45",
+  "steps": [
+   {
+    "label": "1_first_open_example.com",
+    "t_since_start_s": 0.55,
+    "nav_timing": [
+     {
+      "url": "https://example.com/?r=1",
+      "ip": "[2606:4700:10::ac42:93f3]",
+      "protocol": "h2",
+      "timing": {
+       "dnsStart": 310.729,
+       "dnsEnd": 310.756,
+       "connectStart": 310.756,
+       "connectEnd": 358.575
+      },
+      "reused": false
+     }
+    ],
+    "dnscache_after": {
+     "t": 1796342877942,
+     "displaydns_total_chars": 31680,
+     "displaydns_example_entries": [
+      {
+       "name": "example.com",
+       "type": 28,
+       "ttl": 50
+      },
+      {
+       "name": "example.com",
+       "type": 28,
+       "ttl": 50
+      },
+      {
+       "name": "example.com",
+       "type": 1,
+       "ttl": 38
+      },
+      {
+       "name": "example.com",
+       "type": 1,
+       "ttl": 38
+      }
+     ],
+     "get_dnsclientcache_example": "[{\"Entry\":\"example.com\",\"Type\":28,\"TimeToLive\":49},{\"Entry\":\"example.com\",\"Type\":28,\"TimeToLive\":49},{\"Entry\":\"example.com\",\"Type\":1,\"TimeToLive\":37},{\"Entry\":\"example.com\",\"Type\":1,\"TimeToLive\":37}]"
+    }
+   },
+   {
+    "label": "2_reload_same_tab_example.com",
+    "t_since_start_s": 4.33,
+    "nav_timing": [
+     {
+      "url": "https://example.com/?r=2",
+      "ip": "172.66.147.243",
+      "protocol": "h3",
+      "timing": {
+       "dnsStart": 0,
+       "dnsEnd": 0,
+       "connectStart": 0,
+       "connectEnd": 23.337
+      },
+      "reused": false
+     }
+    ],
+    "dnscache_after": {
+     "t": 1796342881180,
+     "displaydns_total_chars": 25543,
+     "displaydns_example_entries": [
+      {
+       "name": "example.com",
+       "type": 28,
+       "ttl": 46
+      },
+      {
+       "name": "example.com",
+       "type": 28,
+       "ttl": 46
+      },
+      {
+       "name": "example.com",
+       "type": 1,
+       "ttl": 34
+      },
+      {
+       "name": "example.com",
+       "type": 1,
+       "ttl": 34
+      }
+     ],
+     "get_dnsclientcache_example": "[{\"Entry\":\"example.com\",\"Type\":28,\"TimeToLive\":46},{\"Entry\":\"example.com\",\"Type\":28,\"TimeToLive\":46},{\"Entry\":\"example.com\",\"Type\":1,\"TimeToLive\":34},{\"Entry\":\"example.com\",\"Type\":1,\"TimeToLive\":34}]"
+    }
+   },
+   {
+    "label": "3_new_tab_example.com",
+    "t_since_start_s": 7.65,
+    "nav_timing": [
+     {
+      "url": "https://example.com/?r=3",
+      "ip": "172.66.147.243",
+      "protocol": "h3",
+      "timing": {
+       "dnsStart": -1,
+       "dnsEnd": -1,
+       "connectStart": -1,
+       "connectEnd": -1
+      },
+      "reused": true
+     }
+    ],
+    "dnscache_after": {
+     "t": 1796342884447,
+     "displaydns_total_chars": 24597,
+     "displaydns_example_entries": [
+      {
+       "name": "example.com",
+       "type": 28,
+       "ttl": 43
+      },
+      {
+       "name": "example.com",
+       "type": 28,
+       "ttl": 43
+      },
+      {
+       "name": "example.com",
+       "type": 1,
+       "ttl": 31
+      },
+      {
+       "name": "example.com",
+       "type": 1,
+       "ttl": 31
+      }
+     ],
+     "get_dnsclientcache_example": "[{\"Entry\":\"example.com\",\"Type\":28,\"TimeToLive\":43},{\"Entry\":\"example.com\",\"Type\":28,\"TimeToLive\":43},{\"Entry\":\"example.com\",\"Type\":1,\"TimeToLive\":31},{\"Entry\":\"example.com\",\"Type\":1,\"TimeToLive\":31}]"
+    }
+   },
+   {
+    "label": "4_after_65s_example.com",
+    "t_since_start_s": 75.84,
+    "nav_timing": [
+     {
+      "url": "https://example.com/?r=4",
+      "ip": "104.20.23.154",
+      "protocol": "h3",
+      "timing": {
+       "dnsStart": 0,
+       "dnsEnd": 0,
+       "connectStart": 0,
+       "connectEnd": 24.953
+      },
+      "reused": false
+     }
+    ],
+    "dnscache_after": {
+     "t": 1796342952664,
+     "displaydns_total_chars": 14097,
+     "displaydns_example_entries": [
+      {
+       "name": "example.com",
+       "type": 28,
+       "ttl": 73
+      },
+      {
+       "name": "example.com",
+       "type": 28,
+       "ttl": 73
+      },
+      {
+       "name": "example.com",
+       "type": 1,
+       "ttl": 138
+      },
+      {
+       "name": "example.com",
+       "type": 1,
+       "ttl": 138
+      }
+     ],
+     "get_dnsclientcache_example": "[{\"Entry\":\"example.com\",\"Type\":28,\"TimeToLive\":72},{\"Entry\":\"example.com\",\"Type\":28,\"TimeToLive\":72},{\"Entry\":\"example.com\",\"Type\":1,\"TimeToLive\":137},{\"Entry\":\"example.com\",\"Type\":1,\"TimeToLive\":137}]"
+    }
+   },
+   {
+    "label": "5_first_open_example.org",
+    "t_since_start_s": 79.05,
+    "nav_timing": [
+     {
+      "url": "https://example.org/",
+      "ip": "[2606:4700:10::6814:1a88]",
+      "protocol": "h2",
+      "timing": {
+       "dnsStart": 0,
+       "dnsEnd": 0,
+       "connectStart": 0,
+       "connectEnd": 45.343
+      },
+      "reused": false
+     }
+    ],
+    "dnscache_after": {
+     "t": 1796342955895,
+     "displaydns_total_chars": 16961,
+     "displaydns_example_entries": [
+      {
+       "name": "example.com",
+       "type": 1,
+       "ttl": 135
+      },
+      {
+       "name": "example.com",
+       "type": 1,
+       "ttl": 135
+      },
+      {
+       "name": "example.com",
+       "type": 28,
+       "ttl": 70
+      },
+      {
+       "name": "example.com",
+       "type": 28,
+       "ttl": 70
+      },
+      {
+       "name": "example.org",
+       "type": 28,
+       "ttl": 124
+      },
+      {
+       "name": "example.org",
+       "type": 28,
+       "ttl": 124
+      },
+      {
+       "name": "example.org",
+       "type": 1,
+       "ttl": 136
+      },
+      {
+       "name": "example.org",
+       "type": 1,
+       "ttl": 136
+      }
+     ],
+     "get_dnsclientcache_example": "[{\"Entry\":\"example.com\",\"Type\":1,\"TimeToLive\":134},{\"Entry\":\"example.com\",\"Type\":1,\"TimeToLive\":134},{\"Entry\":\"example.com\",\"Type\":28,\"TimeToLive\":69},{\"Entry\":\"example.com\",\"Type\":28,\"TimeToLive\":69},{\"Entry\":\"example.org\",\"Type\":28,\"TimeToLive\":123},{\"Entry\":\"example.org\",\"Type\":28,\"TimeToLive\":123},{\"Entry\":\"example.org\",\"Type\":1,\"TimeToLive\":135},{\"Entry\":\"example.org\",\"Type\":1,\"TimeToLive\":135}]"
+    }
+   },
+   {
+    "label": "6_after_65s_wait_cache_snapshot_only",
+    "t_since_start_s": 82.28,
+    "nav_timing": [],
+    "dnscache_after": {
+     "t": 1796342956637,
+     "displaydns_total_chars": 14819,
+     "displaydns_example_entries": [
+      {
+       "name": "example.com",
+       "type": 28,
+       "ttl": 69
+      },
+      {
+       "name": "example.com",
+       "type": 28,
+       "ttl": 69
+      },
+      {
+       "name": "example.com",
+       "type": 1,
+       "ttl": 134
+      },
+      {
+       "name": "example.com",
+       "type": 1,
+       "ttl": 134
+      },
+      {
+       "name": "example.org",
+       "type": 1,
+       "ttl": 135
+      },
+      {
+       "name": "example.org",
+       "type": 1,
+       "ttl": 135
+      },
+      {
+       "name": "example.org",
+       "type": 28,
+       "ttl": 123
+      },
+      {
+       "name": "example.org",
+       "type": 28,
+       "ttl": 123
+      }
+     ],
+     "get_dnsclientcache_example": "[{\"Entry\":\"example.com\",\"Type\":28,\"TimeToLive\":68},{\"Entry\":\"example.com\",\"Type\":28,\"TimeToLive\":68},{\"Entry\":\"example.com\",\"Type\":1,\"TimeToLive\":133},{\"Entry\":\"example.com\",\"Type\":1,\"TimeToLive\":133},{\"Entry\":\"example.org\",\"Type\":1,\"TimeToLive\":134},{\"Entry\":\"example.org\",\"Type\":1,\"TimeToLive\":134},{\"Entry\":\"example.org\",\"Type\":28,\"TimeToLive\":122},{\"Entry\":\"example.org\",\"Type\":28,\"TimeToLive\":122}]"
+    }
+   }
+  ],
+  "before": {
+   "t": 1796342872448,
+   "displaydns_total_chars": 15536,
+   "displaydns_example_entries": [
+    {
+     "name": "example.com",
+     "type": 1,
+     "ttl": 43
+    },
+    {
+     "name": "example.com",
+     "type": 1,
+     "ttl": 43
+    }
+   ],
+   "get_dnsclientcache_example": "[{\"Entry\":\"example.com\",\"Type\":1,\"TimeToLive\":43},{\"Entry\":\"example.com\",\"Type\":1,\"TimeToLive\":43}]"
+  },
+  "positive_control_getaddrinfo_example_net": {
+   "t": 1796342873609,
+   "displaydns_total_chars": 15159,
+   "displaydns_example_entries": [
+    {
+     "name": "example.com",
+     "type": 1,
+     "ttl": 42
+    },
+    {
+     "name": "example.com",
+     "type": 1,
+     "ttl": 42
+    }
+   ],
+   "get_dnsclientcache_example": "[{\"Entry\":\"example.com\",\"Type\":1,\"TimeToLive\":41},{\"Entry\":\"example.com\",\"Type\":1,\"TimeToLive\":41}]"
+  },
+  "cleanup_pids": "",
+  "local_state_dns_over_https": "khong co khoa dns_over_https trong Local State",
+  "local_state_keys_with_dns": [],
+  "after_all": {
+   "t": 1796342962039,
+   "displaydns_total_chars": 14576,
+   "displaydns_example_entries": [
+    {
+     "name": "example.com",
+     "type": 1,
+     "ttl": 128
+    },
+    {
+     "name": "example.com",
+     "type": 1,
+     "ttl": 128
+    },
+    {
+     "name": "example.com",
+     "type": 28,
+     "ttl": 63
+    },
+    {
+     "name": "example.com",
+     "type": 28,
+     "ttl": 63
+    },
+    {
+     "name": "example.org",
+     "type": 28,
+     "ttl": 117
+    },
+    {
+     "name": "example.org",
+     "type": 28,
+     "ttl": 117
+    },
+    {
+     "name": "example.org",
+     "type": 1,
+     "ttl": 129
+    },
+    {
+     "name": "example.org",
+     "type": 1,
+     "ttl": 129
+    }
+   ],
+   "get_dnsclientcache_example": "[{\"Entry\":\"example.com\",\"Type\":1,\"TimeToLive\":128},{\"Entry\":\"example.com\",\"Type\":1,\"TimeToLive\":128},{\"Entry\":\"example.com\",\"Type\":28,\"TimeToLive\":63},{\"Entry\":\"example.com\",\"Type\":28,\"TimeToLive\":63},{\"Entry\":\"example.org\",\"Type\":28,\"TimeToLive\":117},{\"Entry\":\"example.org\",\"Type\":28,\"TimeToLive\":117},{\"Entry\":\"example.org\",\"Type\":1,\"TimeToLive\":129},{\"Entry\":\"example.org\",\"Type\":1,\"TimeToLive\":129}]"
+  }
+ }
+}
