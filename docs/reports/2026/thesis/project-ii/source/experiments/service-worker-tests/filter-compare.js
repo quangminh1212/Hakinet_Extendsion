@@ -16,7 +16,7 @@ const rows = base.cases.filter(c => c.group === 'U' || c.group === 'X').map(c =>
 });
 const out = {
   experiment: 'filter compare (blacklist đo thật vs whitelist http/https tính trên cùng đầu vào)',
-  runAt: new Date().toISOString(), node: process.version,
+  node: process.version,
   note: 'Cột blacklist lấy từ trường actual của service-worker-tests.json; cột whitelist là phép kiểm tra tiền tố, không phải mã phát hành.',
   total: rows.length,
   blacklistSendCount: rows.filter(r => r.blacklistSends).length,

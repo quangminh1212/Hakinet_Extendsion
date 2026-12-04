@@ -1,6 +1,5 @@
 {
   "experiment": "E1 dedupe ablation",
-  "runAt": "2026-12-03T00:21:35.863Z",
   "node": "v24.18.1",
   "os": "Windows_NT 10.0.26200 x64",
   "cpu": "Intel(R) Core(TM) i3-10105F CPU @ 3.70GHz",
@@ -8,7 +7,7 @@
   "warmup": 0,
   "note": "Số đếm xác định (không đo thời gian); chuỗi sự kiện là tổng hợp theo thứ tự sự kiện API, không ghi từ trình duyệt thật.",
   "variants": {
-    "original": "module/hakiextendsion/service_worker.js",
+    "original": "baseline/service_worker.v1.0.0.js (bản đã phát hành, đóng băng)",
     "noDedupe": "bản gốc bỏ khối previousUrl === tab.url (variants.js)"
   },
   "scenarios": [

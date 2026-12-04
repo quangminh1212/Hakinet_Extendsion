@@ -1,6 +1,5 @@
 {
  "experiment": "time-accounting: mô hình tính thời lượng xem theo tab (MÔ PHỎNG TRÊN MÔ HÌNH, không phải đo trên người dùng thật)",
- "runAt": "2026-12-04T00:19:37.731Z",
  "node": "v24.18.1",
  "os": "Windows_NT 10.0.26200 x64",
  "serviceWorkerSource": "module/hakiextendsion/service_worker.js nạp nguyên văn qua service-worker-tests/harness.js (chrome giả, đồng hồ Date.now giả theo giây mô phỏng)",
@@ -915,6 +914,7 @@
  ],
  "strategies": {
   "S1": "S1 sự kiện kích hoạt tab của tiện ích hiện tại (mã gốc)",
+  "S1f": "S1f như S1 nhưng chạy mã đã sửa (khử trùng theo lần gửi gần nhất, tín hiệu focusLost)",
   "S1d": "S1d như S1 nhưng bỏ khử trùng theo tab",
   "S2o": "S2o mã gốc + tín hiệu tiêu điểm/rảnh",
   "S2": "S2 bỏ khử trùng + tiêu điểm/rảnh (T=60 s)",
@@ -1311,6 +1311,725 @@
        "startP95S": 0,
        "stopMedianS": null,
        "stopMeanS": null
+      }
+     },
+     "pathSep": {
+      "pairs": 0,
+      "distinguishedPct": null,
+      "meanRecoveryPct": null
+     }
+    },
+    "away_5min": {
+     "url": {
+      "truthSeconds": 120,
+      "estSeconds": 420,
+      "overSeconds": 300,
+      "underSeconds": 0,
+      "absErrPct": 250,
+      "overPct": 250,
+      "underPct": 0,
+      "coveragePct": 100,
+      "misattributedSharePct": 71.43,
+      "timeline": {
+       "correctPct": 100,
+       "swapPct": 0,
+       "missedPct": 0,
+       "phantomPct": 250
+      },
+      "latency": {
+       "transitions": 2,
+       "startTransitions": 1,
+       "startDetectedPct": 100,
+       "stopTransitions": 1,
+       "stopDetectedPct": 0,
+       "startMedianS": 0,
+       "startMeanS": 0,
+       "startP95S": 0,
+       "stopMedianS": null,
+       "stopMeanS": null
+      }
+     },
+     "dom": {
+      "truthSeconds": 120,
+      "estSeconds": 420,
+      "overSeconds": 300,
+      "underSeconds": 0,
+      "absErrPct": 250,
+      "overPct": 250,
+      "underPct": 0,
+      "coveragePct": 100,
+      "misattributedSharePct": 71.43,
+      "timeline": {
+       "correctPct": 100,
+       "swapPct": 0,
+       "missedPct": 0,
+       "phantomPct": 250
+      },
+      "latency": {
+       "transitions": 2,
+       "startTransitions": 1,
+       "startDetectedPct": 100,
+       "stopTransitions": 1,
+       "stopDetectedPct": 0,
+       "startMedianS": 0,
+       "startMeanS": 0,
+       "startP95S": 0,
+       "stopMedianS": null,
+       "stopMeanS": null
+      }
+     },
+     "pathSep": {
+      "pairs": 0,
+      "distinguishedPct": null,
+      "meanRecoveryPct": null
+     }
+    },
+    "screen_lock": {
+     "url": {
+      "truthSeconds": 120,
+      "estSeconds": 360,
+      "overSeconds": 240,
+      "underSeconds": 0,
+      "absErrPct": 200,
+      "overPct": 200,
+      "underPct": 0,
+      "coveragePct": 100,
+      "misattributedSharePct": 66.67,
+      "timeline": {
+       "correctPct": 100,
+       "swapPct": 0,
+       "missedPct": 0,
+       "phantomPct": 200
+      },
+      "latency": {
+       "transitions": 2,
+       "startTransitions": 1,
+       "startDetectedPct": 100,
+       "stopTransitions": 1,
+       "stopDetectedPct": 0,
+       "startMedianS": 0,
+       "startMeanS": 0,
+       "startP95S": 0,
+       "stopMedianS": null,
+       "stopMeanS": null
+      }
+     },
+     "dom": {
+      "truthSeconds": 120,
+      "estSeconds": 360,
+      "overSeconds": 240,
+      "underSeconds": 0,
+      "absErrPct": 200,
+      "overPct": 200,
+      "underPct": 0,
+      "coveragePct": 100,
+      "misattributedSharePct": 66.67,
+      "timeline": {
+       "correctPct": 100,
+       "swapPct": 0,
+       "missedPct": 0,
+       "phantomPct": 200
+      },
+      "latency": {
+       "transitions": 2,
+       "startTransitions": 1,
+       "startDetectedPct": 100,
+       "stopTransitions": 1,
+       "stopDetectedPct": 0,
+       "startMedianS": 0,
+       "startMeanS": 0,
+       "startP95S": 0,
+       "stopMedianS": null,
+       "stopMeanS": null
+      }
+     },
+     "pathSep": {
+      "pairs": 0,
+      "distinguishedPct": null,
+      "meanRecoveryPct": null
+     }
+    },
+    "bg_music": {
+     "url": {
+      "truthSeconds": 330,
+      "estSeconds": 330,
+      "overSeconds": 0,
+      "underSeconds": 0,
+      "absErrPct": 0,
+      "overPct": 0,
+      "underPct": 0,
+      "coveragePct": 100,
+      "misattributedSharePct": 0,
+      "timeline": {
+       "correctPct": 100,
+       "swapPct": 0,
+       "missedPct": 0,
+       "phantomPct": 0
+      },
+      "latency": {
+       "transitions": 1,
+       "startTransitions": 1,
+       "startDetectedPct": 100,
+       "stopTransitions": 0,
+       "stopDetectedPct": null,
+       "startMedianS": 0,
+       "startMeanS": 0,
+       "startP95S": 0,
+       "stopMedianS": null,
+       "stopMeanS": null
+      }
+     },
+     "dom": {
+      "truthSeconds": 330,
+      "estSeconds": 330,
+      "overSeconds": 0,
+      "underSeconds": 0,
+      "absErrPct": 0,
+      "overPct": 0,
+      "underPct": 0,
+      "coveragePct": 100,
+      "misattributedSharePct": 0,
+      "timeline": {
+       "correctPct": 100,
+       "swapPct": 0,
+       "missedPct": 0,
+       "phantomPct": 0
+      },
+      "latency": {
+       "transitions": 1,
+       "startTransitions": 1,
+       "startDetectedPct": 100,
+       "stopTransitions": 0,
+       "stopDetectedPct": null,
+       "startMedianS": 0,
+       "startMeanS": 0,
+       "startP95S": 0,
+       "stopMedianS": null,
+       "stopMeanS": null
+      }
+     },
+     "pathSep": {
+      "pairs": 0,
+      "distinguishedPct": null,
+      "meanRecoveryPct": null
+     }
+    },
+    "incognito": {
+     "url": {
+      "truthSeconds": 180,
+      "estSeconds": 180,
+      "overSeconds": 120,
+      "underSeconds": 120,
+      "absErrPct": 133.33,
+      "overPct": 66.67,
+      "underPct": 66.67,
+      "coveragePct": 33.33,
+      "misattributedSharePct": 66.67,
+      "timeline": {
+       "correctPct": 33.33,
+       "swapPct": 66.67,
+       "missedPct": 0,
+       "phantomPct": 0
+      },
+      "latency": {
+       "transitions": 2,
+       "startTransitions": 2,
+       "startDetectedPct": 50,
+       "stopTransitions": 0,
+       "stopDetectedPct": null,
+       "startMedianS": 0,
+       "startMeanS": 0,
+       "startP95S": 0,
+       "stopMedianS": null,
+       "stopMeanS": null
+      }
+     },
+     "dom": {
+      "truthSeconds": 180,
+      "estSeconds": 180,
+      "overSeconds": 120,
+      "underSeconds": 120,
+      "absErrPct": 133.33,
+      "overPct": 66.67,
+      "underPct": 66.67,
+      "coveragePct": 33.33,
+      "misattributedSharePct": 66.67,
+      "timeline": {
+       "correctPct": 33.33,
+       "swapPct": 66.67,
+       "missedPct": 0,
+       "phantomPct": 0
+      },
+      "latency": {
+       "transitions": 2,
+       "startTransitions": 2,
+       "startDetectedPct": 50,
+       "stopTransitions": 0,
+       "stopDetectedPct": null,
+       "startMedianS": 0,
+       "startMeanS": 0,
+       "startP95S": 0,
+       "stopMedianS": null,
+       "stopMeanS": null
+      }
+     },
+     "pathSep": {
+      "pairs": 0,
+      "distinguishedPct": null,
+      "meanRecoveryPct": null
+     }
+    },
+    "passive_watch": {
+     "url": {
+      "truthSeconds": 600,
+      "estSeconds": 600,
+      "overSeconds": 0,
+      "underSeconds": 0,
+      "absErrPct": 0,
+      "overPct": 0,
+      "underPct": 0,
+      "coveragePct": 100,
+      "misattributedSharePct": 0,
+      "timeline": {
+       "correctPct": 100,
+       "swapPct": 0,
+       "missedPct": 0,
+       "phantomPct": 0
+      },
+      "latency": {
+       "transitions": 0,
+       "startTransitions": 0,
+       "startDetectedPct": null,
+       "stopTransitions": 0,
+       "stopDetectedPct": null,
+       "startMedianS": null,
+       "startMeanS": null,
+       "startP95S": null,
+       "stopMedianS": null,
+       "stopMeanS": null
+      }
+     },
+     "dom": {
+      "truthSeconds": 600,
+      "estSeconds": 600,
+      "overSeconds": 0,
+      "underSeconds": 0,
+      "absErrPct": 0,
+      "overPct": 0,
+      "underPct": 0,
+      "coveragePct": 100,
+      "misattributedSharePct": 0,
+      "timeline": {
+       "correctPct": 100,
+       "swapPct": 0,
+       "missedPct": 0,
+       "phantomPct": 0
+      },
+      "latency": {
+       "transitions": 0,
+       "startTransitions": 0,
+       "startDetectedPct": null,
+       "stopTransitions": 0,
+       "stopDetectedPct": null,
+       "startMedianS": null,
+       "startMeanS": null,
+       "startP95S": null,
+       "stopMedianS": null,
+       "stopMeanS": null
+      }
+     },
+     "pathSep": {
+      "pairs": 0,
+      "distinguishedPct": null,
+      "meanRecoveryPct": null
+     }
+    }
+   }
+  },
+  "S1f": {
+   "overall": {
+    "url": {
+     "truthSeconds": 2926,
+     "estSeconds": 3466,
+     "overSeconds": 660,
+     "underSeconds": 120,
+     "absErrPct": 26.66,
+     "overPct": 22.56,
+     "underPct": 4.1,
+     "coveragePct": 95.9,
+     "misattributedSharePct": 19.04,
+     "timeline": {
+      "correctPct": 95.9,
+      "swapPct": 4.1,
+      "missedPct": 0,
+      "phantomPct": 18.46
+     },
+     "latency": {
+      "transitions": 61,
+      "startTransitions": 57,
+      "startDetectedPct": 98.25,
+      "stopTransitions": 4,
+      "stopDetectedPct": 50,
+      "startMedianS": 0,
+      "startMeanS": 0,
+      "startP95S": 0,
+      "stopMedianS": 0,
+      "stopMeanS": 0
+     }
+    },
+    "dom": {
+     "truthSeconds": 2926,
+     "estSeconds": 3466,
+     "overSeconds": 660,
+     "underSeconds": 120,
+     "absErrPct": 26.66,
+     "overPct": 22.56,
+     "underPct": 4.1,
+     "coveragePct": 95.9,
+     "misattributedSharePct": 19.04,
+     "timeline": {
+      "correctPct": 95.9,
+      "swapPct": 4.1,
+      "missedPct": 0,
+      "phantomPct": 18.46
+     },
+     "latency": {
+      "transitions": 49,
+      "startTransitions": 45,
+      "startDetectedPct": 97.78,
+      "stopTransitions": 4,
+      "stopDetectedPct": 50,
+      "startMedianS": 0,
+      "startMeanS": 0,
+      "startP95S": 0,
+      "stopMedianS": 0,
+      "stopMeanS": 0
+     }
+    },
+    "pathSep": {
+     "pairs": 37,
+     "distinguishedPct": 100,
+     "meanRecoveryPct": 100
+    }
+   },
+   "scenarios": {
+    "rapid_switch": {
+     "url": {
+      "truthSeconds": 239,
+      "estSeconds": 239,
+      "overSeconds": 0,
+      "underSeconds": 0,
+      "absErrPct": 0,
+      "overPct": 0,
+      "underPct": 0,
+      "coveragePct": 100,
+      "misattributedSharePct": 0,
+      "timeline": {
+       "correctPct": 100,
+       "swapPct": 0,
+       "missedPct": 0,
+       "phantomPct": 0
+      },
+      "latency": {
+       "transitions": 30,
+       "startTransitions": 30,
+       "startDetectedPct": 100,
+       "stopTransitions": 0,
+       "stopDetectedPct": null,
+       "startMedianS": 0,
+       "startMeanS": 0,
+       "startP95S": 0,
+       "stopMedianS": null,
+       "stopMeanS": null
+      }
+     },
+     "dom": {
+      "truthSeconds": 239,
+      "estSeconds": 239,
+      "overSeconds": 0,
+      "underSeconds": 0,
+      "absErrPct": 0,
+      "overPct": 0,
+      "underPct": 0,
+      "coveragePct": 100,
+      "misattributedSharePct": 0,
+      "timeline": {
+       "correctPct": 100,
+       "swapPct": 0,
+       "missedPct": 0,
+       "phantomPct": 0
+      },
+      "latency": {
+       "transitions": 30,
+       "startTransitions": 30,
+       "startDetectedPct": 100,
+       "stopTransitions": 0,
+       "stopDetectedPct": null,
+       "startMedianS": 0,
+       "startMeanS": 0,
+       "startP95S": 0,
+       "stopMedianS": null,
+       "stopMeanS": null
+      }
+     },
+     "pathSep": {
+      "pairs": 0,
+      "distinguishedPct": null,
+      "meanRecoveryPct": null
+     }
+    },
+    "long_read": {
+     "url": {
+      "truthSeconds": 660,
+      "estSeconds": 660,
+      "overSeconds": 0,
+      "underSeconds": 0,
+      "absErrPct": 0,
+      "overPct": 0,
+      "underPct": 0,
+      "coveragePct": 100,
+      "misattributedSharePct": 0,
+      "timeline": {
+       "correctPct": 100,
+       "swapPct": 0,
+       "missedPct": 0,
+       "phantomPct": 0
+      },
+      "latency": {
+       "transitions": 1,
+       "startTransitions": 1,
+       "startDetectedPct": 100,
+       "stopTransitions": 0,
+       "stopDetectedPct": null,
+       "startMedianS": 0,
+       "startMeanS": 0,
+       "startP95S": 0,
+       "stopMedianS": null,
+       "stopMeanS": null
+      }
+     },
+     "dom": {
+      "truthSeconds": 660,
+      "estSeconds": 660,
+      "overSeconds": 0,
+      "underSeconds": 0,
+      "absErrPct": 0,
+      "overPct": 0,
+      "underPct": 0,
+      "coveragePct": 100,
+      "misattributedSharePct": 0,
+      "timeline": {
+       "correctPct": 100,
+       "swapPct": 0,
+       "missedPct": 0,
+       "phantomPct": 0
+      },
+      "latency": {
+       "transitions": 0,
+       "startTransitions": 0,
+       "startDetectedPct": null,
+       "stopTransitions": 0,
+       "stopDetectedPct": null,
+       "startMedianS": null,
+       "startMeanS": null,
+       "startP95S": null,
+       "stopMedianS": null,
+       "stopMeanS": null
+      }
+     },
+     "pathSep": {
+      "pairs": 1,
+      "distinguishedPct": 100,
+      "meanRecoveryPct": 100
+     }
+    },
+    "spa_nav": {
+     "url": {
+      "truthSeconds": 232,
+      "estSeconds": 232,
+      "overSeconds": 0,
+      "underSeconds": 0,
+      "absErrPct": 0,
+      "overPct": 0,
+      "underPct": 0,
+      "coveragePct": 100,
+      "misattributedSharePct": 0,
+      "timeline": {
+       "correctPct": 100,
+       "swapPct": 0,
+       "missedPct": 0,
+       "phantomPct": 0
+      },
+      "latency": {
+       "transitions": 11,
+       "startTransitions": 11,
+       "startDetectedPct": 100,
+       "stopTransitions": 0,
+       "stopDetectedPct": null,
+       "startMedianS": 0,
+       "startMeanS": 0,
+       "startP95S": 0,
+       "stopMedianS": null,
+       "stopMeanS": null
+      }
+     },
+     "dom": {
+      "truthSeconds": 232,
+      "estSeconds": 232,
+      "overSeconds": 0,
+      "underSeconds": 0,
+      "absErrPct": 0,
+      "overPct": 0,
+      "underPct": 0,
+      "coveragePct": 100,
+      "misattributedSharePct": 0,
+      "timeline": {
+       "correctPct": 100,
+       "swapPct": 0,
+       "missedPct": 0,
+       "phantomPct": 0
+      },
+      "latency": {
+       "transitions": 0,
+       "startTransitions": 0,
+       "startDetectedPct": null,
+       "stopTransitions": 0,
+       "stopDetectedPct": null,
+       "startMedianS": null,
+       "startMeanS": null,
+       "startP95S": null,
+       "stopMedianS": null,
+       "stopMeanS": null
+      }
+     },
+     "pathSep": {
+      "pairs": 36,
+      "distinguishedPct": 100,
+      "meanRecoveryPct": 100
+     }
+    },
+    "multi_window": {
+     "url": {
+      "truthSeconds": 255,
+      "estSeconds": 255,
+      "overSeconds": 0,
+      "underSeconds": 0,
+      "absErrPct": 0,
+      "overPct": 0,
+      "underPct": 0,
+      "coveragePct": 100,
+      "misattributedSharePct": 0,
+      "timeline": {
+       "correctPct": 100,
+       "swapPct": 0,
+       "missedPct": 0,
+       "phantomPct": 0
+      },
+      "latency": {
+       "transitions": 8,
+       "startTransitions": 8,
+       "startDetectedPct": 100,
+       "stopTransitions": 0,
+       "stopDetectedPct": null,
+       "startMedianS": 0,
+       "startMeanS": 0,
+       "startP95S": 0,
+       "stopMedianS": null,
+       "stopMeanS": null
+      }
+     },
+     "dom": {
+      "truthSeconds": 255,
+      "estSeconds": 255,
+      "overSeconds": 0,
+      "underSeconds": 0,
+      "absErrPct": 0,
+      "overPct": 0,
+      "underPct": 0,
+      "coveragePct": 100,
+      "misattributedSharePct": 0,
+      "timeline": {
+       "correctPct": 100,
+       "swapPct": 0,
+       "missedPct": 0,
+       "phantomPct": 0
+      },
+      "latency": {
+       "transitions": 8,
+       "startTransitions": 8,
+       "startDetectedPct": 100,
+       "stopTransitions": 0,
+       "stopDetectedPct": null,
+       "startMedianS": 0,
+       "startMeanS": 0,
+       "startP95S": 0,
+       "stopMedianS": null,
+       "stopMeanS": null
+      }
+     },
+     "pathSep": {
+      "pairs": 0,
+      "distinguishedPct": null,
+      "meanRecoveryPct": null
+     }
+    },
+    "app_switch": {
+     "url": {
+      "truthSeconds": 190,
+      "estSeconds": 190,
+      "overSeconds": 0,
+      "underSeconds": 0,
+      "absErrPct": 0,
+      "overPct": 0,
+      "underPct": 0,
+      "coveragePct": 100,
+      "misattributedSharePct": 0,
+      "timeline": {
+       "correctPct": 100,
+       "swapPct": 0,
+       "missedPct": 0,
+       "phantomPct": 0
+      },
+      "latency": {
+       "transitions": 4,
+       "startTransitions": 2,
+       "startDetectedPct": 100,
+       "stopTransitions": 2,
+       "stopDetectedPct": 100,
+       "startMedianS": 0,
+       "startMeanS": 0,
+       "startP95S": 0,
+       "stopMedianS": 0,
+       "stopMeanS": 0
+      }
+     },
+     "dom": {
+      "truthSeconds": 190,
+      "estSeconds": 190,
+      "overSeconds": 0,
+      "underSeconds": 0,
+      "absErrPct": 0,
+      "overPct": 0,
+      "underPct": 0,
+      "coveragePct": 100,
+      "misattributedSharePct": 0,
+      "timeline": {
+       "correctPct": 100,
+       "swapPct": 0,
+       "missedPct": 0,
+       "phantomPct": 0
+      },
+      "latency": {
+       "transitions": 4,
+       "startTransitions": 2,
+       "startDetectedPct": 100,
+       "stopTransitions": 2,
+       "stopDetectedPct": 100,
+       "startMedianS": 0,
+       "startMeanS": 0,
+       "startP95S": 0,
+       "stopMedianS": 0,
+       "stopMeanS": 0
       }
      },
      "pathSep": {
@@ -9590,6 +10309,16 @@
     "https://a.example/"
    ]
   },
+  "fixed": {
+   "postsAtLoad": 1,
+   "postsAfterFocusLost": 1,
+   "postsAfterRefocusSameTab": 1,
+   "abaSequencePosts": [
+    "https://a.example/",
+    "https://b.example/",
+    "https://a.example/"
+   ]
+  },
   "summary": {
    "serviceWorkerSourceMentionsIdle": false,
    "manifestPermissions": [
@@ -9601,6 +10330,13 @@
    "focusLostEmitsMessage": false,
    "focusLostEmitsMessageEvenWithoutDedupe": false,
    "returnToSameTabAfterOtherTabEmitsMessage": false,
+   "fixedFocusLostMessages": 1,
+   "fixedRefocusMessages": 1,
+   "fixedAbaSequencePosts": [
+    "https://a.example/",
+    "https://b.example/",
+    "https://a.example/"
+   ],
    "messageFields": [
     "type",
     "url",

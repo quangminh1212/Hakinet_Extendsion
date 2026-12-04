@@ -52,14 +52,14 @@ const pct = (x) => `\\num{${String(x).replace('.', ',')}}`;
 
 // ---------- E2: trước/sau vá ----------
 {
-  const b = R('service-worker-tests.json'), p = R('service-worker-patched.json');
+  const b = R('service-worker-v1.0.0.json'), p = R('service-worker-tests.json');
   const names = { U: 'U: bộ lọc URL', C: 'C: cổng native', A: 'A: tab \\code{active}', X: 'X: lược đồ ngoài danh sách đen', D: 'D: khử trùng theo tab', W: 'W: cửa sổ, khởi động', B: 'B: không gian tên trình duyệt', N: 'N: \\code{webNavigation}', E: 'E: đăng ký sự kiện' };
   const order = ['U', 'C', 'A', 'X', 'D', 'W', 'B', 'N', 'E'];
   const cnt = (res) => { const g = {}; for (const c of res.cases) { g[c.group] = g[c.group] || { n: 0, ok: 0 }; g[c.group].n++; if (c.pass) g[c.group].ok++; } return g; };
   const gb = cnt(b), gp = cnt(p);
-  let t = '\\begin{tabular}{@{}lrrr@{}}\n\\toprule\n\\textbf{Nhóm} & \\textbf{Số ca} & \\textbf{Bản gốc đạt} & \\textbf{Bản vá đạt}\\\\\n\\midrule\n';
-  for (const k of order) t += `${names[k]} & ${gb[k].n} & ${gb[k].ok} & ${gp[k].ok}\\\\\n`;
-  t += `\\midrule\n\\textbf{Tổng} & ${b.total} & ${b.passed} & ${p.passed}\\\\\n\\bottomrule\n\\end{tabular}\n`;
+  let t = '\\begin{tabular}{@{}lrrrr@{}}\n\\toprule\n\\textbf{Nhóm} & \\textbf{Số ca v1.0.0} & \\textbf{Đạt} & \\textbf{Số ca sau sửa} & \\textbf{Đạt}\\\\\n\\midrule\n';
+  for (const k of order) t += `${names[k]} & ${gb[k].n} & ${gb[k].ok} & ${gp[k].n} & ${gp[k].ok}\\\\\n`;
+  t += `\\midrule\n\\textbf{Tổng} & ${b.total} & ${b.passed} & ${p.total} & ${p.passed}\\\\\n\\bottomrule\n\\end{tabular}\n`;
   w('gen-5-patch-table.tex', t);
 }
 
@@ -118,7 +118,7 @@ const pct = (x) => `\\num{${String(x).replace('.', ',')}}`;
 
 // ---------- Ma trận kiểm thử: cột chồng ngang ----------
 {
-  const b = R('service-worker-tests.json'), nh = R('native-host-tests.json');
+  const b = R('service-worker-v1.0.0.json'), nh = R('native-host-v1.0.0.json');
   const sw = ['U', 'C', 'A', 'X', 'D', 'W', 'B', 'N', 'E'];
   const lab = { U: 'U bộ lọc URL', C: 'C cổng native', A: 'A tab \\code{active}', X: 'X lược đồ ngoài danh sách đen', D: 'D khử trùng', W: 'W cửa sổ, khởi động', B: 'B không gian tên', N: 'N \\code{webNavigation}', E: 'E đăng ký sự kiện' };
   const rows = sw.map(k => { const cs = b.cases.filter(c => c.group === k); return [lab[k], cs.filter(c => c.pass).length, cs.filter(c => !c.pass).length]; });

@@ -3,11 +3,11 @@
 
 \providecommand{\nhandothat}{\textit{[ĐO THẬT]}}
 \providecommand{\nhanmophong}{\textit{[MÔ PHỎNG]}}
-\providecommand{\nhanben3}{\textit{[NGUỒN BÊN THỨ BA]}}
+\providecommand{\nhanbenba}{\textit{[NGUỒN BÊN THỨ BA]}}
 
-Chương này trả lời câu hỏi mà bài toán ở \Muc{sec:2-bai-toan} đặt ra: muốn biết chính xác người dùng đang xem tab nào, ở URL nào và trong bao lâu thì cần những gì, và tiện ích hiện tại còn thiếu gì. Phần đầu dựng mô hình tính thời lượng xem (\Muc{sec:5-mo-hinh}), tiếp theo là các phép đo trên máy tác giả cho từng kênh quan sát thay thế (\Muc{sec:5-do-kenh}) và mô phỏng so sánh các chiến lược (\Muc{sec:5-mo-phong}). \Muc{sec:5-khoang-trong} chỉ ra khoảng trống của tiện ích, gồm khử trùng sự kiện và bản vá thử, còn \Muc{sec:5-phu} gom các đóng góp kỹ thuật phụ.
+Chương này trả lời câu hỏi mà bài toán ở \Muc{sec:2-bai-toan} đặt ra: muốn biết chính xác người dùng đang xem tab nào, ở URL nào và trong bao lâu thì cần những gì, và tiện ích hiện tại còn thiếu gì. Phần đầu dựng mô hình tính thời lượng xem (\Muc{sec:5-mo-hinh}), tiếp theo là các phép đo trên máy tác giả cho từng kênh quan sát thay thế (\Muc{sec:5-do-kenh}) và mô phỏng so sánh các chiến lược (\Muc{sec:5-mo-phong}). \Muc{sec:5-khoang-trong} chỉ ra khoảng trống của tiện ích, gồm khử trùng sự kiện, thực nghiệm loại bỏ khử trùng và bản sửa trong cây mã, còn \Muc{sec:5-phu} gom các đóng góp kỹ thuật phụ.
 
-Để không lẫn các loại số liệu, tác giả gắn ba nhãn. Nhãn \nhandothat{} chỉ số đo thật trên một máy (Windows 11 Pro bản 25H2, Chrome 149 và Edge 158), một lần dựng, không đại diện cho mọi phiên bản. Nhãn \nhanmophong{} chỉ số từ mô phỏng trên mô hình với tham số nêu rõ, không phải đo trên người dùng thật; tham số không có nguồn đo được ghi là giả định. Nhãn \nhanben3{} chỉ điều tài liệu của bên thứ ba nêu, kèm trích dẫn; tài liệu ghi ngày truy cập 04/12/2026.
+Để không lẫn các loại số liệu, tác giả gắn ba nhãn. Nhãn \nhandothat{} chỉ số đo thật trên một máy (Windows 11 Pro bản 25H2, Chrome 149 và Edge 158), một lần dựng, không đại diện cho mọi phiên bản. Nhãn \nhanmophong{} chỉ số từ mô phỏng trên mô hình với tham số nêu rõ, không phải đo trên người dùng thật; tham số không có nguồn đo được ghi là giả định. Nhãn \nhanbenba{} chỉ điều tài liệu của bên thứ ba nêu, kèm trích dẫn; tài liệu ghi ngày truy cập 04/12/2026.
 
 % =====================================================================
 \section{Mô hình tính thời lượng xem và chân lý}
@@ -36,7 +36,7 @@ Mười kịch bản (\Bang{tab:5-kich-ban}) do tác giả dựng, mỗi kịch 
 \code{screen_lock} & Khóa màn hình & 360 & 120 & khóa máy\\
 \code{bg_music} & Tab nền phát nhạc & 330 & 330 & nghe nhạc ở tab nền\\
 \code{incognito} & Ẩn danh & 180 & 180 & cửa sổ ẩn danh\\
-\code{passive\_watch} & Xem thụ động & 600 & 600 & xem video, không có đầu vào\\
+\code{passive_watch} & Xem thụ động & 600 & 600 & xem video, không có đầu vào\\
 \bottomrule
 \end{tabular}
 \end{bangbieu}
@@ -51,17 +51,17 @@ Tham số nêu theo nguồn. Ngưỡng rảnh mặc định 60~s theo tài liệ
 Mọi số trong mục này mang nhãn \nhandothat{}. Máy chủ HTTP cục bộ dùng cổng ngẫu nhiên phục vụ các trang thử có đường dẫn, chuỗi truy vấn và phần mảnh; trình duyệt được khởi chạy mới cho mỗi nhóm thử. UI Automation (UIA) được đọc bằng PowerShell~5.1 qua \code{UIAutomationClient}.
 
 \subsection{Đọc URL bằng UI Automation}
-Trong điều kiện kiểm soát này, UIA đọc được URL của tab đang xem ở cả hai trình duyệt, nên tác giả không kết luận rằng UIA ``không đọc được''. \Bang{tab:5-uia} tóm tắt. Phần tử thanh địa chỉ (\code{Edit}) cho kết quả sau khi Chrome bỏ scheme \code{https://} và \code{http://} (ví dụ \code{http://127.0.0.1:P/p/video/watch?v=1\&t=2\#frag} đọc thành \code{127.0.0.1:P/p/video/watch?v=1\&t=2\#frag}); Edge giữ scheme ở mẫu \code{https://example.com/}. Việc lược bớt này cùng hướng với hướng dẫn hiển thị URL của Chromium, vốn khuyên bớt phần hiển thị để người dùng đánh giá độ tin cậy; tài liệu đó không nói gì về việc ghi lại URL~\cite{ta-chromium-url-display}. Phần tử \code{Document} của trang trả URL đầy đủ, khớp \num{40}/\num{40} lượt ở Chrome và \num{40}/\num{40} ở Edge. Tổng cộng 56\,121 lần thăm dò liên tục không có lỗi nào.
+Trong điều kiện kiểm soát này, UIA đọc được URL của tab đang xem ở cả hai trình duyệt, nên tác giả không kết luận rằng UIA ``không đọc được''. \Bang{tab:5-uia} tóm tắt. Phần tử thanh địa chỉ (\code{Edit}) cho kết quả sau khi Chrome bỏ scheme \code{https://} và \code{http://} (ví dụ \code{http://127.0.0.1:P/p/video/watch?v=1&t=2#frag} đọc thành \code{127.0.0.1:P/p/video/watch?v=1&t=2#frag}); Edge giữ scheme ở mẫu \code{https://example.com/}. Việc lược bớt này cùng hướng với hướng dẫn hiển thị URL của Chromium, vốn khuyên bớt phần hiển thị để người dùng đánh giá độ tin cậy; tài liệu đó không nói gì về việc ghi lại URL~\cite{ta-chromium-url-display}. Phần tử \code{Document} của trang trả URL đầy đủ, khớp \num{40}/\num{40} lượt ở Chrome và \num{40}/\num{40} ở Edge. Ở Chrome, một lần chạy gồm 56\,121 lượt đọc liên tục không có lỗi nào; cộng ba lần đọc liên tục (hai ở Chrome, một ở Edge) là 120\,664 lượt, đều không lỗi.
 
-\begin{bangbieu}[Đọc URL bằng UIA ở Chrome và Edge]{Đọc URL bằng UI Automation. Nguồn: \code{results/observation-channels.json}, các khóa \code{e1\_e2\_chrome}, \code{e1doc\_chrome}, \code{e1doc\_edge}. \nhandothat{}, một máy}{tab:5-uia}
+\begin{bangbieu}[Đọc URL bằng UIA ở Chrome và Edge]{Đọc URL bằng UI Automation. Nguồn: \code{results/observation-channels.json}, các khóa \code{e1_e2_chrome}, \code{e1doc_chrome}, \code{e1doc_edge}. \nhandothat{}, một máy}{tab:5-uia}
 \small
 \begin{tabular}{@{}p{4.8cm}p{4.3cm}p{4.3cm}@{}}
 \toprule
 \textbf{Đại lượng} & \textbf{Chrome 149} & \textbf{Edge 158}\\
 \midrule
-Đọc thanh địa chỉ thành công & \num{60}/\num{60} (ẩn danh \num{15}/\num{15}) & ẩn danh \num{10}/\num{10}\\
+Đọc thanh địa chỉ thành công & \num{60}/\num{60} (ẩn danh \num{15}/\num{15}) & \num{40}/\num{40} (ẩn danh \num{10}/\num{10})\\
 Tìm phần tử rồi đọc, trung vị / p95 & \SI{24,8}{ms} / \SI{51,3}{ms} (n=30) & \SI{28}{ms} (phần tử \code{Document}, n=20)\\
-Đọc lại phần tử đã giữ, trung vị / p95 & \SI{0,41}{ms} / \SI{0,70}{ms} & --\\
+Đọc lại phần tử đã giữ, trung vị / p95 & \SI{0,41}{ms} / \SI{0,70}{ms} (n=30) & --\\
 Đọc liên tục, trung vị / p95 & \SI{0,90}{ms} / \SI{1,37}{ms} & \SI{0,76}{ms} / \SI{1,22}{ms}\\
 Phần tử \code{Document} khớp URL thật & \num{40}/\num{40} & \num{40}/\num{40}\\
 Cập nhật khi điều hướng đầy đủ (thanh), trung vị / p95 & \SI{31,6}{ms} / \SI{55,5}{ms} (25/25) & \SI{61,9}{ms} / \SI{78,4}{ms} (10/10)\\
@@ -75,14 +75,16 @@ Có ba điều khiến kênh này kém tin cậy hơn con số thành công gợ
 
 Trong lần chạy bổ sung đầu tiên ở Chrome, tác giả chọn nhầm phần tử \code{Document} và nhận lỗi ``Unsupported Pattern'' ở 5/5 lượt; tác giả sửa việc chọn sang phần tử \code{Document} có \code{AutomationId} là \code{RootWebArea} rồi đo lại, và các số ở \Bang{tab:5-uia} là của lần đo lại.
 
-Về độ bền, tài liệu Chrome cho biết từ Chrome 138 UIA gốc được bật mặc định thay lớp mô phỏng cũ, và chính sách khôi phục hành vi cũ chỉ hỗ trợ đến Chrome 146~\cite{ta-chrome-uia-update}; cây trợ năng của Chromium cũng được bật theo nhu cầu~\cite{ta-chromium-a11y-overview}. Tài liệu UIA lưu ý một số sự kiện có thể phát ra dù giao diện không đổi nên máy khách phải tự kiểm tra lại~\cite{ta-uia-events}. \nhanben3{} Các điều đó cùng số đo trên cho thấy UIA khả thi trong điều kiện thử nghiệm nhưng phụ thuộc phiên bản và định dạng hiển thị, không có sự kiện đổi tab, và lẫn chữ đang gõ. Với sản phẩm phải chạy ổn định lâu dài trên máy trẻ em, tác giả đánh giá đó là kênh khó duy trì, chứ không phải kênh không làm được.
+Về độ bền, tài liệu Chrome cho biết từ Chrome 138 UIA gốc được bật mặc định thay lớp mô phỏng cũ, và chính sách khôi phục hành vi cũ chỉ hỗ trợ đến Chrome 146~\cite{ta-chrome-uia-update}; cây trợ năng của Chromium cũng được bật theo nhu cầu~\cite{ta-chromium-a11y-overview}. Tài liệu UIA lưu ý một số sự kiện có thể phát ra dù giao diện không đổi nên máy khách phải tự kiểm tra lại~\cite{ta-uia-events}. \nhanbenba{} Các điều đó cùng số đo trên cho thấy UIA khả thi trong điều kiện thử nghiệm nhưng phụ thuộc phiên bản và định dạng hiển thị, không có sự kiện đổi tab, và lẫn chữ đang gõ. Với sản phẩm phải chạy ổn định lâu dài trên máy trẻ em, tác giả đánh giá đó là kênh khó duy trì, chứ không phải kênh không làm được.
+
+Lượt đo bổ sung trên Brave (nhân Chrome 158, hồ sơ tạm) cho kết quả cùng dạng. Với ba trạng thái URL (trang thử cục bộ có đường dẫn, chuỗi truy vấn và phần mảnh; \code{example.com/?q=1&r=2#frag}; \code{example.org}), thanh địa chỉ đọc được 20/20 lượt mỗi trạng thái ở cửa sổ thường và 10/10 ở cửa sổ riêng tư. Thanh địa chỉ bỏ scheme và bỏ cả dấu \code{/} cuối của URL gốc (\code{https://example.org/} đọc thành \code{example.org}), còn đường dẫn, chuỗi truy vấn và phần mảnh giữ nguyên; phần tử \code{Document} trả URL đầy đủ có scheme ở 5/5 lượt mỗi trạng thái. Tìm phần tử rồi đọc có trung vị \SI{25,9}{ms} đến \SI{43,7}{ms} ở cửa sổ thường (p95 lớn nhất \SI{508}{ms}, ở \code{example.com}) và \SI{25,5}{ms} đến \SI{29,1}{ms} ở cửa sổ riêng tư; đọc lại phần tử đã giữ có trung vị \SI{0,44}{ms} đến \SI{0,76}{ms}. Ở cửa sổ thường, hai trạng thái \code{example.com} và \code{example.org} được đọc khi cửa sổ Brave không ở tiền cảnh (0/20 lượt có tiền cảnh) mà vẫn thành công 20/20, nên đọc được URL chưa có nghĩa là người dùng đang xem cửa sổ đó. Tiện ích MV3 thử nạp được vào Brave bằng \code{--load-extension}. Nguồn: \code{results/extra-brave.json}. \nhandothat{}
 \subsection{Tiêu đề cửa sổ}
 Tiêu đề cửa sổ là kênh rẻ nhất, vì chỉ cần hàm \code{GetWindowText} cho cửa sổ tiền cảnh, nhưng với cửa sổ của tiến trình khác, tài liệu nêu hàm trả về chữ trên thanh tiêu đề (hoặc chuỗi rỗng nếu không có)~\cite{ta-win-getwindowtext}. Phép đo cho thấy tiêu đề là tiêu đề trang chứ không phải URL. Với hai trang \code{/t/one} và \code{/t/two} cùng tiêu đề, tiêu đề đổi 0/5 lần còn URL ở thanh địa chỉ phân biệt được 5/5. Hai tên miền \code{example.com} và \code{example.org} đều có tiêu đề ``Example Domain''. Trang SPA đổi URL bằng \code{pushState} mà không đổi \code{document.title} thì tiêu đề giữ nguyên 10/10 lượt. Hai trang cùng tên miền chỉ phân biệt được khi chính tác giả đặt tiêu đề khác nhau (``Bai viet A'' và ``Xem video B''), điều không có gì bảo đảm ngoài đời. Khi tiêu đề có đổi, độ trễ sau điều hướng đầy đủ là trung vị \SI{32,3}{ms} (p95 \SI{55,5}{ms}, 20/20); với \code{pushState} kèm đổi tiêu đề là trung vị \SI{202,9}{ms} (p95 \SI{203,1}{ms}, 5/5), trong khi thanh địa chỉ đã cập nhật sau \SI{10,2}{ms}. \nhandothat{}
 
 \subsection{Lịch sử trình duyệt}
-Tác giả sao chép tệp \code{History} của Chrome ra rồi đọc bảng \code{visits}, thăm dò mỗi 0,2~s trong 635 lượt, với ba lượt thử, mỗi lượt bốn trang (A, B, C và một lần \code{pushState}), tức 12 hàng. \Bang{tab:5-lich-su} tóm tắt. Mở trực tiếp tệp gốc ở chế độ chỉ đọc thất bại 545/635 lượt với lỗi \code{database is locked} (chỉ thấy dữ liệu sau khi trình duyệt thoát, 12--123~s sau), cùng hướng với mã nguồn Chromium, nơi lớp cơ sở dữ liệu mặc định khóa độc quyền~\cite{ta-chromium-sqldb} (mã nguồn không nhắc lỗi này; số lượt lỗi là số đo của tác giả); sao chép tệp hoặc mở kiểu \code{immutable} đọc được 635/635 lượt. Hàng mới hiện ra sau điều hướng trung vị \SI{10,13}{s} (nhỏ nhất \num{8,02}, lớn nhất \num{10,22}). Cột \code{visit\_duration}, mặc định 0 theo định nghĩa bảng~\cite{ta-chromium-visitdb}, trong phép đo mang giá trị 0 cho đến khi rời trang, rồi khác 0 sau trung vị \SI{6,6}{s} (từ \num{4,01} đến \num{10,2}). Giá trị này là thời gian từ lúc điều hướng đến lúc rời trang chứ không phải thời gian ở tiền cảnh: tab A có 10~s ở tiền cảnh rồi 5~s ở nền được ghi \num{15,03}~s. Cửa sổ ẩn danh cho 0 hàng. API \code{chrome.history} cũng không có trường thời lượng~\cite{ta-chrome-history-api}. \nhandothat{}
+Tác giả sao chép tệp \code{History} của Chrome ra rồi đọc bảng \code{visits}, thăm dò mỗi 0,2~s trong 635 lượt, với ba lượt thử, mỗi lượt bốn trang (A, B, C và một lần \code{pushState}), tức 12 hàng. \Bang{tab:5-lich-su} tóm tắt. Mở trực tiếp tệp gốc ở chế độ chỉ đọc thất bại 545/635 lượt với lỗi \code{database is locked} (chỉ thấy dữ liệu sau khi trình duyệt thoát, 12--123~s sau), cùng hướng với mã nguồn Chromium, nơi lớp cơ sở dữ liệu mặc định khóa độc quyền~\cite{ta-chromium-sqldb} (mã nguồn không nhắc lỗi này; số lượt lỗi là số đo của tác giả); sao chép tệp hoặc mở kiểu \code{immutable} đọc được 635/635 lượt. Hàng mới hiện ra sau điều hướng trung vị \SI{10,13}{s} (nhỏ nhất \num{8,02}, lớn nhất \num{10,22}). Cột \code{visit_duration}, mặc định 0 theo định nghĩa bảng~\cite{ta-chromium-visitdb}, trong phép đo mang giá trị 0 cho đến khi rời trang, rồi khác 0 sau trung vị \SI{6,6}{s} (từ \num{4,01} đến \num{10,2}). Giá trị này là thời gian từ lúc điều hướng đến lúc rời trang chứ không phải thời gian ở tiền cảnh: tab A có 10~s ở tiền cảnh rồi 5~s ở nền được ghi \num{15,03}~s. Cửa sổ ẩn danh cho 0 hàng. API \code{chrome.history} cũng không có trường thời lượng~\cite{ta-chrome-history-api}. \nhandothat{}
 
-\begin{bangbieu}[Đo kênh lịch sử trình duyệt]{Đo kênh lịch sử trình duyệt trên Chrome 149 (3 lượt, 12 hàng). Nguồn: \code{results/observation-channels.json}, khóa \code{e3\_chrome}. \nhandothat{}}{tab:5-lich-su}
+\begin{bangbieu}[Đo kênh lịch sử trình duyệt]{Đo kênh lịch sử trình duyệt trên Chrome 149 (3 lượt, 12 hàng). Nguồn: \code{results/observation-channels.json}, khóa \code{e3_chrome}. \nhandothat{}}{tab:5-lich-su}
 \small
 \begin{tabular}{@{}p{7cm}p{7.5cm}@{}}
 \toprule
@@ -91,7 +93,7 @@ Tác giả sao chép tệp \code{History} của Chrome ra rồi đọc bảng \c
 Đọc qua bản sao tệp / \code{immutable} & \num{635}/\num{635} thành công\\
 Mở chỉ đọc tệp gốc & 90 thành công, 545 lỗi \code{database is locked}\\
 Độ trễ hàng mới xuất hiện & trung vị \SI{10,13}{s}, \num{8,02} đến \num{10,22}\\
-Độ trễ \code{visit\_duration} khác 0 & trung vị \SI{6,6}{s}, \num{4,01} đến \num{10,2}\\
+Độ trễ \code{visit_duration} khác 0 & trung vị \SI{6,6}{s}, \num{4,01} đến \num{10,2}\\
 Tab A: tiền cảnh 10 s, nền 5 s & ghi \num{15,03} s\\
 Tab B: 17,02 s thực tế & ghi \num{17,02} s\\
 \code{pushState} (2,0 s và 4,0 s) & có hàng riêng 3/3; ghi \num{2,00} và \num{4,02} s\\
@@ -101,9 +103,11 @@ Tab B: 17,02 s thực tế & ghi \num{17,02} s\\
 \end{bangbieu}
 
 \subsection{DNS và bộ đệm}
-Với DNS, tác giả chụp bộ đệm DNS của hệ điều hành và đọc \code{PerformanceNavigationTiming} qua sáu bước (mở lần đầu, tải lại, tab mới, sau 65~s, tên miền thứ hai). Đối chứng dương: một lần tra \code{www.example.net} bằng \code{getaddrinfo} xuất hiện trong bộ đệm (TTL 300~s), nên cách chụp thấy được mục do hệ điều hành tra. Ở Chrome, không có mục \code{example.com} hay \code{example.org} nào trong cả sáu ảnh chụp. Thời gian tra DNS trong số đo điều hướng là cỡ \SI{0,02}{ms} lần đầu (kết nối HTTP/2), 0 khi tải lại, $-1$ khi mở tab mới do dùng lại kết nối, và cỡ \SI{7,3}{ms} sau 65~s, tức có tra mới. Ở Edge, \code{example.org} vắng trước rồi xuất hiện sau khi mở, và TTL của \code{example.com} tăng lại sau 65~s, tức có truy vấn mới qua bộ đệm hệ thống, nhưng bước thứ tư không thấy tra cứu qua thời gian DNS. Lần đo Edge bị nhiễu vì \code{example.com} đã có sẵn trong bộ đệm từ lượt chạy ngay trước, nên không quy được lần mở đầu cho Edge. Tệp \code{Local State} của cả hai trình duyệt không có khóa \code{dns\_over\_https}, nhưng tác giả chưa đọc được trang cài đặt bảo mật nên không kết luận DNS qua HTTPS đang bật hay tắt. \nhandothat{}
+Với DNS, tác giả chụp bộ đệm DNS của hệ điều hành và đọc \code{PerformanceNavigationTiming} qua sáu bước (mở lần đầu, tải lại, tab mới, sau 65~s, tên miền thứ hai). Đối chứng dương: một lần tra \code{www.example.net} bằng \code{getaddrinfo} xuất hiện trong bộ đệm (TTL 300~s), nên cách chụp thấy được mục do hệ điều hành tra. Ở Chrome, không có mục \code{example.com} hay \code{example.org} nào trong cả sáu ảnh chụp. Thời gian tra DNS trong số đo điều hướng là cỡ \SI{0,02}{ms} lần đầu (kết nối HTTP/2), 0 khi tải lại, $-1$ khi mở tab mới do dùng lại kết nối, và cỡ \SI{7,3}{ms} sau 65~s, tức có tra mới. Ở Edge, \code{example.org} vắng trước rồi xuất hiện sau khi mở, và TTL của \code{example.com} tăng lại sau 65~s, tức có truy vấn mới qua bộ đệm hệ thống, nhưng bước thứ tư không thấy tra cứu qua thời gian DNS. Lần đo Edge bị nhiễu vì \code{example.com} đã có sẵn trong bộ đệm từ lượt chạy ngay trước, nên không quy được lần mở đầu cho Edge. Tệp \code{Local State} của cả hai trình duyệt không có khóa \code{dns_over_https}, nhưng tác giả chưa đọc được trang cài đặt bảo mật nên không kết luận DNS qua HTTPS đang bật hay tắt. \nhandothat{}
 
-Kết quả cho thấy truy vấn DNS phụ thuộc bộ đệm và việc dùng lại kết nối, nên cùng một tên miền xem liên tục có thể không sinh truy vấn nào, và trình duyệt có thể có bộ phân giải riêng không đi qua bộ đệm hệ điều hành. Chuẩn DNS qua HTTPS mã hóa nội dung truy vấn, giảm khả năng giám sát thụ động trên đường truyền, dù RFC thừa nhận phân tích lưu lượng vẫn còn khả thi~\cite{tb-rfc8484}, và Chromium tự nâng cấp lên nhà cung cấp tương ứng khi có trong danh sách~\cite{tb-chromium-doh}. \nhanben3{} Kênh này chỉ có thể cho biết tên miền, không cho URL, tab hay thời lượng.
+Một lượt đo bổ sung hỏi trực tiếp: ép Secure DNS có làm tên miền biến khỏi bộ phân giải của hệ điều hành không? Chrome 149 chạy không giao diện, mỗi lượt một hồ sơ tạm, 10 lượt với cấu hình mặc định và 10 lượt với \code{dns_over_https.mode = secure} cùng mẫu máy chủ Cloudflare ghi vào \code{Local State}. Trước mỗi lượt, bộ đệm DNS của hệ điều hành được xóa; sau đó trình duyệt mở \code{example.com}, \code{example.org} và một tên miền con của \code{example.com} chỉ dùng cho lượt đó. Cấu hình DoH còn nguyên trong \code{Local State} sau khi thoát ở 10/10 lượt. Tên miền con riêng của lượt vẫn có trong bộ đệm DNS của hệ điều hành ở 9/10 lượt mặc định và 8/10 lượt ép DoH, và có trong vết ETW của \code{Microsoft-Windows-DNS-Client} ở 10/10 lượt của cả hai cấu hình; không lượt nào thấy \code{cloudflare-dns.com} trong bộ đệm hay trong vết ETW. Vậy trong cách dựng này, ghi cấu hình DoH vào \code{Local State} không che tên miền khỏi bộ phân giải của hệ điều hành; tác giả chưa xác định vì sao Chrome không dùng DoH, và chưa thử bật DoH qua giao diện cài đặt hay chính sách doanh nghiệp. Các hàng của \code{example.com} và \code{example.org} không quy được riêng cho Chrome vì chương trình khác trên máy cũng tra hai tên này, nên kết luận dựa trên tên miền con riêng. Xóa bộ đệm và ghi vết ETW không cần quyền quản trị; \code{pktmon} bị từ chối vì cần quyền quản trị nên không dùng. Nguồn: \code{results/extra-secure-dns.json}. \nhandothat{}
+
+Kết quả cho thấy truy vấn DNS phụ thuộc bộ đệm và việc dùng lại kết nối, nên cùng một tên miền xem liên tục có thể không sinh truy vấn nào, và trình duyệt có thể có bộ phân giải riêng không đi qua bộ đệm hệ điều hành. Chuẩn DNS qua HTTPS mã hóa nội dung truy vấn, giảm khả năng giám sát thụ động trên đường truyền, dù RFC thừa nhận phân tích lưu lượng vẫn còn khả thi~\cite{tb-rfc8484}, và Chromium tự nâng cấp lên nhà cung cấp tương ứng khi có trong danh sách~\cite{tb-chromium-doh}. \nhanbenba{} Kênh này chỉ có thể cho biết tên miền, không cho URL, tab hay thời lượng.
 
 \subsection{Nhận xét chung}
 Ba kênh cho ba kiểu hạn chế. UIA đọc được URL tab đang xem nhưng thiếu sự kiện và lẫn chữ gõ. Tiêu đề cửa sổ không phải URL và không đổi theo \code{pushState}. Lịch sử trễ cỡ 10~s, đo thời gian mở chứ không phải thời gian xem, và không thấy ẩn danh; DNS chỉ cho tên miền và phụ thuộc bộ đệm. Phép đo mới chỉ trả lời ``đọc được gì'', còn câu ``tính thời lượng sai bao nhiêu'' do mô phỏng ở mục sau trả lời.
@@ -121,7 +125,7 @@ Mục này dùng mô hình ở \Muc{sec:5-mo-hinh}; mọi số mang nhãn \nhanm
 \subsection{Tiện ích hiện tại và các biến thể của nó}
 S1, tức mã hiện có, sai \num{53,8}\% theo URL, gồm \num{41,3}\% thừa và \num{12,5}\% thiếu. Hai nguyên nhân đã được tách riêng trong harness: tiện ích không phát thông điệp nào khi mất tiêu điểm (số thông điệp sau khi mất tiêu điểm bằng 0, kể cả khi bỏ khử trùng) và không có tín hiệu rảnh hay khóa máy, vì manifest chỉ khai \code{tabs}, \code{webNavigation} và \code{nativeMessaging}. Hậu quả thấy rõ ở kịch bản người dùng rời đi: bỏ đi 5 phút sai \num{250}\%, khóa màn hình \num{200}\%, rời sang ứng dụng khác \num{157,9}\%, vì thời lượng của URL cuối cứ kéo dài đến thông điệp kế tiếp. Bỏ khử trùng (S1d) giảm sai số xuống \num{36,9}\% và đưa chuyển tab nhanh về 0\%, nhưng không giúp các kịch bản thiếu tín hiệu dừng.
 
-Thêm tín hiệu tiêu điểm và rảnh vào chuỗi gốc (S2o) cho \num{45,6}\%, vào chuỗi đã sửa (S2) cho \num{28,7}\%. Sai số còn lại của S2 tập trung ở xem thụ động: với ngưỡng rảnh 60~s, một video 600~s không có đầu vào bị cắt sau 60~s, sai \num{90}\%. S2x, không cắt khi tab đang phát tiếng, đạt \num{10,25}\%, thấp nhất trong các chiến lược, và xem thụ động về 0\%. Chiến lược này nhờ cờ \code{audible} mà mã hiện không gửi.
+Thêm tín hiệu tiêu điểm và rảnh vào chuỗi gốc (S2o) cho \num{45,6}\%, vào chuỗi đã bỏ khử trùng (S2) cho \num{28,7}\%. Sai số còn lại của S2 tập trung ở xem thụ động: với ngưỡng rảnh 60~s, một video 600~s không có đầu vào bị cắt sau 60~s, sai \num{90}\%. S2x, không cắt khi tab đang phát tiếng, đạt \num{10,25}\%, thấp nhất trong các chiến lược, và xem thụ động về 0\%. Chiến lược này nhờ cờ \code{audible} mà mã hiện không gửi.
 
 \Hinh{fig:5-ta-error} cho sai số tuyệt đối theo URL của từng chiến lược trên từng kịch bản, tách phần thừa và thiếu; \Hinh{fig:5-ta-heat} là cùng số liệu dạng bản đồ nhiệt.
 
@@ -149,7 +153,7 @@ S3 (thăm dò tiêu đề mỗi 5~s) sai \num{21,1}\% theo URL và \num{11,3}\% 
 \label{fig:5-ta-s3}
 \end{figure}
 
-S4 (chỉ DNS) sai \num{228,7}\% theo URL và \num{52,0}\% theo tên miền, không nhận ra lúc dừng xem và không tách được đường dẫn nào. Con số này phụ thuộc vào giả định: truy vấn chỉ phát sinh khi bộ đệm hết TTL (300~s), không có DNS qua HTTPS, không có nhiễu bên thứ ba; khi tăng nhiễu lên bốn truy vấn mỗi phút, sai số theo tên miền lên \num{214}\%, còn nếu toàn bộ truy vấn bị che thì sai đúng \num{100}\% vì không thấy gì. Vì S4 chỉ tính truy vấn tại điều hướng nên đây vẫn là cận trên về độ tốt. S5 (lịch sử, đọc tại thời điểm $T=60$~s) chỉ phủ \num{7,55}\% thời lượng, sai \num{92,5}\% do hàng chưa hiện và \code{visit_duration} còn 0; nếu giả sử đóng trình duyệt ngay lúc đọc (S5f) vẫn sai \num{83,0}\%, vì thời lượng tính cả lúc ở nền. S5 tách được \num{75,7}\% cặp đường dẫn nhờ mỗi \code{pushState} có hàng riêng, và không thấy ẩn danh.
+S4 (chỉ DNS) sai \num{228,7}\% theo URL và \num{52,0}\% theo tên miền, không nhận ra lúc dừng xem và không tách được đường dẫn nào. Con số này phụ thuộc vào giả định: truy vấn chỉ phát sinh khi bộ đệm hết TTL (300~s), không có DNS qua HTTPS, không có nhiễu bên thứ ba; khi tăng nhiễu lên bốn truy vấn mỗi phút, sai số theo tên miền lên \num{217}\%, còn nếu toàn bộ truy vấn bị che thì sai đúng \num{100}\% vì không thấy gì. Vì S4 chỉ tính truy vấn tại điều hướng nên đây vẫn là cận trên về độ tốt. S5 (lịch sử, đọc tại thời điểm $T=60$~s) chỉ phủ \num{7,55}\% thời lượng, sai \num{92,5}\% do hàng chưa hiện và \code{visit_duration} còn 0; nếu giả sử đóng trình duyệt ngay lúc đọc (S5f) vẫn sai \num{83,0}\%, vì thời lượng tính cả lúc ở nền. S5 tách được \num{75,7}\% cặp đường dẫn nhờ mỗi \code{pushState} có hàng riêng, và không thấy ẩn danh.
 
 \subsection{Độ nhạy theo ngưỡng rảnh}
 \begin{bangbieu}[Độ nhạy theo ngưỡng rảnh]{Sai số URL (\%) theo ngưỡng rảnh của \code{chrome.idle}. Nguồn: \code{results/time-accounting.json}, \code{sensitivity.idleThresholdS}. \nhanmophong{}}{tab:5-do-nhay}
@@ -182,10 +186,10 @@ Từ mô phỏng và việc đọc mã, tác giả rút ra sáu khoảng trống
 \toprule
 \textbf{Thiếu gì} & \textbf{Hệ quả trong mô phỏng} & \textbf{Hướng sửa}\\
 \midrule
-1. Không phát thông điệp khi mất tiêu điểm (\code{WINDOW_ID_NONE}) & bỏ đi 5 phút sai \num{250}\%, rời sang ứng dụng khác \num{157,9}\% & phát sự kiện dừng; tài liệu cảnh báo \code{WINDOW_ID_NONE} có thể được gửi ngay trước khi chuyển cửa sổ~\cite{ta-chrome-windows,br-mdn-onfocus}, nên tác giả đề xuất trì hoãn ngắn\\
+1. Không phát thông điệp khi mất tiêu điểm (\code{WINDOW_ID_NONE}) & bỏ đi 5 phút sai \num{250}\%, rời sang ứng dụng khác \num{157,9}\% & phát sự kiện dừng; tài liệu cảnh báo \code{WINDOW_ID_NONE} có thể được gửi ngay trước khi chuyển cửa sổ~\cite{ta-chrome-windows,br-mdn-onfocus}, nên tác giả đề xuất trì hoãn ngắn; đã gửi \code{focusLost} ngay, chưa trì hoãn (\Muc{sec:5-ban-va})\\
 2. Không dùng \code{chrome.idle} & khóa màn hình sai \num{200}\% & thêm quyền \code{idle}~\cite{ta-chrome-idle}\\
-3. Khử trùng theo mã tab: quay lại tab cũ không phát & S1 \num{53,8}\% so với S1d \num{36,9}\% & phát lại khi tab được kích hoạt\\
-4. Ghi nhớ URL trước khi \code{postMessage} thành công & ca SW-C05 và SW-C09 không đạt & ghi sau khi gửi (\Muc{sec:5-ban-va})\\
+3. Khử trùng theo mã tab: quay lại tab cũ không phát & S1 \num{53,8}\% so với S1d \num{36,9}\% & phát lại khi tab được kích hoạt (đã sửa trong cây mã, \Muc{sec:5-ban-va})\\
+4. Ghi nhớ URL trước khi \code{postMessage} thành công & ca SW-C05 và SW-C09 không đạt & ghi sau khi gửi (đã sửa trong cây mã, \Muc{sec:5-ban-va})\\
 5. Không gửi cờ \code{audible} & xem thụ động sai \num{90}\% (S2) so với \num{0}\% (S2x) & gửi cờ và xử lý PiP\\
 6. Ẩn danh: người dùng phải tự cho phép từng tiện ích, quản trị viên không cấp qua chính sách~\cite{ta-chrome-incognito-admin} & \num{133,3}\% (giả định tiện ích không được phép) & người dùng bật ``Allow in Incognito''; khóa \code{incognito} của manifest có chế độ \code{split} (tác giả chưa kiểm tra vai trò của nó ở đây)~\cite{ta-chrome-incognito-manifest}\\
 \bottomrule
@@ -202,7 +206,7 @@ Mọi đường đều qua \code{sendActiveTab} (\Muc{sec:4-lop}), giữ một \
 \end{equation}
 rồi $M[t]$ được đặt bằng $u$. Điều kiện $\mathrm{trackable}$ loại địa chỉ rỗng hoặc bắt đầu bằng một trong bảy tiền tố nội bộ (\code{chrome://}, \code{edge://}, \code{about:}, \code{file://}, \code{chrome-extension://}, \code{extension://}, \code{devtools://}). Tác giả khử theo cặp (tab, URL) chứ không theo cửa sổ thời gian vì cửa sổ cần tham số không biện minh được và bộ hẹn giờ không sống qua lần dịch vụ nền bị dừng. Hệ quả: một tab không có hai thông điệp liên tiếp cùng URL, hai tab cùng URL được khử độc lập, và khi dịch vụ nền bị dừng thì lần nạp sau có thể gửi lặp nhưng không mất thông điệp.
 
-Giá của quy tắc là điểm 3 ở \Bang{tab:5-khoang-trong}: với chuỗi kích hoạt tab 1 (\code{a.com}), tab 2 (\code{b.com}), rồi tab 1, chỉ có hai thông điệp, nên phía \hakinet có thể vẫn coi \code{b.com} là trang đang hoạt động. Điểm 4 do \code{sendActiveTab} ghi $M[t]$ trước khi lấy cổng native; nếu \code{postMessage} lỗi thì URL vẫn bị coi là đã báo và thông điệp sau cùng URL bị khử, nên SW-C05 và SW-C09 không đạt. Các nhóm khác đạt hết (bộ lọc URL 18/18, khử trùng 5/5, sự kiện tab 6/6, \code{webNavigation} 3/3).
+Giá của quy tắc là điểm 3 ở \Bang{tab:5-khoang-trong}: với chuỗi kích hoạt tab 1 (\code{a.com}), tab 2 (\code{b.com}), rồi tab 1, chỉ có hai thông điệp, nên phía \hakinet có thể vẫn coi \code{b.com} là trang đang hoạt động. Điểm 4 do \code{sendActiveTab} ghi $M[t]$ trước khi lấy cổng native; nếu \code{postMessage} lỗi thì URL vẫn bị coi là đã báo và thông điệp sau cùng URL bị khử, nên ở bản 1.0.0 SW-C05 và SW-C09 không đạt. Các nhóm khác đạt hết (bộ lọc URL 18/18, khử trùng 5/5, sự kiện tab 6/6, \code{webNavigation} 3/3).
 
 \subsection{Thực nghiệm loại bỏ thành phần khử trùng}
 \label{sec:5-ablation}
@@ -214,19 +218,48 @@ Giá của quy tắc là điểm 3 ở \Bang{tab:5-khoang-trong}: với chuỗi 
 
 \Bang{tab:5-ablation} cho thấy khử trùng loại từ \num{60} đến \num{96,7}\% thông điệp tùy kịch bản; cộng bốn kịch bản, 131 sự kiện cho 14 thông điệp ở bản gốc và 98 ở bản bỏ khử trùng (giảm khoảng \num{85,7}\%, con số chỉ có tính minh họa vì trọng số các kịch bản do tác giả chọn). Số URL khác nhau đến \agentsvc là như nhau, nên phần bị bỏ chỉ là thông điệp lặp. Đồng thời, trong S2 thì từ thông điệp thứ hai trở đi \agentsvc luôn giữ \code{a.example} làm trang gần nhất; suy ra từ chuỗi này, 19 trong 38 lần kích hoạt sau đó tab phía trước là \code{b.example} mà phía nhận không biết. Với bài toán thời lượng, đó là sai lệch thật của thiết kế, và mô phỏng xác nhận nó: S1d thấp hơn S1 (\Bang{tab:5-ta-summary}).
 
-\subsection{Thử bản vá cho SW-C05 và SW-C09}
+\subsection{Sửa mã nguồn theo kết quả mô phỏng}
 \label{sec:5-ban-va}
-Điểm 4 có cách sửa đơn giản: dời lệnh ghi $M[t]$ xuống sau \code{postMessage} (\Ma{lst:5-ban-va}). Bản vá nằm ngoài cây mã và chỉ là thử nghiệm của đồ án.
+Sau khi người hướng dẫn đồng ý, tác giả sửa \code{service_worker.js} và \code{native-host/Program.cs} trong cây mã \code{module/hakiextendsion} theo ba điểm 1, 3, 4 ở \Bang{tab:5-khoang-trong}; điểm 2 và 5 cần quyền hoặc tín hiệu mới nên chưa làm. Bản đã phát hành trên hai cửa hàng (1.0.0) được giữ nguyên ở \code{experiments/baseline/} để các số đo ở \Chuong{chap:design} và các mục trước vẫn tái lập được. Ba thay đổi (\Ma{lst:5-ban-va}) là: (a) \code{lastSentUrlByTab} được xóa rồi chỉ ghi URL vừa gửi, nên khử trùng chỉ so với lần gửi gần nhất và chuỗi A, B, A phát lại A; (b) URL chỉ được ghi sau khi \code{postMessage} thành công, nên lỗi kết nối hay lỗi gửi không còn làm mất thông điệp sau cùng URL; (c) khi \code{windows.onFocusChanged} báo \code{WINDOW_ID_NONE}, tiện ích xóa ghi nhớ và gửi thông điệp \code{type = "focusLost"} không có URL, rồi lần lấy lại tiêu điểm gửi lại tab đang xem. \nativehost{} nhận \code{focusLost} và trả \code{Ok = true} tại chỗ, không chuyển qua pipe, vì \agentsvc{} chỉ có mã yêu cầu \code{WEB} và mã nguồn của nó không nằm trong kho này. Không có quyền nào được thêm: manifest vẫn là \code{tabs}, \code{webNavigation}, \code{nativeMessaging}.
 
-\begin{lstlisting}[language=JavaScript,caption={Thay đổi thử nghiệm trong \code{sendActiveTab}: ghi nhớ URL sau khi gửi thành công},label=lst:5-ban-va]
+\begin{lstlisting}[language=JavaScript,caption={Phần thay đổi của \code{service_worker.js} so với bản 1.0.0 (rút gọn)},label=lst:5-ban-va]
+ function sendActiveTab(tab) {
+   // ... internal-URL filter and dedupe check, unchanged ...
 -  lastSentUrlByTab.set(tab.id, tab.url);
    const port = ensureNativePort();
-   // ... port.postMessage({ type, url, title, ... });
-+  lastSentUrlByTab.set(tab.id, tab.url);
-   } catch (error) { /* console.warn, as before */ }
+   // ... port.postMessage({ type: "activeTab", url, ... });
++  lastSentUrlByTab.clear();
++  lastSentUrlByTab.set(tab.id, tab.url);   // only after a successful post
+ }
++function sendFocusLost() {
++  lastSentUrlByTab.clear();
++  // ... port.postMessage({ type: "focusLost", browser, timestamp });
++}
+ async function sendFocusedTab(windowId) {
+-  if (windowId === WINDOW_ID_NONE) { return; }
++  if (windowId === WINDOW_ID_NONE) { sendFocusLost(); return; }
 \end{lstlisting}
 
-Chạy lại đúng 57 ca bằng cùng harness, bản gốc đạt 55 ca còn bản vá đạt 57 (\code{results/service-worker-patched.json}). Hai ca đổi trạng thái là SW-C05 (từ \code{posts=0, connect=1} thành \code{posts=1, connect=2}) và SW-C09 (từ \code{posts=0} thành \code{posts=1}); chuỗi kết quả của 55 ca còn lại giống hệt giữa hai bản. Hai ca đó do chính tác giả viết để lộ điểm yếu nên việc chúng chuyển sang đạt là điều kỳ vọng chứ không phải bằng chứng độc lập; bản vá chưa được chạy lại trên bốn kịch bản ở trên. Suy ra từ mã và chưa đo: khi \agentsvc vắng lâu, mỗi sự kiện sẽ gọi lại \code{connectNative}.
+Bộ kiểm thử được sửa theo: SW-W01 nay đòi đúng một thông điệp \code{focusLost}; thêm SW-D06 (A, B, A phát lại A), SW-W05 (mất tiêu điểm rồi quay lại thì gửi lại) và NH-29 (\code{focusLost} được ghi nhận mà không chuyển tiếp). Chạy lại trên mã đã sửa, dịch vụ nền đạt 59/59 ca (bản 1.0.0 đạt 55/57 ở bộ cũ; \Bang{tab:5-patch}) và \nativehost{} đạt 29/29 ca (\code{results/service-worker-tests.json}, \code{results/native-host-tests.json}). Các ca SW-C05, SW-C09, SW-D06 và SW-W05 do chính tác giả viết để lộ điểm yếu, nên việc chúng đạt là điều kỳ vọng chứ không phải bằng chứng độc lập; 54 ca còn lại có kết quả như cũ. Gói cửa hàng dựng lại từ cây mã nặng \num{19517} byte (SHA-256 bắt đầu bằng \code{A5CB8509}), vẫn ba tệp, so với \num{19306} byte của bản đã phát hành; gói này \emph{chưa} được đưa lên cửa hàng.
+
+\begin{bangbieu}[Kết quả bộ kiểm thử dịch vụ nền trước và sau khi sửa]{Kết quả bộ kiểm thử dịch vụ nền theo nhóm, bản 1.0.0 (bộ 57 ca) và mã đã sửa (bộ 59 ca). Nguồn: \code{results/service-worker-v1.0.0.json}, \code{results/service-worker-tests.json}. \nhandothat{} trên \code{chrome} giả}{tab:5-patch}
+\input{figures/gen-5-patch-table.tex}
+\end{bangbieu}
+
+Để biết bản sửa đổi được bao nhiêu sai số, mô phỏng được chạy lại với cùng thế giới và cùng thang chân lý, chỉ thay chuỗi \code{postMessage} bằng chuỗi do mã đã sửa phát ra (chiến lược S1f). Sai số tuyệt đối theo URL giảm từ \num{53,79}\% (S1) xuống \num{26,66}\% (S1f); S2 (bỏ khử trùng cộng tín hiệu tiêu điểm và rảnh) ở mức \num{28,71}\%. Nghĩa là trong mô hình này, riêng tín hiệu mất tiêu điểm và việc phát lại khi quay về tab đã giảm khoảng một nửa sai số mà không cần quyền mới, còn phần sai số còn lại chủ yếu do không có tín hiệu rảnh và xem thụ động. Đây là kết quả của mô hình với tham số nêu ở \Muc{sec:5-mo-phong}, chưa đo trên người dùng thật. Suy ra từ mã và chưa đo: khi \agentsvc{} vắng lâu, mỗi sự kiện sẽ gọi lại \code{connectNative}; \agentsvc{} cũng chưa dùng thông điệp \code{focusLost} nên với sản phẩm đang chạy thì lợi ích chỉ xuất hiện khi phía nhận được sửa.
+
+\subsection{Vòng đời dịch vụ nền đo trên Chrome 149}
+\label{sec:5-vong-doi}
+Để kiểm tra phần vòng đời nêu ở \Muc{sec:3-mv3}, tác giả nạp một tiện ích MV3 thử (không phải tiện ích của đồ án) vào Chrome 149 chạy không giao diện, mỗi cấu hình một hồ sơ tạm. Dịch vụ nền gửi tín hiệu về máy chủ cục bộ mỗi 5~s; sự có mặt của nó được hỏi mỗi 2~s trong 360~s mà không gắn công cụ gỡ lỗi vào dịch vụ nền. Mỗi cấu hình chạy một lần, nên đây là quan sát đơn lẻ chứ không phải phân phối. Các ca đã đo:
+\begin{itemize}
+  \item Không có cổng nào: 6 tín hiệu trong 30~s đầu rồi dịch vụ nền bị dừng và không chạy lại; \code{setInterval} không giữ được nó.
+  \item Cổng \code{runtime.connect} mở nhưng không có thông điệp, do dịch vụ nền mở hoặc do trang tiện ích mở: vẫn bị dừng sau khoảng 30~s, cổng đóng ở khoảng \SI{30,3}{s}.
+  \item Cổng có một thông điệp mỗi 20~s: sống suốt 360~s, một lần khởi động, 72 tín hiệu.
+  \item \code{chrome.alarms} chu kỳ 0,5 phút: bắn 11 lần, khoảng cách trung vị \num{30000}~ms (\num{29879} đến \num{30170}~ms), dịch vụ nền sống suốt.
+  \item \code{chrome.alarms} chu kỳ 1/60 phút ở tiện ích giải nén: bắn 355 lần trong 360~s, khoảng cách trung vị \num{1001}~ms, tức không bị nâng lên 30~s.
+  \item Chỉ một báo thức 1 phút, chạy 270~s: dịch vụ nền bị dừng khoảng 30~s sau mỗi lần bắn và được báo thức kế tiếp đánh thức (5 lần khởi động: lần nạp đầu và 4 lần do báo thức); biến toàn cục mất ở mỗi lần đánh thức.
+\end{itemize}
+Như vậy, giữ cổng mở thôi chưa đủ: cổng \code{runtime.connect} chỉ giữ dịch vụ nền khi có thông điệp qua lại. Tiện ích của đồ án dùng \code{connectNative}, còn ca này \emph{chưa đo} vì phải đăng ký \nativehost{} vào registry, việc bị loại khỏi phạm vi đo; đo trên Chrome có giao diện cũng chưa làm. Với bài toán tính thời lượng, kết quả xác nhận rằng mốc bắt đầu phiên xem không được giữ trong biến toàn cục: báo thức đánh thức lại được dịch vụ nền nhưng không giữ lại bộ nhớ. Nguồn: \code{results/extra-native-keepalive.json}. \nhandothat{}
 
 % =====================================================================
 \section{Các đóng góp kỹ thuật phụ}
@@ -237,7 +270,7 @@ Ba giải pháp dưới đây không quyết định độ chính xác thời l�
 \label{sec:5-cau-noi-ben-vung}
 Native Messaging là con đường duy nhất để tiện ích nói chuyện với chương trình cục bộ, qua luồng vào ra chuẩn với tiền tố độ dài 4 byte~\cite{chrome-native-messaging,bray-2017-rfc8259}; phía \hakinet nhận qua \term{ống có tên}{named pipe}~\cite{ms-win32-named-pipes}. \nativehost{} nằm giữa và phải chịu việc \agentsvc chưa chạy, bị khởi động lại hoặc không đáp. Lớp \code{ServiceBridge} mở pipe lười ở yêu cầu đầu tiên, theo mẫu khóa kiểm hai lần, chờ tối đa 3~s, và để thư viện \npw đặt \code{AutoReconnect = false} để tự quyết định nối lại ở yêu cầu kế tiếp. Mỗi yêu cầu mang mã tương quan sinh bằng \code{Guid}, được đăng ký vào từ điển \code{pending}; chờ phản hồi tối đa 5~s bằng \code{Task.WhenAny}, hết hạn thì gỡ mục nên phản hồi muộn không bị nhận nhầm cho yêu cầu sau. Khung có độ dài không dương hoặc trên 1~MiB làm vòng lặp dừng~\cite{chrome-native-messaging}; mọi thông điệp chẩn đoán đi qua \code{Console.Error}.
 
-Cả 28 ca kiểm thử \nativehost{} đều đạt, gồm: \agentsvc vắng thì trả lỗi sau 3~s (NH-26), xuất hiện lại thì nối lại ở yêu cầu kế tiếp (NH-27), ngắt giữa chừng thì yêu cầu lúc ngắt lỗi còn các yêu cầu sau phục hồi (NH-28), không đáp thì hết hạn sau 5~s (NH-25). Cái giá là xử lý tuần tự: vắng \agentsvc mất khoảng 3~s mỗi thông điệp, và phản hồi (gồm cờ \code{Blocked}) không được tiện ích đọc vì không có trình nhận \code{port.onMessage} (SW-C10), nên cầu nối là kênh báo cáo một chiều. Tài liệu Microsoft cho biết quyền mặc định của named pipe có thể cho người dùng khác đọc~\cite{ms-named-pipe-security}; quyền thực tế do \agentsvc đặt nên chưa được xác minh.
+Cả 28 ca kiểm thử \nativehost{} của bản 1.0.0 đều đạt (29/29 sau khi thêm NH-29 ở mã đã sửa), gồm: \agentsvc vắng thì trả lỗi sau 3~s (NH-26), xuất hiện lại thì nối lại ở yêu cầu kế tiếp (NH-27), ngắt giữa chừng thì yêu cầu lúc ngắt lỗi còn các yêu cầu sau phục hồi (NH-28), không đáp thì hết hạn sau 5~s (NH-25). Cái giá là xử lý tuần tự: vắng \agentsvc mất khoảng 3~s mỗi thông điệp, và phản hồi (gồm cờ \code{Blocked}) không được tiện ích đọc vì không có trình nhận \code{port.onMessage} (SW-C10), nên cầu nối là kênh báo cáo một chiều. Tài liệu Microsoft cho biết quyền mặc định của named pipe có thể cho người dùng khác đọc~\cite{ms-named-pipe-security}; quyền thực tế do \agentsvc đặt nên chưa được xác minh.
 
 \subsection{Riêng tư với tập quyền tối thiểu}
 \label{sec:5-rieng-tu-toi-thieu}

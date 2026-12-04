@@ -1,0 +1,10291 @@
+{
+ "meta": {
+  "chromeVersion": "149 (branded, headless=new, temp profile)",
+  "duration_s": 360,
+  "pids_started": [
+   19768,
+   30324,
+   30408,
+   25516,
+   29028,
+   28544,
+   11632
+  ],
+  "errors": [],
+  "run2_duration_s": 270
+ },
+ "instances": {
+  "A-noport": {
+   "config": {
+    "id": "A-noport",
+    "mode": "none",
+    "ping": true
+   },
+   "boots": {
+    "6kyiot": {
+     "boot_t_ms": 5105,
+     "last_event_t_ms": 35109,
+     "alive_span_s": 30,
+     "n_pings": 6,
+     "n_alarms": 0
+    }
+   },
+   "ping_gap_ms": {
+    "n": 5,
+    "min": 3946,
+    "median": 4999,
+    "mean": 4789,
+    "max": 5003
+   },
+   "max_ping_gap_ms": 5003,
+   "alarms": {},
+   "sw_target_first_absent_ms": 36371,
+   "sw_target_samples": 180,
+   "sw_target_present_samples": 18,
+   "page_events": [],
+   "raw_events": [
+    {
+     "inst": "A-noport",
+     "src": "sw",
+     "type": "boot",
+     "bootId": "6kyiot",
+     "seq": 0,
+     "t": 5105
+    },
+    {
+     "inst": "A-noport",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "6kyiot",
+     "seq": 1,
+     "t": 11164
+    },
+    {
+     "inst": "A-noport",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "6kyiot",
+     "seq": 2,
+     "t": 15110
+    },
+    {
+     "inst": "A-noport",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "6kyiot",
+     "seq": 3,
+     "t": 20110
+    },
+    {
+     "inst": "A-noport",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "6kyiot",
+     "seq": 4,
+     "t": 25109
+    },
+    {
+     "inst": "A-noport",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "6kyiot",
+     "seq": 5,
+     "t": 30112
+    },
+    {
+     "inst": "A-noport",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "6kyiot",
+     "seq": 6,
+     "t": 35109
+    }
+   ],
+   "sw_target_presence": [
+    [
+     313,
+     1
+    ],
+    [
+     2330,
+     1
+    ],
+    [
+     4333,
+     1
+    ],
+    [
+     6335,
+     1
+    ],
+    [
+     8340,
+     1
+    ],
+    [
+     10348,
+     1
+    ],
+    [
+     12348,
+     1
+    ],
+    [
+     14350,
+     1
+    ],
+    [
+     16352,
+     1
+    ],
+    [
+     18352,
+     1
+    ],
+    [
+     20353,
+     1
+    ],
+    [
+     22354,
+     1
+    ],
+    [
+     24355,
+     1
+    ],
+    [
+     26361,
+     1
+    ],
+    [
+     28365,
+     1
+    ],
+    [
+     30367,
+     1
+    ],
+    [
+     32369,
+     1
+    ],
+    [
+     34370,
+     1
+    ],
+    [
+     36371,
+     0
+    ],
+    [
+     38372,
+     0
+    ],
+    [
+     40376,
+     0
+    ],
+    [
+     42392,
+     0
+    ],
+    [
+     44415,
+     0
+    ],
+    [
+     46418,
+     0
+    ],
+    [
+     48420,
+     0
+    ],
+    [
+     50421,
+     0
+    ],
+    [
+     52423,
+     0
+    ],
+    [
+     54425,
+     0
+    ],
+    [
+     56425,
+     0
+    ],
+    [
+     58427,
+     0
+    ],
+    [
+     60427,
+     0
+    ],
+    [
+     62428,
+     0
+    ],
+    [
+     64429,
+     0
+    ],
+    [
+     66431,
+     0
+    ],
+    [
+     68432,
+     0
+    ],
+    [
+     70432,
+     0
+    ],
+    [
+     72432,
+     0
+    ],
+    [
+     74432,
+     0
+    ],
+    [
+     76433,
+     0
+    ],
+    [
+     78434,
+     0
+    ],
+    [
+     80436,
+     0
+    ],
+    [
+     82437,
+     0
+    ],
+    [
+     84439,
+     0
+    ],
+    [
+     86440,
+     0
+    ],
+    [
+     88443,
+     0
+    ],
+    [
+     90444,
+     0
+    ],
+    [
+     92446,
+     0
+    ],
+    [
+     94446,
+     0
+    ],
+    [
+     96449,
+     0
+    ],
+    [
+     98462,
+     0
+    ],
+    [
+     100466,
+     0
+    ],
+    [
+     102467,
+     0
+    ],
+    [
+     104468,
+     0
+    ],
+    [
+     106469,
+     0
+    ],
+    [
+     108469,
+     0
+    ],
+    [
+     110471,
+     0
+    ],
+    [
+     112472,
+     0
+    ],
+    [
+     114472,
+     0
+    ],
+    [
+     116474,
+     0
+    ],
+    [
+     118475,
+     0
+    ],
+    [
+     120477,
+     0
+    ],
+    [
+     122479,
+     0
+    ],
+    [
+     124479,
+     0
+    ],
+    [
+     126480,
+     0
+    ],
+    [
+     128497,
+     0
+    ],
+    [
+     130498,
+     0
+    ],
+    [
+     132499,
+     0
+    ],
+    [
+     134500,
+     0
+    ],
+    [
+     136500,
+     0
+    ],
+    [
+     138501,
+     0
+    ],
+    [
+     140501,
+     0
+    ],
+    [
+     142502,
+     0
+    ],
+    [
+     144502,
+     0
+    ],
+    [
+     146502,
+     0
+    ],
+    [
+     148505,
+     0
+    ],
+    [
+     150505,
+     0
+    ],
+    [
+     152505,
+     0
+    ],
+    [
+     154505,
+     0
+    ],
+    [
+     156505,
+     0
+    ],
+    [
+     158521,
+     0
+    ],
+    [
+     160521,
+     0
+    ],
+    [
+     162522,
+     0
+    ],
+    [
+     164524,
+     0
+    ],
+    [
+     166524,
+     0
+    ],
+    [
+     168525,
+     0
+    ],
+    [
+     170527,
+     0
+    ],
+    [
+     172530,
+     0
+    ],
+    [
+     174598,
+     0
+    ],
+    [
+     176615,
+     0
+    ],
+    [
+     178616,
+     0
+    ],
+    [
+     180623,
+     0
+    ],
+    [
+     182626,
+     0
+    ],
+    [
+     184629,
+     0
+    ],
+    [
+     186639,
+     0
+    ],
+    [
+     188684,
+     0
+    ],
+    [
+     190708,
+     0
+    ],
+    [
+     192714,
+     0
+    ],
+    [
+     194715,
+     0
+    ],
+    [
+     196716,
+     0
+    ],
+    [
+     198716,
+     0
+    ],
+    [
+     200719,
+     0
+    ],
+    [
+     202723,
+     0
+    ],
+    [
+     204733,
+     0
+    ],
+    [
+     206737,
+     0
+    ],
+    [
+     208738,
+     0
+    ],
+    [
+     210739,
+     0
+    ],
+    [
+     212742,
+     0
+    ],
+    [
+     214743,
+     0
+    ],
+    [
+     216746,
+     0
+    ],
+    [
+     218747,
+     0
+    ],
+    [
+     220747,
+     0
+    ],
+    [
+     222749,
+     0
+    ],
+    [
+     224750,
+     0
+    ],
+    [
+     226752,
+     0
+    ],
+    [
+     228752,
+     0
+    ],
+    [
+     230754,
+     0
+    ],
+    [
+     232755,
+     0
+    ],
+    [
+     234756,
+     0
+    ],
+    [
+     236758,
+     0
+    ],
+    [
+     238763,
+     0
+    ],
+    [
+     240763,
+     0
+    ],
+    [
+     242764,
+     0
+    ],
+    [
+     244764,
+     0
+    ],
+    [
+     246766,
+     0
+    ],
+    [
+     248766,
+     0
+    ],
+    [
+     250768,
+     0
+    ],
+    [
+     252768,
+     0
+    ],
+    [
+     254768,
+     0
+    ],
+    [
+     256843,
+     0
+    ],
+    [
+     258845,
+     0
+    ],
+    [
+     260849,
+     0
+    ],
+    [
+     262850,
+     0
+    ],
+    [
+     264852,
+     0
+    ],
+    [
+     266882,
+     0
+    ],
+    [
+     268884,
+     0
+    ],
+    [
+     270887,
+     0
+    ],
+    [
+     272888,
+     0
+    ],
+    [
+     274941,
+     0
+    ],
+    [
+     276945,
+     0
+    ],
+    [
+     278954,
+     0
+    ],
+    [
+     280957,
+     0
+    ],
+    [
+     282958,
+     0
+    ],
+    [
+     284958,
+     0
+    ],
+    [
+     286960,
+     0
+    ],
+    [
+     288965,
+     0
+    ],
+    [
+     290967,
+     0
+    ],
+    [
+     292967,
+     0
+    ],
+    [
+     294972,
+     0
+    ],
+    [
+     296974,
+     0
+    ],
+    [
+     298975,
+     0
+    ],
+    [
+     300976,
+     0
+    ],
+    [
+     302978,
+     0
+    ],
+    [
+     304982,
+     0
+    ],
+    [
+     307008,
+     0
+    ],
+    [
+     309012,
+     0
+    ],
+    [
+     311020,
+     0
+    ],
+    [
+     313027,
+     0
+    ],
+    [
+     315029,
+     0
+    ],
+    [
+     317060,
+     0
+    ],
+    [
+     319061,
+     0
+    ],
+    [
+     321070,
+     0
+    ],
+    [
+     323072,
+     0
+    ],
+    [
+     325076,
+     0
+    ],
+    [
+     327089,
+     0
+    ],
+    [
+     329093,
+     0
+    ],
+    [
+     331110,
+     0
+    ],
+    [
+     333113,
+     0
+    ],
+    [
+     335118,
+     0
+    ],
+    [
+     337118,
+     0
+    ],
+    [
+     339119,
+     0
+    ],
+    [
+     341125,
+     0
+    ],
+    [
+     343136,
+     0
+    ],
+    [
+     345138,
+     0
+    ],
+    [
+     347158,
+     0
+    ],
+    [
+     349164,
+     0
+    ],
+    [
+     351176,
+     0
+    ],
+    [
+     353180,
+     0
+    ],
+    [
+     355183,
+     0
+    ],
+    [
+     357229,
+     0
+    ],
+    [
+     359245,
+     0
+    ]
+   ]
+  },
+  "B1-sw-connect-idle": {
+   "config": {
+    "id": "B1-sw-connect-idle",
+    "mode": "sw-connect",
+    "ping": true,
+    "page": true
+   },
+   "boots": {
+    "kp7wpa": {
+     "boot_t_ms": 321,
+     "last_event_t_ms": 30324,
+     "alive_span_s": 30,
+     "n_pings": 6,
+     "n_alarms": 0
+    }
+   },
+   "ping_gap_ms": {
+    "n": 5,
+    "min": 4993,
+    "median": 5000,
+    "mean": 4998,
+    "max": 5002
+   },
+   "max_ping_gap_ms": 5002,
+   "alarms": {},
+   "sw_target_first_absent_ms": 30358,
+   "sw_target_samples": 180,
+   "sw_target_present_samples": 15,
+   "page_events": [
+    {
+     "type": "page_ready",
+     "t_ms": 204
+    },
+    {
+     "type": "page_onConnect",
+     "t_ms": 4324
+    },
+    {
+     "type": "page_port_disconnect",
+     "t_ms": 30329,
+     "lastError": null
+    }
+   ],
+   "raw_events": [
+    {
+     "inst": "B1-sw-connect-idle",
+     "src": "page",
+     "type": "page_ready",
+     "t": 204
+    },
+    {
+     "inst": "B1-sw-connect-idle",
+     "src": "sw",
+     "type": "boot",
+     "bootId": "kp7wpa",
+     "seq": 0,
+     "t": 321
+    },
+    {
+     "inst": "B1-sw-connect-idle",
+     "src": "page",
+     "type": "page_onConnect",
+     "name": "sw-to-page",
+     "t": 4324
+    },
+    {
+     "inst": "B1-sw-connect-idle",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "kp7wpa",
+     "seq": 1,
+     "t": 5333
+    },
+    {
+     "inst": "B1-sw-connect-idle",
+     "src": "sw",
+     "type": "port_open",
+     "bootId": "kp7wpa",
+     "seq": 2,
+     "t": 5427
+    },
+    {
+     "inst": "B1-sw-connect-idle",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "kp7wpa",
+     "seq": 3,
+     "t": 10326
+    },
+    {
+     "inst": "B1-sw-connect-idle",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "kp7wpa",
+     "seq": 4,
+     "t": 15322
+    },
+    {
+     "inst": "B1-sw-connect-idle",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "kp7wpa",
+     "seq": 5,
+     "t": 20322
+    },
+    {
+     "inst": "B1-sw-connect-idle",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "kp7wpa",
+     "seq": 6,
+     "t": 25322
+    },
+    {
+     "inst": "B1-sw-connect-idle",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "kp7wpa",
+     "seq": 7,
+     "t": 30324
+    },
+    {
+     "inst": "B1-sw-connect-idle",
+     "src": "page",
+     "type": "page_port_disconnect",
+     "lastError": null,
+     "t": 30329
+    }
+   ],
+   "sw_target_presence": [
+    [
+     303,
+     1
+    ],
+    [
+     2320,
+     1
+    ],
+    [
+     4324,
+     1
+    ],
+    [
+     6325,
+     1
+    ],
+    [
+     8331,
+     1
+    ],
+    [
+     10338,
+     1
+    ],
+    [
+     12339,
+     1
+    ],
+    [
+     14340,
+     1
+    ],
+    [
+     16342,
+     1
+    ],
+    [
+     18342,
+     1
+    ],
+    [
+     20343,
+     1
+    ],
+    [
+     22344,
+     1
+    ],
+    [
+     24345,
+     1
+    ],
+    [
+     26351,
+     1
+    ],
+    [
+     28355,
+     1
+    ],
+    [
+     30358,
+     0
+    ],
+    [
+     32359,
+     0
+    ],
+    [
+     34360,
+     0
+    ],
+    [
+     36361,
+     0
+    ],
+    [
+     38362,
+     0
+    ],
+    [
+     40366,
+     0
+    ],
+    [
+     42384,
+     0
+    ],
+    [
+     44405,
+     0
+    ],
+    [
+     46408,
+     0
+    ],
+    [
+     48410,
+     0
+    ],
+    [
+     50411,
+     0
+    ],
+    [
+     52413,
+     0
+    ],
+    [
+     54415,
+     0
+    ],
+    [
+     56416,
+     0
+    ],
+    [
+     58417,
+     0
+    ],
+    [
+     60417,
+     0
+    ],
+    [
+     62418,
+     0
+    ],
+    [
+     64419,
+     0
+    ],
+    [
+     66421,
+     0
+    ],
+    [
+     68422,
+     0
+    ],
+    [
+     70422,
+     0
+    ],
+    [
+     72422,
+     0
+    ],
+    [
+     74422,
+     0
+    ],
+    [
+     76424,
+     0
+    ],
+    [
+     78424,
+     0
+    ],
+    [
+     80426,
+     0
+    ],
+    [
+     82428,
+     0
+    ],
+    [
+     84429,
+     0
+    ],
+    [
+     86430,
+     0
+    ],
+    [
+     88433,
+     0
+    ],
+    [
+     90434,
+     0
+    ],
+    [
+     92436,
+     0
+    ],
+    [
+     94436,
+     0
+    ],
+    [
+     96439,
+     0
+    ],
+    [
+     98453,
+     0
+    ],
+    [
+     100456,
+     0
+    ],
+    [
+     102457,
+     0
+    ],
+    [
+     104458,
+     0
+    ],
+    [
+     106459,
+     0
+    ],
+    [
+     108459,
+     0
+    ],
+    [
+     110461,
+     0
+    ],
+    [
+     112462,
+     0
+    ],
+    [
+     114462,
+     0
+    ],
+    [
+     116465,
+     0
+    ],
+    [
+     118465,
+     0
+    ],
+    [
+     120468,
+     0
+    ],
+    [
+     122469,
+     0
+    ],
+    [
+     124469,
+     0
+    ],
+    [
+     126470,
+     0
+    ],
+    [
+     128487,
+     0
+    ],
+    [
+     130488,
+     0
+    ],
+    [
+     132489,
+     0
+    ],
+    [
+     134490,
+     0
+    ],
+    [
+     136490,
+     0
+    ],
+    [
+     138491,
+     0
+    ],
+    [
+     140491,
+     0
+    ],
+    [
+     142492,
+     0
+    ],
+    [
+     144492,
+     0
+    ],
+    [
+     146493,
+     0
+    ],
+    [
+     148495,
+     0
+    ],
+    [
+     150495,
+     0
+    ],
+    [
+     152495,
+     0
+    ],
+    [
+     154495,
+     0
+    ],
+    [
+     156495,
+     0
+    ],
+    [
+     158511,
+     0
+    ],
+    [
+     160511,
+     0
+    ],
+    [
+     162512,
+     0
+    ],
+    [
+     164514,
+     0
+    ],
+    [
+     166514,
+     0
+    ],
+    [
+     168515,
+     0
+    ],
+    [
+     170517,
+     0
+    ],
+    [
+     172520,
+     0
+    ],
+    [
+     174588,
+     0
+    ],
+    [
+     176605,
+     0
+    ],
+    [
+     178606,
+     0
+    ],
+    [
+     180613,
+     0
+    ],
+    [
+     182616,
+     0
+    ],
+    [
+     184619,
+     0
+    ],
+    [
+     186629,
+     0
+    ],
+    [
+     188673,
+     0
+    ],
+    [
+     190701,
+     0
+    ],
+    [
+     192704,
+     0
+    ],
+    [
+     194705,
+     0
+    ],
+    [
+     196706,
+     0
+    ],
+    [
+     198706,
+     0
+    ],
+    [
+     200709,
+     0
+    ],
+    [
+     202714,
+     0
+    ],
+    [
+     204723,
+     0
+    ],
+    [
+     206727,
+     0
+    ],
+    [
+     208728,
+     0
+    ],
+    [
+     210729,
+     0
+    ],
+    [
+     212732,
+     0
+    ],
+    [
+     214733,
+     0
+    ],
+    [
+     216736,
+     0
+    ],
+    [
+     218737,
+     0
+    ],
+    [
+     220738,
+     0
+    ],
+    [
+     222739,
+     0
+    ],
+    [
+     224740,
+     0
+    ],
+    [
+     226742,
+     0
+    ],
+    [
+     228742,
+     0
+    ],
+    [
+     230744,
+     0
+    ],
+    [
+     232745,
+     0
+    ],
+    [
+     234746,
+     0
+    ],
+    [
+     236749,
+     0
+    ],
+    [
+     238753,
+     0
+    ],
+    [
+     240753,
+     0
+    ],
+    [
+     242754,
+     0
+    ],
+    [
+     244754,
+     0
+    ],
+    [
+     246756,
+     0
+    ],
+    [
+     248757,
+     0
+    ],
+    [
+     250758,
+     0
+    ],
+    [
+     252758,
+     0
+    ],
+    [
+     254758,
+     0
+    ],
+    [
+     256834,
+     0
+    ],
+    [
+     258835,
+     0
+    ],
+    [
+     260840,
+     0
+    ],
+    [
+     262840,
+     0
+    ],
+    [
+     264842,
+     0
+    ],
+    [
+     266873,
+     0
+    ],
+    [
+     268875,
+     0
+    ],
+    [
+     270877,
+     0
+    ],
+    [
+     272878,
+     0
+    ],
+    [
+     274932,
+     0
+    ],
+    [
+     276935,
+     0
+    ],
+    [
+     278944,
+     0
+    ],
+    [
+     280947,
+     0
+    ],
+    [
+     282948,
+     0
+    ],
+    [
+     284948,
+     0
+    ],
+    [
+     286950,
+     0
+    ],
+    [
+     288955,
+     0
+    ],
+    [
+     290957,
+     0
+    ],
+    [
+     292957,
+     0
+    ],
+    [
+     294962,
+     0
+    ],
+    [
+     296965,
+     0
+    ],
+    [
+     298965,
+     0
+    ],
+    [
+     300966,
+     0
+    ],
+    [
+     302968,
+     0
+    ],
+    [
+     304973,
+     0
+    ],
+    [
+     306998,
+     0
+    ],
+    [
+     309002,
+     0
+    ],
+    [
+     311010,
+     0
+    ],
+    [
+     313017,
+     0
+    ],
+    [
+     315019,
+     0
+    ],
+    [
+     317050,
+     0
+    ],
+    [
+     319051,
+     0
+    ],
+    [
+     321060,
+     0
+    ],
+    [
+     323062,
+     0
+    ],
+    [
+     325066,
+     0
+    ],
+    [
+     327079,
+     0
+    ],
+    [
+     329083,
+     0
+    ],
+    [
+     331100,
+     0
+    ],
+    [
+     333103,
+     0
+    ],
+    [
+     335108,
+     0
+    ],
+    [
+     337108,
+     0
+    ],
+    [
+     339109,
+     0
+    ],
+    [
+     341115,
+     0
+    ],
+    [
+     343126,
+     0
+    ],
+    [
+     345128,
+     0
+    ],
+    [
+     347148,
+     0
+    ],
+    [
+     349162,
+     0
+    ],
+    [
+     351166,
+     0
+    ],
+    [
+     353170,
+     0
+    ],
+    [
+     355173,
+     0
+    ],
+    [
+     357219,
+     0
+    ],
+    [
+     359235,
+     0
+    ]
+   ]
+  },
+  "B2-page-connect-idle": {
+   "config": {
+    "id": "B2-page-connect-idle",
+    "mode": "page-connect",
+    "ping": true,
+    "page": true
+   },
+   "boots": {
+    "msuaxg": {
+     "boot_t_ms": 254,
+     "last_event_t_ms": 30258,
+     "alive_span_s": 30,
+     "n_pings": 6,
+     "n_alarms": 0
+    }
+   },
+   "ping_gap_ms": {
+    "n": 5,
+    "min": 4957,
+    "median": 5001,
+    "mean": 4998,
+    "max": 5029
+   },
+   "max_ping_gap_ms": 5029,
+   "alarms": {},
+   "sw_target_first_absent_ms": 30291,
+   "sw_target_samples": 180,
+   "sw_target_present_samples": 15,
+   "page_events": [
+    {
+     "type": "page_ready",
+     "t_ms": 205
+    },
+    {
+     "type": "page_connect_called",
+     "t_ms": 207
+    },
+    {
+     "type": "page_port_disconnect",
+     "t_ms": 30262,
+     "lastError": null
+    }
+   ],
+   "raw_events": [
+    {
+     "inst": "B2-page-connect-idle",
+     "src": "page",
+     "type": "page_ready",
+     "t": 205
+    },
+    {
+     "inst": "B2-page-connect-idle",
+     "src": "page",
+     "type": "page_connect_called",
+     "t": 207
+    },
+    {
+     "inst": "B2-page-connect-idle",
+     "src": "sw",
+     "type": "boot",
+     "bootId": "msuaxg",
+     "seq": 0,
+     "t": 254
+    },
+    {
+     "inst": "B2-page-connect-idle",
+     "src": "sw",
+     "type": "port_open_incoming",
+     "bootId": "msuaxg",
+     "seq": 1,
+     "name": "page-to-sw",
+     "t": 258
+    },
+    {
+     "inst": "B2-page-connect-idle",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "msuaxg",
+     "seq": 2,
+     "t": 5268
+    },
+    {
+     "inst": "B2-page-connect-idle",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "msuaxg",
+     "seq": 3,
+     "t": 10297
+    },
+    {
+     "inst": "B2-page-connect-idle",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "msuaxg",
+     "seq": 4,
+     "t": 15254
+    },
+    {
+     "inst": "B2-page-connect-idle",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "msuaxg",
+     "seq": 5,
+     "t": 20254
+    },
+    {
+     "inst": "B2-page-connect-idle",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "msuaxg",
+     "seq": 6,
+     "t": 25255
+    },
+    {
+     "inst": "B2-page-connect-idle",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "msuaxg",
+     "seq": 7,
+     "t": 30258
+    },
+    {
+     "inst": "B2-page-connect-idle",
+     "src": "page",
+     "type": "page_port_disconnect",
+     "lastError": null,
+     "t": 30262
+    }
+   ],
+   "sw_target_presence": [
+    [
+     237,
+     1
+    ],
+    [
+     2254,
+     1
+    ],
+    [
+     4258,
+     1
+    ],
+    [
+     6259,
+     1
+    ],
+    [
+     8266,
+     1
+    ],
+    [
+     10272,
+     1
+    ],
+    [
+     12272,
+     1
+    ],
+    [
+     14274,
+     1
+    ],
+    [
+     16275,
+     1
+    ],
+    [
+     18276,
+     1
+    ],
+    [
+     20277,
+     1
+    ],
+    [
+     22278,
+     1
+    ],
+    [
+     24278,
+     1
+    ],
+    [
+     26285,
+     1
+    ],
+    [
+     28288,
+     1
+    ],
+    [
+     30291,
+     0
+    ],
+    [
+     32293,
+     0
+    ],
+    [
+     34294,
+     0
+    ],
+    [
+     36295,
+     0
+    ],
+    [
+     38296,
+     0
+    ],
+    [
+     40300,
+     0
+    ],
+    [
+     42318,
+     0
+    ],
+    [
+     44340,
+     0
+    ],
+    [
+     46341,
+     0
+    ],
+    [
+     48343,
+     0
+    ],
+    [
+     50345,
+     0
+    ],
+    [
+     52347,
+     0
+    ],
+    [
+     54349,
+     0
+    ],
+    [
+     56349,
+     0
+    ],
+    [
+     58350,
+     0
+    ],
+    [
+     60351,
+     0
+    ],
+    [
+     62352,
+     0
+    ],
+    [
+     64353,
+     0
+    ],
+    [
+     66355,
+     0
+    ],
+    [
+     68355,
+     0
+    ],
+    [
+     70356,
+     0
+    ],
+    [
+     72356,
+     0
+    ],
+    [
+     74356,
+     0
+    ],
+    [
+     76357,
+     0
+    ],
+    [
+     78358,
+     0
+    ],
+    [
+     80360,
+     0
+    ],
+    [
+     82361,
+     0
+    ],
+    [
+     84362,
+     0
+    ],
+    [
+     86363,
+     0
+    ],
+    [
+     88366,
+     0
+    ],
+    [
+     90368,
+     0
+    ],
+    [
+     92370,
+     0
+    ],
+    [
+     94370,
+     0
+    ],
+    [
+     96372,
+     0
+    ],
+    [
+     98386,
+     0
+    ],
+    [
+     100389,
+     0
+    ],
+    [
+     102391,
+     0
+    ],
+    [
+     104392,
+     0
+    ],
+    [
+     106392,
+     0
+    ],
+    [
+     108393,
+     0
+    ],
+    [
+     110395,
+     0
+    ],
+    [
+     112396,
+     0
+    ],
+    [
+     114396,
+     0
+    ],
+    [
+     116399,
+     0
+    ],
+    [
+     118399,
+     0
+    ],
+    [
+     120401,
+     0
+    ],
+    [
+     122402,
+     0
+    ],
+    [
+     124403,
+     0
+    ],
+    [
+     126404,
+     0
+    ],
+    [
+     128421,
+     0
+    ],
+    [
+     130422,
+     0
+    ],
+    [
+     132423,
+     0
+    ],
+    [
+     134423,
+     0
+    ],
+    [
+     136424,
+     0
+    ],
+    [
+     138425,
+     0
+    ],
+    [
+     140425,
+     0
+    ],
+    [
+     142426,
+     0
+    ],
+    [
+     144426,
+     0
+    ],
+    [
+     146426,
+     0
+    ],
+    [
+     148429,
+     0
+    ],
+    [
+     150429,
+     0
+    ],
+    [
+     152429,
+     0
+    ],
+    [
+     154429,
+     0
+    ],
+    [
+     156429,
+     0
+    ],
+    [
+     158445,
+     0
+    ],
+    [
+     160445,
+     0
+    ],
+    [
+     162446,
+     0
+    ],
+    [
+     164448,
+     0
+    ],
+    [
+     166448,
+     0
+    ],
+    [
+     168449,
+     0
+    ],
+    [
+     170451,
+     0
+    ],
+    [
+     172453,
+     0
+    ],
+    [
+     174522,
+     0
+    ],
+    [
+     176539,
+     0
+    ],
+    [
+     178540,
+     0
+    ],
+    [
+     180547,
+     0
+    ],
+    [
+     182550,
+     0
+    ],
+    [
+     184553,
+     0
+    ],
+    [
+     186563,
+     0
+    ],
+    [
+     188607,
+     0
+    ],
+    [
+     190636,
+     0
+    ],
+    [
+     192638,
+     0
+    ],
+    [
+     194639,
+     0
+    ],
+    [
+     196640,
+     0
+    ],
+    [
+     198640,
+     0
+    ],
+    [
+     200643,
+     0
+    ],
+    [
+     202648,
+     0
+    ],
+    [
+     204657,
+     0
+    ],
+    [
+     206660,
+     0
+    ],
+    [
+     208661,
+     0
+    ],
+    [
+     210663,
+     0
+    ],
+    [
+     212666,
+     0
+    ],
+    [
+     214667,
+     0
+    ],
+    [
+     216670,
+     0
+    ],
+    [
+     218671,
+     0
+    ],
+    [
+     220671,
+     0
+    ],
+    [
+     222673,
+     0
+    ],
+    [
+     224674,
+     0
+    ],
+    [
+     226676,
+     0
+    ],
+    [
+     228676,
+     0
+    ],
+    [
+     230678,
+     0
+    ],
+    [
+     232679,
+     0
+    ],
+    [
+     234680,
+     0
+    ],
+    [
+     236683,
+     0
+    ],
+    [
+     238687,
+     0
+    ],
+    [
+     240687,
+     0
+    ],
+    [
+     242688,
+     0
+    ],
+    [
+     244688,
+     0
+    ],
+    [
+     246690,
+     0
+    ],
+    [
+     248690,
+     0
+    ],
+    [
+     250692,
+     0
+    ],
+    [
+     252692,
+     0
+    ],
+    [
+     254692,
+     0
+    ],
+    [
+     256767,
+     0
+    ],
+    [
+     258768,
+     0
+    ],
+    [
+     260774,
+     0
+    ],
+    [
+     262774,
+     0
+    ],
+    [
+     264775,
+     0
+    ],
+    [
+     266806,
+     0
+    ],
+    [
+     268809,
+     0
+    ],
+    [
+     270811,
+     0
+    ],
+    [
+     272812,
+     0
+    ],
+    [
+     274866,
+     0
+    ],
+    [
+     276869,
+     0
+    ],
+    [
+     278878,
+     0
+    ],
+    [
+     280881,
+     0
+    ],
+    [
+     282882,
+     0
+    ],
+    [
+     284882,
+     0
+    ],
+    [
+     286884,
+     0
+    ],
+    [
+     288889,
+     0
+    ],
+    [
+     290890,
+     0
+    ],
+    [
+     292891,
+     0
+    ],
+    [
+     294896,
+     0
+    ],
+    [
+     296898,
+     0
+    ],
+    [
+     298899,
+     0
+    ],
+    [
+     300900,
+     0
+    ],
+    [
+     302902,
+     0
+    ],
+    [
+     304906,
+     0
+    ],
+    [
+     306932,
+     0
+    ],
+    [
+     308936,
+     0
+    ],
+    [
+     310944,
+     0
+    ],
+    [
+     312951,
+     0
+    ],
+    [
+     314953,
+     0
+    ],
+    [
+     316984,
+     0
+    ],
+    [
+     318985,
+     0
+    ],
+    [
+     320995,
+     0
+    ],
+    [
+     322996,
+     0
+    ],
+    [
+     325000,
+     0
+    ],
+    [
+     327013,
+     0
+    ],
+    [
+     329017,
+     0
+    ],
+    [
+     331034,
+     0
+    ],
+    [
+     333037,
+     0
+    ],
+    [
+     335042,
+     0
+    ],
+    [
+     337042,
+     0
+    ],
+    [
+     339043,
+     0
+    ],
+    [
+     341049,
+     0
+    ],
+    [
+     343060,
+     0
+    ],
+    [
+     345061,
+     0
+    ],
+    [
+     347082,
+     0
+    ],
+    [
+     349096,
+     0
+    ],
+    [
+     351100,
+     0
+    ],
+    [
+     353104,
+     0
+    ],
+    [
+     355107,
+     0
+    ],
+    [
+     357153,
+     0
+    ],
+    [
+     359169,
+     0
+    ]
+   ]
+  },
+  "B3-page-connect-msg20s": {
+   "config": {
+    "id": "B3-page-connect-msg20s",
+    "mode": "page-connect-msg",
+    "ping": true,
+    "page": true
+   },
+   "boots": {
+    "il2wzm": {
+     "boot_t_ms": 204,
+     "last_event_t_ms": 360209,
+     "alive_span_s": 360,
+     "n_pings": 72,
+     "n_alarms": 0
+    }
+   },
+   "ping_gap_ms": {
+    "n": 71,
+    "min": 4980,
+    "median": 5000,
+    "mean": 5000,
+    "max": 5018
+   },
+   "max_ping_gap_ms": 5018,
+   "alarms": {},
+   "sw_target_first_absent_ms": null,
+   "sw_target_samples": 180,
+   "sw_target_present_samples": 180,
+   "page_events": [
+    {
+     "type": "page_ready",
+     "t_ms": 175
+    },
+    {
+     "type": "page_connect_called",
+     "t_ms": 180
+    }
+   ],
+   "raw_events": [
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "page",
+     "type": "page_ready",
+     "t": 175
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "page",
+     "type": "page_connect_called",
+     "t": 180
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "boot",
+     "bootId": "il2wzm",
+     "seq": 0,
+     "t": 204
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "port_open_incoming",
+     "bootId": "il2wzm",
+     "seq": 1,
+     "name": "page-to-sw",
+     "t": 207
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 2,
+     "t": 5215
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 3,
+     "t": 10209
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 4,
+     "t": 15205
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "page",
+     "type": "page_msg_sent",
+     "t": 20177
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "port_msg",
+     "bootId": "il2wzm",
+     "seq": 5,
+     "m": "hi",
+     "t": 20178
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 6,
+     "t": 20205
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 7,
+     "t": 25205
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 8,
+     "t": 30206
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 9,
+     "t": 35205
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "port_msg",
+     "bootId": "il2wzm",
+     "seq": 10,
+     "m": "hi",
+     "t": 40177
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "page",
+     "type": "page_msg_sent",
+     "t": 40179
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 11,
+     "t": 40205
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 12,
+     "t": 45205
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 13,
+     "t": 50205
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 14,
+     "t": 55205
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "page",
+     "type": "page_msg_sent",
+     "t": 60177
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "port_msg",
+     "bootId": "il2wzm",
+     "seq": 15,
+     "m": "hi",
+     "t": 60178
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 16,
+     "t": 60205
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 17,
+     "t": 65205
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 18,
+     "t": 70206
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 19,
+     "t": 75205
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "page",
+     "type": "page_msg_sent",
+     "t": 80177
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "port_msg",
+     "bootId": "il2wzm",
+     "seq": 20,
+     "m": "hi",
+     "t": 80178
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 21,
+     "t": 80204
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 22,
+     "t": 85205
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 23,
+     "t": 90206
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 24,
+     "t": 95206
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "port_msg",
+     "bootId": "il2wzm",
+     "seq": 25,
+     "m": "hi",
+     "t": 100178
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "page",
+     "type": "page_msg_sent",
+     "t": 100179
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 26,
+     "t": 100205
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 27,
+     "t": 105206
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 28,
+     "t": 110206
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 29,
+     "t": 115204
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "port_msg",
+     "bootId": "il2wzm",
+     "seq": 30,
+     "m": "hi",
+     "t": 120176
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "page",
+     "type": "page_msg_sent",
+     "t": 120178
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 31,
+     "t": 120204
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 32,
+     "t": 125205
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 33,
+     "t": 130205
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 34,
+     "t": 135206
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "port_msg",
+     "bootId": "il2wzm",
+     "seq": 35,
+     "m": "hi",
+     "t": 140178
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "page",
+     "type": "page_msg_sent",
+     "t": 140179
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 36,
+     "t": 140205
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 37,
+     "t": 145205
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 38,
+     "t": 150205
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 39,
+     "t": 155205
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "page",
+     "type": "page_msg_sent",
+     "t": 160176
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "port_msg",
+     "bootId": "il2wzm",
+     "seq": 40,
+     "m": "hi",
+     "t": 160178
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 41,
+     "t": 160206
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 42,
+     "t": 165204
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 43,
+     "t": 170205
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 44,
+     "t": 175205
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "port_msg",
+     "bootId": "il2wzm",
+     "seq": 45,
+     "m": "hi",
+     "t": 180177
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "page",
+     "type": "page_msg_sent",
+     "t": 180179
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 46,
+     "t": 180210
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 47,
+     "t": 185205
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 48,
+     "t": 190206
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 49,
+     "t": 195205
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "port_msg",
+     "bootId": "il2wzm",
+     "seq": 50,
+     "m": "hi",
+     "t": 200178
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "page",
+     "type": "page_msg_sent",
+     "t": 200179
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 51,
+     "t": 200205
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 52,
+     "t": 205205
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 53,
+     "t": 210206
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 54,
+     "t": 215204
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "page",
+     "type": "page_msg_sent",
+     "t": 220179
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "port_msg",
+     "bootId": "il2wzm",
+     "seq": 55,
+     "m": "hi",
+     "t": 220181
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 56,
+     "t": 220205
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 57,
+     "t": 225205
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 58,
+     "t": 230205
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 59,
+     "t": 235205
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "port_msg",
+     "bootId": "il2wzm",
+     "seq": 60,
+     "m": "hi",
+     "t": 240177
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "page",
+     "type": "page_msg_sent",
+     "t": 240178
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 61,
+     "t": 240206
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 62,
+     "t": 245205
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 63,
+     "t": 250206
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 64,
+     "t": 255207
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "page",
+     "type": "page_msg_sent",
+     "t": 260178
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "port_msg",
+     "bootId": "il2wzm",
+     "seq": 65,
+     "m": "hi",
+     "t": 260180
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 66,
+     "t": 260205
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 67,
+     "t": 265206
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 68,
+     "t": 270206
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 69,
+     "t": 275224
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "port_msg",
+     "bootId": "il2wzm",
+     "seq": 70,
+     "m": "hi",
+     "t": 280177
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "page",
+     "type": "page_msg_sent",
+     "t": 280178
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 71,
+     "t": 280204
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 72,
+     "t": 285206
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 73,
+     "t": 290206
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 74,
+     "t": 295209
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "port_msg",
+     "bootId": "il2wzm",
+     "seq": 75,
+     "m": "hi",
+     "t": 300177
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "page",
+     "type": "page_msg_sent",
+     "t": 300180
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 76,
+     "t": 300209
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 77,
+     "t": 305213
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 78,
+     "t": 310208
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 79,
+     "t": 315217
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "port_msg",
+     "bootId": "il2wzm",
+     "seq": 80,
+     "m": "hi",
+     "t": 320179
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "page",
+     "type": "page_msg_sent",
+     "t": 320181
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 81,
+     "t": 320206
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 82,
+     "t": 325209
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 83,
+     "t": 330218
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 84,
+     "t": 335206
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "port_msg",
+     "bootId": "il2wzm",
+     "seq": 85,
+     "m": "hi",
+     "t": 340177
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "page",
+     "type": "page_msg_sent",
+     "t": 340179
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 86,
+     "t": 340206
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 87,
+     "t": 345206
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 88,
+     "t": 350207
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 89,
+     "t": 355210
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "port_msg",
+     "bootId": "il2wzm",
+     "seq": 90,
+     "m": "hi",
+     "t": 360178
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "page",
+     "type": "page_msg_sent",
+     "t": 360180
+    },
+    {
+     "inst": "B3-page-connect-msg20s",
+     "src": "sw",
+     "type": "ping",
+     "bootId": "il2wzm",
+     "seq": 91,
+     "t": 360209
+    }
+   ],
+   "sw_target_presence": [
+    [
+     118,
+     1
+    ],
+    [
+     2136,
+     1
+    ],
+    [
+     4140,
+     1
+    ],
+    [
+     6141,
+     1
+    ],
+    [
+     8146,
+     1
+    ],
+    [
+     10153,
+     1
+    ],
+    [
+     12154,
+     1
+    ],
+    [
+     14156,
+     1
+    ],
+    [
+     16157,
+     1
+    ],
+    [
+     18157,
+     1
+    ],
+    [
+     20158,
+     1
+    ],
+    [
+     22159,
+     1
+    ],
+    [
+     24160,
+     1
+    ],
+    [
+     26167,
+     1
+    ],
+    [
+     28170,
+     1
+    ],
+    [
+     30173,
+     1
+    ],
+    [
+     32174,
+     1
+    ],
+    [
+     34175,
+     1
+    ],
+    [
+     36176,
+     1
+    ],
+    [
+     38177,
+     1
+    ],
+    [
+     40181,
+     1
+    ],
+    [
+     42197,
+     1
+    ],
+    [
+     44222,
+     1
+    ],
+    [
+     46223,
+     1
+    ],
+    [
+     48225,
+     1
+    ],
+    [
+     50226,
+     1
+    ],
+    [
+     52229,
+     1
+    ],
+    [
+     54230,
+     1
+    ],
+    [
+     56231,
+     1
+    ],
+    [
+     58232,
+     1
+    ],
+    [
+     60232,
+     1
+    ],
+    [
+     62233,
+     1
+    ],
+    [
+     64235,
+     1
+    ],
+    [
+     66236,
+     1
+    ],
+    [
+     68237,
+     1
+    ],
+    [
+     70237,
+     1
+    ],
+    [
+     72237,
+     1
+    ],
+    [
+     74238,
+     1
+    ],
+    [
+     76239,
+     1
+    ],
+    [
+     78240,
+     1
+    ],
+    [
+     80241,
+     1
+    ],
+    [
+     82243,
+     1
+    ],
+    [
+     84244,
+     1
+    ],
+    [
+     86245,
+     1
+    ],
+    [
+     88248,
+     1
+    ],
+    [
+     90249,
+     1
+    ],
+    [
+     92251,
+     1
+    ],
+    [
+     94252,
+     1
+    ],
+    [
+     96254,
+     1
+    ],
+    [
+     98268,
+     1
+    ],
+    [
+     100271,
+     1
+    ],
+    [
+     102272,
+     1
+    ],
+    [
+     104273,
+     1
+    ],
+    [
+     106274,
+     1
+    ],
+    [
+     108275,
+     1
+    ],
+    [
+     110277,
+     1
+    ],
+    [
+     112277,
+     1
+    ],
+    [
+     114277,
+     1
+    ],
+    [
+     116279,
+     1
+    ],
+    [
+     118281,
+     1
+    ],
+    [
+     120283,
+     1
+    ],
+    [
+     122284,
+     1
+    ],
+    [
+     124284,
+     1
+    ],
+    [
+     126286,
+     1
+    ],
+    [
+     128303,
+     1
+    ],
+    [
+     130304,
+     1
+    ],
+    [
+     132304,
+     1
+    ],
+    [
+     134305,
+     1
+    ],
+    [
+     136306,
+     1
+    ],
+    [
+     138307,
+     1
+    ],
+    [
+     140306,
+     1
+    ],
+    [
+     142307,
+     1
+    ],
+    [
+     144307,
+     1
+    ],
+    [
+     146308,
+     1
+    ],
+    [
+     148310,
+     1
+    ],
+    [
+     150310,
+     1
+    ],
+    [
+     152310,
+     1
+    ],
+    [
+     154310,
+     1
+    ],
+    [
+     156310,
+     1
+    ],
+    [
+     158326,
+     1
+    ],
+    [
+     160327,
+     1
+    ],
+    [
+     162328,
+     1
+    ],
+    [
+     164329,
+     1
+    ],
+    [
+     166330,
+     1
+    ],
+    [
+     168331,
+     1
+    ],
+    [
+     170333,
+     1
+    ],
+    [
+     172335,
+     1
+    ],
+    [
+     174403,
+     1
+    ],
+    [
+     176420,
+     1
+    ],
+    [
+     178421,
+     1
+    ],
+    [
+     180429,
+     1
+    ],
+    [
+     182432,
+     1
+    ],
+    [
+     184435,
+     1
+    ],
+    [
+     186445,
+     1
+    ],
+    [
+     188489,
+     1
+    ],
+    [
+     190518,
+     1
+    ],
+    [
+     192519,
+     1
+    ],
+    [
+     194520,
+     1
+    ],
+    [
+     196521,
+     1
+    ],
+    [
+     198522,
+     1
+    ],
+    [
+     200524,
+     1
+    ],
+    [
+     202530,
+     1
+    ],
+    [
+     204539,
+     1
+    ],
+    [
+     206542,
+     1
+    ],
+    [
+     208543,
+     1
+    ],
+    [
+     210545,
+     1
+    ],
+    [
+     212548,
+     1
+    ],
+    [
+     214549,
+     1
+    ],
+    [
+     216551,
+     1
+    ],
+    [
+     218552,
+     1
+    ],
+    [
+     220553,
+     1
+    ],
+    [
+     222555,
+     1
+    ],
+    [
+     224556,
+     1
+    ],
+    [
+     226557,
+     1
+    ],
+    [
+     228558,
+     1
+    ],
+    [
+     230559,
+     1
+    ],
+    [
+     232560,
+     1
+    ],
+    [
+     234561,
+     1
+    ],
+    [
+     236565,
+     1
+    ],
+    [
+     238568,
+     1
+    ],
+    [
+     240569,
+     1
+    ],
+    [
+     242569,
+     1
+    ],
+    [
+     244570,
+     1
+    ],
+    [
+     246571,
+     1
+    ],
+    [
+     248572,
+     1
+    ],
+    [
+     250573,
+     1
+    ],
+    [
+     252573,
+     1
+    ],
+    [
+     254573,
+     1
+    ],
+    [
+     256649,
+     1
+    ],
+    [
+     258650,
+     1
+    ],
+    [
+     260655,
+     1
+    ],
+    [
+     262656,
+     1
+    ],
+    [
+     264657,
+     1
+    ],
+    [
+     266688,
+     1
+    ],
+    [
+     268690,
+     1
+    ],
+    [
+     270692,
+     1
+    ],
+    [
+     272694,
+     1
+    ],
+    [
+     274748,
+     1
+    ],
+    [
+     276753,
+     1
+    ],
+    [
+     278760,
+     1
+    ],
+    [
+     280762,
+     1
+    ],
+    [
+     282763,
+     1
+    ],
+    [
+     284764,
+     1
+    ],
+    [
+     286765,
+     1
+    ],
+    [
+     288771,
+     1
+    ],
+    [
+     290772,
+     1
+    ],
+    [
+     292772,
+     1
+    ],
+    [
+     294778,
+     1
+    ],
+    [
+     296780,
+     1
+    ],
+    [
+     298780,
+     1
+    ],
+    [
+     300781,
+     1
+    ],
+    [
+     302784,
+     1
+    ],
+    [
+     304788,
+     1
+    ],
+    [
+     306813,
+     1
+    ],
+    [
+     308818,
+     1
+    ],
+    [
+     310826,
+     1
+    ],
+    [
+     312833,
+     1
+    ],
+    [
+     314834,
+     1
+    ],
+    [
+     316865,
+     1
+    ],
+    [
+     318867,
+     1
+    ],
+    [
+     320877,
+     1
+    ],
+    [
+     322878,
+     1
+    ],
+    [
+     324882,
+     1
+    ],
+    [
+     326896,
+     1
+    ],
+    [
+     328899,
+     1
+    ],
+    [
+     330918,
+     1
+    ],
+    [
+     332919,
+     1
+    ],
+    [
+     334923,
+     1
+    ],
+    [
+     336923,
+     1
+    ],
+    [
+     338924,
+     1
+    ],
+    [
+     340931,
+     1
+    ],
+    [
+     342941,
+     1
+    ],
+    [
+     344943,
+     1
+    ],
+    [
+     346963,
+     1
+    ],
+    [
+     348978,
+     1
+    ],
+    [
+     350982,
+     1
+    ],
+    [
+     352985,
+     1
+    ],
+    [
+     354988,
+     1
+    ],
+    [
+     357035,
+     1
+    ],
+    [
+     359051,
+     1
+    ]
+   ]
+  },
+  "C-alarms-30s-60s": {
+   "config": {
+    "id": "C-alarms-30s-60s",
+    "mode": "alarm",
+    "ping": false,
+    "alarms": [
+     {
+      "name": "a30",
+      "period": 0.5
+     },
+     {
+      "name": "a60",
+      "period": 1
+     }
+    ]
+   },
+   "boots": {
+    "jv186f": {
+     "boot_t_ms": 4787,
+     "last_event_t_ms": 334886,
+     "alive_span_s": 330.1,
+     "n_pings": 0,
+     "n_alarms": 16
+    }
+   },
+   "ping_gap_ms": null,
+   "max_ping_gap_ms": null,
+   "alarms": {
+    "a30": {
+     "firings": 11,
+     "intervals_ms": [
+      30000,
+      29999,
+      30001,
+      29998,
+      30002,
+      29999,
+      30000,
+      30170,
+      29879,
+      29952
+     ],
+     "stats": {
+      "n": 10,
+      "min": 29879,
+      "median": 30000,
+      "mean": 30000,
+      "max": 30170
+     }
+    },
+    "a60": {
+     "firings": 5,
+     "intervals_ms": [
+      59998,
+      59999,
+      60000,
+      60082
+     ],
+     "stats": {
+      "n": 4,
+      "min": 59998,
+      "median": 60000,
+      "mean": 60020,
+      "max": 60082
+     }
+    }
+   },
+   "sw_target_first_absent_ms": null,
+   "sw_target_samples": 180,
+   "sw_target_present_samples": 180,
+   "page_events": [],
+   "raw_events": [
+    {
+     "inst": "C-alarms-30s-60s",
+     "src": "sw",
+     "type": "boot",
+     "bootId": "jv186f",
+     "seq": 0,
+     "t": 4787
+    },
+    {
+     "inst": "C-alarms-30s-60s",
+     "src": "sw",
+     "type": "alarms_state",
+     "bootId": "jv186f",
+     "seq": 1,
+     "existing": [],
+     "t": 4899
+    },
+    {
+     "inst": "C-alarms-30s-60s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "jv186f",
+     "seq": 2,
+     "name": "a30",
+     "t": 34886
+    },
+    {
+     "inst": "C-alarms-30s-60s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "jv186f",
+     "seq": 3,
+     "name": "a30",
+     "t": 64886
+    },
+    {
+     "inst": "C-alarms-30s-60s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "jv186f",
+     "seq": 4,
+     "name": "a60",
+     "t": 65887
+    },
+    {
+     "inst": "C-alarms-30s-60s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "jv186f",
+     "seq": 5,
+     "name": "a30",
+     "t": 94885
+    },
+    {
+     "inst": "C-alarms-30s-60s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "jv186f",
+     "seq": 6,
+     "name": "a30",
+     "t": 124886
+    },
+    {
+     "inst": "C-alarms-30s-60s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "jv186f",
+     "seq": 7,
+     "name": "a60",
+     "t": 125885
+    },
+    {
+     "inst": "C-alarms-30s-60s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "jv186f",
+     "seq": 8,
+     "name": "a30",
+     "t": 154884
+    },
+    {
+     "inst": "C-alarms-30s-60s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "jv186f",
+     "seq": 9,
+     "name": "a30",
+     "t": 184886
+    },
+    {
+     "inst": "C-alarms-30s-60s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "jv186f",
+     "seq": 10,
+     "name": "a60",
+     "t": 185884
+    },
+    {
+     "inst": "C-alarms-30s-60s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "jv186f",
+     "seq": 11,
+     "name": "a30",
+     "t": 214885
+    },
+    {
+     "inst": "C-alarms-30s-60s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "jv186f",
+     "seq": 12,
+     "name": "a30",
+     "t": 244885
+    },
+    {
+     "inst": "C-alarms-30s-60s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "jv186f",
+     "seq": 13,
+     "name": "a60",
+     "t": 245884
+    },
+    {
+     "inst": "C-alarms-30s-60s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "jv186f",
+     "seq": 14,
+     "name": "a30",
+     "t": 275055
+    },
+    {
+     "inst": "C-alarms-30s-60s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "jv186f",
+     "seq": 15,
+     "name": "a30",
+     "t": 304934
+    },
+    {
+     "inst": "C-alarms-30s-60s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "jv186f",
+     "seq": 16,
+     "name": "a60",
+     "t": 305966
+    },
+    {
+     "inst": "C-alarms-30s-60s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "jv186f",
+     "seq": 17,
+     "name": "a30",
+     "t": 334886
+    }
+   ],
+   "sw_target_presence": [
+    [
+     62,
+     1
+    ],
+    [
+     2071,
+     1
+    ],
+    [
+     4073,
+     1
+    ],
+    [
+     6079,
+     1
+    ],
+    [
+     8081,
+     1
+    ],
+    [
+     10085,
+     1
+    ],
+    [
+     12090,
+     1
+    ],
+    [
+     14092,
+     1
+    ],
+    [
+     16093,
+     1
+    ],
+    [
+     18094,
+     1
+    ],
+    [
+     20094,
+     1
+    ],
+    [
+     22095,
+     1
+    ],
+    [
+     24096,
+     1
+    ],
+    [
+     26099,
+     1
+    ],
+    [
+     28106,
+     1
+    ],
+    [
+     30109,
+     1
+    ],
+    [
+     32110,
+     1
+    ],
+    [
+     34111,
+     1
+    ],
+    [
+     36113,
+     1
+    ],
+    [
+     38113,
+     1
+    ],
+    [
+     40115,
+     1
+    ],
+    [
+     42125,
+     1
+    ],
+    [
+     44140,
+     1
+    ],
+    [
+     46159,
+     1
+    ],
+    [
+     48161,
+     1
+    ],
+    [
+     50163,
+     1
+    ],
+    [
+     52165,
+     1
+    ],
+    [
+     54166,
+     1
+    ],
+    [
+     56167,
+     1
+    ],
+    [
+     58168,
+     1
+    ],
+    [
+     60168,
+     1
+    ],
+    [
+     62169,
+     1
+    ],
+    [
+     64170,
+     1
+    ],
+    [
+     66173,
+     1
+    ],
+    [
+     68173,
+     1
+    ],
+    [
+     70173,
+     1
+    ],
+    [
+     72173,
+     1
+    ],
+    [
+     74174,
+     1
+    ],
+    [
+     76175,
+     1
+    ],
+    [
+     78176,
+     1
+    ],
+    [
+     80177,
+     1
+    ],
+    [
+     82179,
+     1
+    ],
+    [
+     84180,
+     1
+    ],
+    [
+     86181,
+     1
+    ],
+    [
+     88184,
+     1
+    ],
+    [
+     90185,
+     1
+    ],
+    [
+     92187,
+     1
+    ],
+    [
+     94188,
+     1
+    ],
+    [
+     96190,
+     1
+    ],
+    [
+     98204,
+     1
+    ],
+    [
+     100207,
+     1
+    ],
+    [
+     102209,
+     1
+    ],
+    [
+     104209,
+     1
+    ],
+    [
+     106210,
+     1
+    ],
+    [
+     108211,
+     1
+    ],
+    [
+     110213,
+     1
+    ],
+    [
+     112213,
+     1
+    ],
+    [
+     114214,
+     1
+    ],
+    [
+     116215,
+     1
+    ],
+    [
+     118217,
+     1
+    ],
+    [
+     120219,
+     1
+    ],
+    [
+     122220,
+     1
+    ],
+    [
+     124221,
+     1
+    ],
+    [
+     126222,
+     1
+    ],
+    [
+     128232,
+     1
+    ],
+    [
+     130240,
+     1
+    ],
+    [
+     132241,
+     1
+    ],
+    [
+     134241,
+     1
+    ],
+    [
+     136242,
+     1
+    ],
+    [
+     138243,
+     1
+    ],
+    [
+     140243,
+     1
+    ],
+    [
+     142244,
+     1
+    ],
+    [
+     144243,
+     1
+    ],
+    [
+     146244,
+     1
+    ],
+    [
+     148246,
+     1
+    ],
+    [
+     150246,
+     1
+    ],
+    [
+     152246,
+     1
+    ],
+    [
+     154246,
+     1
+    ],
+    [
+     156247,
+     1
+    ],
+    [
+     158256,
+     1
+    ],
+    [
+     160263,
+     1
+    ],
+    [
+     162264,
+     1
+    ],
+    [
+     164265,
+     1
+    ],
+    [
+     166266,
+     1
+    ],
+    [
+     168267,
+     1
+    ],
+    [
+     170269,
+     1
+    ],
+    [
+     172271,
+     1
+    ],
+    [
+     174314,
+     1
+    ],
+    [
+     176353,
+     1
+    ],
+    [
+     178357,
+     1
+    ],
+    [
+     180367,
+     1
+    ],
+    [
+     182368,
+     1
+    ],
+    [
+     184378,
+     1
+    ],
+    [
+     186380,
+     1
+    ],
+    [
+     188421,
+     1
+    ],
+    [
+     190448,
+     1
+    ],
+    [
+     192455,
+     1
+    ],
+    [
+     194457,
+     1
+    ],
+    [
+     196457,
+     1
+    ],
+    [
+     198458,
+     1
+    ],
+    [
+     200460,
+     1
+    ],
+    [
+     202472,
+     1
+    ],
+    [
+     204475,
+     1
+    ],
+    [
+     206478,
+     1
+    ],
+    [
+     208479,
+     1
+    ],
+    [
+     210480,
+     1
+    ],
+    [
+     212484,
+     1
+    ],
+    [
+     214485,
+     1
+    ],
+    [
+     216487,
+     1
+    ],
+    [
+     218489,
+     1
+    ],
+    [
+     220489,
+     1
+    ],
+    [
+     222491,
+     1
+    ],
+    [
+     224492,
+     1
+    ],
+    [
+     226494,
+     1
+    ],
+    [
+     228494,
+     1
+    ],
+    [
+     230495,
+     1
+    ],
+    [
+     232496,
+     1
+    ],
+    [
+     234497,
+     1
+    ],
+    [
+     236500,
+     1
+    ],
+    [
+     238505,
+     1
+    ],
+    [
+     240505,
+     1
+    ],
+    [
+     242505,
+     1
+    ],
+    [
+     244506,
+     1
+    ],
+    [
+     246507,
+     1
+    ],
+    [
+     248508,
+     1
+    ],
+    [
+     250509,
+     1
+    ],
+    [
+     252510,
+     1
+    ],
+    [
+     254510,
+     1
+    ],
+    [
+     256585,
+     1
+    ],
+    [
+     258586,
+     1
+    ],
+    [
+     260590,
+     1
+    ],
+    [
+     262592,
+     1
+    ],
+    [
+     264593,
+     1
+    ],
+    [
+     266621,
+     1
+    ],
+    [
+     268626,
+     1
+    ],
+    [
+     270628,
+     1
+    ],
+    [
+     272630,
+     1
+    ],
+    [
+     274668,
+     1
+    ],
+    [
+     276687,
+     1
+    ],
+    [
+     278697,
+     1
+    ],
+    [
+     280698,
+     1
+    ],
+    [
+     282699,
+     1
+    ],
+    [
+     284700,
+     1
+    ],
+    [
+     286701,
+     1
+    ],
+    [
+     288707,
+     1
+    ],
+    [
+     290708,
+     1
+    ],
+    [
+     292708,
+     1
+    ],
+    [
+     294714,
+     1
+    ],
+    [
+     296716,
+     1
+    ],
+    [
+     298717,
+     1
+    ],
+    [
+     300717,
+     1
+    ],
+    [
+     302720,
+     1
+    ],
+    [
+     304724,
+     1
+    ],
+    [
+     306740,
+     1
+    ],
+    [
+     308754,
+     1
+    ],
+    [
+     310764,
+     1
+    ],
+    [
+     312767,
+     1
+    ],
+    [
+     314771,
+     1
+    ],
+    [
+     316798,
+     1
+    ],
+    [
+     318804,
+     1
+    ],
+    [
+     320811,
+     1
+    ],
+    [
+     322814,
+     1
+    ],
+    [
+     324817,
+     1
+    ],
+    [
+     326830,
+     1
+    ],
+    [
+     328840,
+     1
+    ],
+    [
+     330855,
+     1
+    ],
+    [
+     332855,
+     1
+    ],
+    [
+     334856,
+     1
+    ],
+    [
+     336859,
+     1
+    ],
+    [
+     338860,
+     1
+    ],
+    [
+     340876,
+     1
+    ],
+    [
+     342877,
+     1
+    ],
+    [
+     344879,
+     1
+    ],
+    [
+     346885,
+     1
+    ],
+    [
+     348900,
+     1
+    ],
+    [
+     350920,
+     1
+    ],
+    [
+     352922,
+     1
+    ],
+    [
+     354924,
+     1
+    ],
+    [
+     356934,
+     1
+    ],
+    [
+     358982,
+     1
+    ]
+   ]
+  },
+  "D-alarm-1s": {
+   "config": {
+    "id": "D-alarm-1s",
+    "mode": "alarm",
+    "ping": false,
+    "alarms": [
+     {
+      "name": "a1s",
+      "period": 0.016666666666666666
+     }
+    ]
+   },
+   "boots": {
+    "y2z9ri": {
+     "boot_t_ms": 4756,
+     "last_event_t_ms": 360239,
+     "alive_span_s": 355.5,
+     "n_pings": 0,
+     "n_alarms": 355
+    }
+   },
+   "ping_gap_ms": null,
+   "max_ping_gap_ms": null,
+   "alarms": {
+    "a1s": {
+     "firings": 355,
+     "intervals_ms": [
+      977,
+      1000,
+      1001,
+      1761,
+      268,
+      1016,
+      958,
+      1000,
+      1002,
+      1000,
+      1001,
+      1001,
+      999,
+      1001,
+      1051,
+      951,
+      1001,
+      1000,
+      1002,
+      1004,
+      998,
+      1001,
+      1002,
+      1000,
+      1000,
+      1029,
+      974,
+      1001,
+      1000,
+      1001,
+      1015,
+      990,
+      1002,
+      1002,
+      1001,
+      1000,
+      1002,
+      1057,
+      945,
+      1000,
+      1006,
+      996,
+      1000,
+      1001,
+      1002,
+      1001,
+      1000,
+      1001,
+      1001,
+      1000,
+      1001,
+      1001,
+      1006,
+      997,
+      1001,
+      1001,
+      1001,
+      1001,
+      1000,
+      1002,
+      1001,
+      1000,
+      1001,
+      1001,
+      1001,
+      1002,
+      1000,
+      1001,
+      1000,
+      1002,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1000,
+      1001,
+      1001,
+      1000,
+      1001,
+      1001,
+      1003,
+      1000,
+      1000,
+      1002,
+      1002,
+      1000,
+      1000,
+      1004,
+      999,
+      1001,
+      1000,
+      1001,
+      1001,
+      1002,
+      1000,
+      1002,
+      1002,
+      1001,
+      1001,
+      1000,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1000,
+      1001,
+      1001,
+      1001,
+      1002,
+      1001,
+      1001,
+      1000,
+      1002,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1000,
+      1001,
+      1001,
+      1000,
+      1001,
+      1002,
+      1002,
+      999,
+      1001,
+      1002,
+      1000,
+      1001,
+      1002,
+      1052,
+      956,
+      1000,
+      1000,
+      1001,
+      1001,
+      1002,
+      1001,
+      1002,
+      1001,
+      1002,
+      1002,
+      1001,
+      1000,
+      1001,
+      1440,
+      569,
+      1129,
+      873,
+      1001,
+      1001,
+      1000,
+      1001,
+      1001,
+      1003,
+      999,
+      1001,
+      1002,
+      1000,
+      1001,
+      1001,
+      1001,
+      1400,
+      602,
+      1002,
+      1008,
+      993,
+      1466,
+      950,
+      616,
+      984,
+      1003,
+      999,
+      1001,
+      1000,
+      1001,
+      1001,
+      1001,
+      1000,
+      1001,
+      1001,
+      1001,
+      1001,
+      1000,
+      1001,
+      1001,
+      1000,
+      1001,
+      1001,
+      1127,
+      1139,
+      769,
+      969,
+      999,
+      1001,
+      1001,
+      1003,
+      1000,
+      1002,
+      1001,
+      1001,
+      1007,
+      995,
+      1001,
+      1002,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1000,
+      1001,
+      1001,
+      1002,
+      1000,
+      1000,
+      1001,
+      1001,
+      1001,
+      1001,
+      1000,
+      1001,
+      1004,
+      1001,
+      998,
+      1001,
+      1002,
+      1000,
+      1000,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1001,
+      1000,
+      1005,
+      1002,
+      996,
+      1001,
+      1002,
+      1005,
+      998,
+      1000,
+      1000,
+      1001,
+      1041,
+      995,
+      968,
+      1000,
+      1002,
+      1000,
+      1001,
+      1002,
+      1002,
+      1000,
+      1006,
+      997,
+      1006,
+      1030,
+      1865,
+      152,
+      958,
+      999,
+      1001,
+      1000,
+      1001,
+      1001,
+      1410,
+      865,
+      727,
+      1007,
+      995,
+      1001,
+      1002,
+      1002,
+      1000,
+      1001,
+      1002,
+      1001,
+      1025,
+      1007,
+      969,
+      1002,
+      1000,
+      1180,
+      831,
+      990,
+      1001,
+      1004,
+      1008,
+      993,
+      4176,
+      18,
+      48,
+      12,
+      819,
+      1014,
+      2006,
+      854,
+      85,
+      3968,
+      41,
+      35,
+      149,
+      1333,
+      478,
+      1002,
+      1202,
+      810,
+      1935,
+      64,
+      994,
+      1007,
+      1001,
+      999,
+      1077,
+      928,
+      998,
+      1034,
+      967,
+      1001,
+      1001,
+      1439,
+      604,
+      968,
+      992,
+      1000,
+      1002,
+      1001,
+      1001,
+      1003,
+      999,
+      1003,
+      1000,
+      1001,
+      1001,
+      1000,
+      1002,
+      1001,
+      1009,
+      993,
+      1001,
+      1665,
+      336,
+      1001,
+      1005
+     ],
+     "stats": {
+      "n": 354,
+      "min": 12,
+      "median": 1001,
+      "mean": 1001,
+      "max": 4176
+     }
+    }
+   },
+   "sw_target_first_absent_ms": null,
+   "sw_target_samples": 180,
+   "sw_target_present_samples": 180,
+   "page_events": [],
+   "raw_events": [
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "boot",
+     "bootId": "y2z9ri",
+     "seq": 0,
+     "t": 4756
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarms_state",
+     "bootId": "y2z9ri",
+     "seq": 1,
+     "existing": [],
+     "t": 4849
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 2,
+     "name": "a1s",
+     "t": 5866
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 3,
+     "name": "a1s",
+     "t": 6843
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 4,
+     "name": "a1s",
+     "t": 7843
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 5,
+     "name": "a1s",
+     "t": 8844
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 6,
+     "name": "a1s",
+     "t": 10605
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 7,
+     "name": "a1s",
+     "t": 10873
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 8,
+     "name": "a1s",
+     "t": 11889
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 9,
+     "name": "a1s",
+     "t": 12847
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 10,
+     "name": "a1s",
+     "t": 13847
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 11,
+     "name": "a1s",
+     "t": 14849
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 12,
+     "name": "a1s",
+     "t": 15849
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 13,
+     "name": "a1s",
+     "t": 16850
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 14,
+     "name": "a1s",
+     "t": 17851
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 15,
+     "name": "a1s",
+     "t": 18850
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 16,
+     "name": "a1s",
+     "t": 19851
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 17,
+     "name": "a1s",
+     "t": 20902
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 18,
+     "name": "a1s",
+     "t": 21853
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 19,
+     "name": "a1s",
+     "t": 22854
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 20,
+     "name": "a1s",
+     "t": 23854
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 21,
+     "name": "a1s",
+     "t": 24856
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 22,
+     "name": "a1s",
+     "t": 25860
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 23,
+     "name": "a1s",
+     "t": 26858
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 24,
+     "name": "a1s",
+     "t": 27859
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 25,
+     "name": "a1s",
+     "t": 28861
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 26,
+     "name": "a1s",
+     "t": 29861
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 27,
+     "name": "a1s",
+     "t": 30861
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 28,
+     "name": "a1s",
+     "t": 31890
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 29,
+     "name": "a1s",
+     "t": 32864
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 30,
+     "name": "a1s",
+     "t": 33865
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 31,
+     "name": "a1s",
+     "t": 34865
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 32,
+     "name": "a1s",
+     "t": 35866
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 33,
+     "name": "a1s",
+     "t": 36881
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 34,
+     "name": "a1s",
+     "t": 37871
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 35,
+     "name": "a1s",
+     "t": 38873
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 36,
+     "name": "a1s",
+     "t": 39875
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 37,
+     "name": "a1s",
+     "t": 40876
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 38,
+     "name": "a1s",
+     "t": 41876
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 39,
+     "name": "a1s",
+     "t": 42878
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 40,
+     "name": "a1s",
+     "t": 43935
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 41,
+     "name": "a1s",
+     "t": 44880
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 42,
+     "name": "a1s",
+     "t": 45880
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 43,
+     "name": "a1s",
+     "t": 46886
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 44,
+     "name": "a1s",
+     "t": 47882
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 45,
+     "name": "a1s",
+     "t": 48882
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 46,
+     "name": "a1s",
+     "t": 49883
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 47,
+     "name": "a1s",
+     "t": 50885
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 48,
+     "name": "a1s",
+     "t": 51886
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 49,
+     "name": "a1s",
+     "t": 52886
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 50,
+     "name": "a1s",
+     "t": 53887
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 51,
+     "name": "a1s",
+     "t": 54888
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 52,
+     "name": "a1s",
+     "t": 55888
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 53,
+     "name": "a1s",
+     "t": 56889
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 54,
+     "name": "a1s",
+     "t": 57890
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 55,
+     "name": "a1s",
+     "t": 58896
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 56,
+     "name": "a1s",
+     "t": 59893
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 57,
+     "name": "a1s",
+     "t": 60894
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 58,
+     "name": "a1s",
+     "t": 61895
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 59,
+     "name": "a1s",
+     "t": 62896
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 60,
+     "name": "a1s",
+     "t": 63897
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 61,
+     "name": "a1s",
+     "t": 64897
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 62,
+     "name": "a1s",
+     "t": 65899
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 63,
+     "name": "a1s",
+     "t": 66900
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 64,
+     "name": "a1s",
+     "t": 67900
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 65,
+     "name": "a1s",
+     "t": 68901
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 66,
+     "name": "a1s",
+     "t": 69902
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 67,
+     "name": "a1s",
+     "t": 70903
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 68,
+     "name": "a1s",
+     "t": 71905
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 69,
+     "name": "a1s",
+     "t": 72905
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 70,
+     "name": "a1s",
+     "t": 73906
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 71,
+     "name": "a1s",
+     "t": 74906
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 72,
+     "name": "a1s",
+     "t": 75908
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 73,
+     "name": "a1s",
+     "t": 76909
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 74,
+     "name": "a1s",
+     "t": 77910
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 75,
+     "name": "a1s",
+     "t": 78911
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 76,
+     "name": "a1s",
+     "t": 79912
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 77,
+     "name": "a1s",
+     "t": 80913
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 78,
+     "name": "a1s",
+     "t": 81913
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 79,
+     "name": "a1s",
+     "t": 82914
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 80,
+     "name": "a1s",
+     "t": 83915
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 81,
+     "name": "a1s",
+     "t": 84915
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 82,
+     "name": "a1s",
+     "t": 85916
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 83,
+     "name": "a1s",
+     "t": 86917
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 84,
+     "name": "a1s",
+     "t": 87920
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 85,
+     "name": "a1s",
+     "t": 88920
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 86,
+     "name": "a1s",
+     "t": 89920
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 87,
+     "name": "a1s",
+     "t": 90922
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 88,
+     "name": "a1s",
+     "t": 91924
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 89,
+     "name": "a1s",
+     "t": 92924
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 90,
+     "name": "a1s",
+     "t": 93924
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 91,
+     "name": "a1s",
+     "t": 94928
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 92,
+     "name": "a1s",
+     "t": 95927
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 93,
+     "name": "a1s",
+     "t": 96928
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 94,
+     "name": "a1s",
+     "t": 97928
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 95,
+     "name": "a1s",
+     "t": 98929
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 96,
+     "name": "a1s",
+     "t": 99930
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 97,
+     "name": "a1s",
+     "t": 100932
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 98,
+     "name": "a1s",
+     "t": 101932
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 99,
+     "name": "a1s",
+     "t": 102934
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 100,
+     "name": "a1s",
+     "t": 103936
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 101,
+     "name": "a1s",
+     "t": 104937
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 102,
+     "name": "a1s",
+     "t": 105938
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 103,
+     "name": "a1s",
+     "t": 106938
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 104,
+     "name": "a1s",
+     "t": 107939
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 105,
+     "name": "a1s",
+     "t": 108940
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 106,
+     "name": "a1s",
+     "t": 109941
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 107,
+     "name": "a1s",
+     "t": 110942
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 108,
+     "name": "a1s",
+     "t": 111943
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 109,
+     "name": "a1s",
+     "t": 112944
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 110,
+     "name": "a1s",
+     "t": 113944
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 111,
+     "name": "a1s",
+     "t": 114945
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 112,
+     "name": "a1s",
+     "t": 115946
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 113,
+     "name": "a1s",
+     "t": 116947
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 114,
+     "name": "a1s",
+     "t": 117949
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 115,
+     "name": "a1s",
+     "t": 118950
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 116,
+     "name": "a1s",
+     "t": 119951
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 117,
+     "name": "a1s",
+     "t": 120951
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 118,
+     "name": "a1s",
+     "t": 121953
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 119,
+     "name": "a1s",
+     "t": 122954
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 120,
+     "name": "a1s",
+     "t": 123955
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 121,
+     "name": "a1s",
+     "t": 124956
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 122,
+     "name": "a1s",
+     "t": 125957
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 123,
+     "name": "a1s",
+     "t": 126958
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 124,
+     "name": "a1s",
+     "t": 127959
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 125,
+     "name": "a1s",
+     "t": 128959
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 126,
+     "name": "a1s",
+     "t": 129960
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 127,
+     "name": "a1s",
+     "t": 130961
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 128,
+     "name": "a1s",
+     "t": 131961
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 129,
+     "name": "a1s",
+     "t": 132962
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 130,
+     "name": "a1s",
+     "t": 133964
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 131,
+     "name": "a1s",
+     "t": 134966
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 132,
+     "name": "a1s",
+     "t": 135965
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 133,
+     "name": "a1s",
+     "t": 136966
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 134,
+     "name": "a1s",
+     "t": 137968
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 135,
+     "name": "a1s",
+     "t": 138968
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 136,
+     "name": "a1s",
+     "t": 139969
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 137,
+     "name": "a1s",
+     "t": 140971
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 138,
+     "name": "a1s",
+     "t": 142023
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 139,
+     "name": "a1s",
+     "t": 142979
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 140,
+     "name": "a1s",
+     "t": 143979
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 141,
+     "name": "a1s",
+     "t": 144979
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 142,
+     "name": "a1s",
+     "t": 145980
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 143,
+     "name": "a1s",
+     "t": 146981
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 144,
+     "name": "a1s",
+     "t": 147983
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 145,
+     "name": "a1s",
+     "t": 148984
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 146,
+     "name": "a1s",
+     "t": 149986
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 147,
+     "name": "a1s",
+     "t": 150987
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 148,
+     "name": "a1s",
+     "t": 151989
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 149,
+     "name": "a1s",
+     "t": 152991
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 150,
+     "name": "a1s",
+     "t": 153992
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 151,
+     "name": "a1s",
+     "t": 154992
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 152,
+     "name": "a1s",
+     "t": 155993
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 153,
+     "name": "a1s",
+     "t": 157433
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 154,
+     "name": "a1s",
+     "t": 158002
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 155,
+     "name": "a1s",
+     "t": 159131
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 156,
+     "name": "a1s",
+     "t": 160004
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 157,
+     "name": "a1s",
+     "t": 161005
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 158,
+     "name": "a1s",
+     "t": 162006
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 159,
+     "name": "a1s",
+     "t": 163006
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 160,
+     "name": "a1s",
+     "t": 164007
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 161,
+     "name": "a1s",
+     "t": 165008
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 162,
+     "name": "a1s",
+     "t": 166011
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 163,
+     "name": "a1s",
+     "t": 167010
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 164,
+     "name": "a1s",
+     "t": 168011
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 165,
+     "name": "a1s",
+     "t": 169013
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 166,
+     "name": "a1s",
+     "t": 170013
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 167,
+     "name": "a1s",
+     "t": 171014
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 168,
+     "name": "a1s",
+     "t": 172015
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 169,
+     "name": "a1s",
+     "t": 173016
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 170,
+     "name": "a1s",
+     "t": 174416
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 171,
+     "name": "a1s",
+     "t": 175018
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 172,
+     "name": "a1s",
+     "t": 176020
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 173,
+     "name": "a1s",
+     "t": 177028
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 174,
+     "name": "a1s",
+     "t": 178021
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 175,
+     "name": "a1s",
+     "t": 179487
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 176,
+     "name": "a1s",
+     "t": 180437
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 177,
+     "name": "a1s",
+     "t": 181053
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 178,
+     "name": "a1s",
+     "t": 182037
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 179,
+     "name": "a1s",
+     "t": 183040
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 180,
+     "name": "a1s",
+     "t": 184039
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 181,
+     "name": "a1s",
+     "t": 185040
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 182,
+     "name": "a1s",
+     "t": 186040
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 183,
+     "name": "a1s",
+     "t": 187041
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 184,
+     "name": "a1s",
+     "t": 188042
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 185,
+     "name": "a1s",
+     "t": 189043
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 186,
+     "name": "a1s",
+     "t": 190043
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 187,
+     "name": "a1s",
+     "t": 191044
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 188,
+     "name": "a1s",
+     "t": 192045
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 189,
+     "name": "a1s",
+     "t": 193046
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 190,
+     "name": "a1s",
+     "t": 194047
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 191,
+     "name": "a1s",
+     "t": 195047
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 192,
+     "name": "a1s",
+     "t": 196048
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 193,
+     "name": "a1s",
+     "t": 197049
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 194,
+     "name": "a1s",
+     "t": 198049
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 195,
+     "name": "a1s",
+     "t": 199050
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 196,
+     "name": "a1s",
+     "t": 200051
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 197,
+     "name": "a1s",
+     "t": 201178
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 198,
+     "name": "a1s",
+     "t": 202317
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 199,
+     "name": "a1s",
+     "t": 203086
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 200,
+     "name": "a1s",
+     "t": 204055
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 201,
+     "name": "a1s",
+     "t": 205054
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 202,
+     "name": "a1s",
+     "t": 206055
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 203,
+     "name": "a1s",
+     "t": 207056
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 204,
+     "name": "a1s",
+     "t": 208059
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 205,
+     "name": "a1s",
+     "t": 209059
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 206,
+     "name": "a1s",
+     "t": 210061
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 207,
+     "name": "a1s",
+     "t": 211062
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 208,
+     "name": "a1s",
+     "t": 212063
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 209,
+     "name": "a1s",
+     "t": 213070
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 210,
+     "name": "a1s",
+     "t": 214065
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 211,
+     "name": "a1s",
+     "t": 215066
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 212,
+     "name": "a1s",
+     "t": 216068
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 213,
+     "name": "a1s",
+     "t": 217069
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 214,
+     "name": "a1s",
+     "t": 218070
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 215,
+     "name": "a1s",
+     "t": 219071
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 216,
+     "name": "a1s",
+     "t": 220072
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 217,
+     "name": "a1s",
+     "t": 221073
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 218,
+     "name": "a1s",
+     "t": 222073
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 219,
+     "name": "a1s",
+     "t": 223074
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 220,
+     "name": "a1s",
+     "t": 224075
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 221,
+     "name": "a1s",
+     "t": 225077
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 222,
+     "name": "a1s",
+     "t": 226077
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 223,
+     "name": "a1s",
+     "t": 227077
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 224,
+     "name": "a1s",
+     "t": 228078
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 225,
+     "name": "a1s",
+     "t": 229079
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 226,
+     "name": "a1s",
+     "t": 230080
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 227,
+     "name": "a1s",
+     "t": 231081
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 228,
+     "name": "a1s",
+     "t": 232081
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 229,
+     "name": "a1s",
+     "t": 233082
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 230,
+     "name": "a1s",
+     "t": 234086
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 231,
+     "name": "a1s",
+     "t": 235087
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 232,
+     "name": "a1s",
+     "t": 236085
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 233,
+     "name": "a1s",
+     "t": 237086
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 234,
+     "name": "a1s",
+     "t": 238088
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 235,
+     "name": "a1s",
+     "t": 239088
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 236,
+     "name": "a1s",
+     "t": 240088
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 237,
+     "name": "a1s",
+     "t": 241089
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 238,
+     "name": "a1s",
+     "t": 242090
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 239,
+     "name": "a1s",
+     "t": 243091
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 240,
+     "name": "a1s",
+     "t": 244092
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 241,
+     "name": "a1s",
+     "t": 245093
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 242,
+     "name": "a1s",
+     "t": 246094
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 243,
+     "name": "a1s",
+     "t": 247095
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 244,
+     "name": "a1s",
+     "t": 248096
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 245,
+     "name": "a1s",
+     "t": 249096
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 246,
+     "name": "a1s",
+     "t": 250101
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 247,
+     "name": "a1s",
+     "t": 251103
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 248,
+     "name": "a1s",
+     "t": 252099
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 249,
+     "name": "a1s",
+     "t": 253100
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 250,
+     "name": "a1s",
+     "t": 254102
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 251,
+     "name": "a1s",
+     "t": 255107
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 252,
+     "name": "a1s",
+     "t": 256105
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 253,
+     "name": "a1s",
+     "t": 257105
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 254,
+     "name": "a1s",
+     "t": 258105
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 255,
+     "name": "a1s",
+     "t": 259106
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 256,
+     "name": "a1s",
+     "t": 260147
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 257,
+     "name": "a1s",
+     "t": 261142
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 258,
+     "name": "a1s",
+     "t": 262110
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 259,
+     "name": "a1s",
+     "t": 263110
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 260,
+     "name": "a1s",
+     "t": 264112
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 261,
+     "name": "a1s",
+     "t": 265112
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 262,
+     "name": "a1s",
+     "t": 266113
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 263,
+     "name": "a1s",
+     "t": 267115
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 264,
+     "name": "a1s",
+     "t": 268117
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 265,
+     "name": "a1s",
+     "t": 269117
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 266,
+     "name": "a1s",
+     "t": 270123
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 267,
+     "name": "a1s",
+     "t": 271120
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 268,
+     "name": "a1s",
+     "t": 272126
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 269,
+     "name": "a1s",
+     "t": 273156
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 270,
+     "name": "a1s",
+     "t": 275021
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 271,
+     "name": "a1s",
+     "t": 275173
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 272,
+     "name": "a1s",
+     "t": 276131
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 273,
+     "name": "a1s",
+     "t": 277130
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 274,
+     "name": "a1s",
+     "t": 278131
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 275,
+     "name": "a1s",
+     "t": 279131
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 276,
+     "name": "a1s",
+     "t": 280132
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 277,
+     "name": "a1s",
+     "t": 281133
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 278,
+     "name": "a1s",
+     "t": 282543
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 279,
+     "name": "a1s",
+     "t": 283408
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 280,
+     "name": "a1s",
+     "t": 284135
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 281,
+     "name": "a1s",
+     "t": 285142
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 282,
+     "name": "a1s",
+     "t": 286137
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 283,
+     "name": "a1s",
+     "t": 287138
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 284,
+     "name": "a1s",
+     "t": 288140
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 285,
+     "name": "a1s",
+     "t": 289142
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 286,
+     "name": "a1s",
+     "t": 290142
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 287,
+     "name": "a1s",
+     "t": 291143
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 288,
+     "name": "a1s",
+     "t": 292145
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 289,
+     "name": "a1s",
+     "t": 293146
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 290,
+     "name": "a1s",
+     "t": 294171
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 291,
+     "name": "a1s",
+     "t": 295178
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 292,
+     "name": "a1s",
+     "t": 296147
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 293,
+     "name": "a1s",
+     "t": 297149
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 294,
+     "name": "a1s",
+     "t": 298149
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 295,
+     "name": "a1s",
+     "t": 299329
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 296,
+     "name": "a1s",
+     "t": 300160
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 297,
+     "name": "a1s",
+     "t": 301150
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 298,
+     "name": "a1s",
+     "t": 302151
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 299,
+     "name": "a1s",
+     "t": 303155
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 300,
+     "name": "a1s",
+     "t": 304163
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 301,
+     "name": "a1s",
+     "t": 305156
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 302,
+     "name": "a1s",
+     "t": 309332
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 303,
+     "name": "a1s",
+     "t": 309350
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 304,
+     "name": "a1s",
+     "t": 309398
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 305,
+     "name": "a1s",
+     "t": 309410
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 306,
+     "name": "a1s",
+     "t": 310229
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 307,
+     "name": "a1s",
+     "t": 311243
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 308,
+     "name": "a1s",
+     "t": 313249
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 309,
+     "name": "a1s",
+     "t": 314103
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 310,
+     "name": "a1s",
+     "t": 314188
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 311,
+     "name": "a1s",
+     "t": 318156
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 312,
+     "name": "a1s",
+     "t": 318197
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 313,
+     "name": "a1s",
+     "t": 318232
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 314,
+     "name": "a1s",
+     "t": 318381
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 315,
+     "name": "a1s",
+     "t": 319714
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 316,
+     "name": "a1s",
+     "t": 320192
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 317,
+     "name": "a1s",
+     "t": 321194
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 318,
+     "name": "a1s",
+     "t": 322396
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 319,
+     "name": "a1s",
+     "t": 323206
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 320,
+     "name": "a1s",
+     "t": 325141
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 321,
+     "name": "a1s",
+     "t": 325205
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 322,
+     "name": "a1s",
+     "t": 326199
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 323,
+     "name": "a1s",
+     "t": 327206
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 324,
+     "name": "a1s",
+     "t": 328207
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 325,
+     "name": "a1s",
+     "t": 329206
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 326,
+     "name": "a1s",
+     "t": 330283
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 327,
+     "name": "a1s",
+     "t": 331211
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 328,
+     "name": "a1s",
+     "t": 332209
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 329,
+     "name": "a1s",
+     "t": 333243
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 330,
+     "name": "a1s",
+     "t": 334210
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 331,
+     "name": "a1s",
+     "t": 335211
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 332,
+     "name": "a1s",
+     "t": 336212
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 333,
+     "name": "a1s",
+     "t": 337651
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 334,
+     "name": "a1s",
+     "t": 338255
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 335,
+     "name": "a1s",
+     "t": 339223
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 336,
+     "name": "a1s",
+     "t": 340215
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 337,
+     "name": "a1s",
+     "t": 341215
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 338,
+     "name": "a1s",
+     "t": 342217
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 339,
+     "name": "a1s",
+     "t": 343218
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 340,
+     "name": "a1s",
+     "t": 344219
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 341,
+     "name": "a1s",
+     "t": 345222
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 342,
+     "name": "a1s",
+     "t": 346221
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 343,
+     "name": "a1s",
+     "t": 347224
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 344,
+     "name": "a1s",
+     "t": 348224
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 345,
+     "name": "a1s",
+     "t": 349225
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 346,
+     "name": "a1s",
+     "t": 350226
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 347,
+     "name": "a1s",
+     "t": 351226
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 348,
+     "name": "a1s",
+     "t": 352228
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 349,
+     "name": "a1s",
+     "t": 353229
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 350,
+     "name": "a1s",
+     "t": 354238
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 351,
+     "name": "a1s",
+     "t": 355231
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 352,
+     "name": "a1s",
+     "t": 356232
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 353,
+     "name": "a1s",
+     "t": 357897
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 354,
+     "name": "a1s",
+     "t": 358233
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 355,
+     "name": "a1s",
+     "t": 359234
+    },
+    {
+     "inst": "D-alarm-1s",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "y2z9ri",
+     "seq": 356,
+     "name": "a1s",
+     "t": 360239
+    }
+   ],
+   "sw_target_presence": [
+    [
+     16,
+     1
+    ],
+    [
+     2033,
+     1
+    ],
+    [
+     4038,
+     1
+    ],
+    [
+     6038,
+     1
+    ],
+    [
+     8044,
+     1
+    ],
+    [
+     10051,
+     1
+    ],
+    [
+     12051,
+     1
+    ],
+    [
+     14053,
+     1
+    ],
+    [
+     16054,
+     1
+    ],
+    [
+     18055,
+     1
+    ],
+    [
+     20056,
+     1
+    ],
+    [
+     22057,
+     1
+    ],
+    [
+     24057,
+     1
+    ],
+    [
+     26066,
+     1
+    ],
+    [
+     28067,
+     1
+    ],
+    [
+     30070,
+     1
+    ],
+    [
+     32071,
+     1
+    ],
+    [
+     34072,
+     1
+    ],
+    [
+     36074,
+     1
+    ],
+    [
+     38074,
+     1
+    ],
+    [
+     40079,
+     1
+    ],
+    [
+     42095,
+     1
+    ],
+    [
+     44119,
+     1
+    ],
+    [
+     46120,
+     1
+    ],
+    [
+     48122,
+     1
+    ],
+    [
+     50124,
+     1
+    ],
+    [
+     52126,
+     1
+    ],
+    [
+     54128,
+     1
+    ],
+    [
+     56128,
+     1
+    ],
+    [
+     58129,
+     1
+    ],
+    [
+     60130,
+     1
+    ],
+    [
+     62130,
+     1
+    ],
+    [
+     64132,
+     1
+    ],
+    [
+     66134,
+     1
+    ],
+    [
+     68134,
+     1
+    ],
+    [
+     70135,
+     1
+    ],
+    [
+     72134,
+     1
+    ],
+    [
+     74135,
+     1
+    ],
+    [
+     76136,
+     1
+    ],
+    [
+     78137,
+     1
+    ],
+    [
+     80138,
+     1
+    ],
+    [
+     82140,
+     1
+    ],
+    [
+     84141,
+     1
+    ],
+    [
+     86142,
+     1
+    ],
+    [
+     88145,
+     1
+    ],
+    [
+     90146,
+     1
+    ],
+    [
+     92148,
+     1
+    ],
+    [
+     94149,
+     1
+    ],
+    [
+     96151,
+     1
+    ],
+    [
+     98165,
+     1
+    ],
+    [
+     100168,
+     1
+    ],
+    [
+     102170,
+     1
+    ],
+    [
+     104170,
+     1
+    ],
+    [
+     106171,
+     1
+    ],
+    [
+     108172,
+     1
+    ],
+    [
+     110174,
+     1
+    ],
+    [
+     112174,
+     1
+    ],
+    [
+     114175,
+     1
+    ],
+    [
+     116177,
+     1
+    ],
+    [
+     118178,
+     1
+    ],
+    [
+     120180,
+     1
+    ],
+    [
+     122181,
+     1
+    ],
+    [
+     124182,
+     1
+    ],
+    [
+     126183,
+     1
+    ],
+    [
+     128200,
+     1
+    ],
+    [
+     130201,
+     1
+    ],
+    [
+     132202,
+     1
+    ],
+    [
+     134202,
+     1
+    ],
+    [
+     136203,
+     1
+    ],
+    [
+     138204,
+     1
+    ],
+    [
+     140204,
+     1
+    ],
+    [
+     142205,
+     1
+    ],
+    [
+     144204,
+     1
+    ],
+    [
+     146205,
+     1
+    ],
+    [
+     148207,
+     1
+    ],
+    [
+     150208,
+     1
+    ],
+    [
+     152207,
+     1
+    ],
+    [
+     154207,
+     1
+    ],
+    [
+     156208,
+     1
+    ],
+    [
+     158224,
+     1
+    ],
+    [
+     160224,
+     1
+    ],
+    [
+     162225,
+     1
+    ],
+    [
+     164226,
+     1
+    ],
+    [
+     166227,
+     1
+    ],
+    [
+     168228,
+     1
+    ],
+    [
+     170230,
+     1
+    ],
+    [
+     172232,
+     1
+    ],
+    [
+     174301,
+     1
+    ],
+    [
+     176318,
+     1
+    ],
+    [
+     178319,
+     1
+    ],
+    [
+     180326,
+     1
+    ],
+    [
+     182329,
+     1
+    ],
+    [
+     184332,
+     1
+    ],
+    [
+     186342,
+     1
+    ],
+    [
+     188386,
+     1
+    ],
+    [
+     190415,
+     1
+    ],
+    [
+     192416,
+     1
+    ],
+    [
+     194418,
+     1
+    ],
+    [
+     196418,
+     1
+    ],
+    [
+     198419,
+     1
+    ],
+    [
+     200422,
+     1
+    ],
+    [
+     202427,
+     1
+    ],
+    [
+     204436,
+     1
+    ],
+    [
+     206439,
+     1
+    ],
+    [
+     208440,
+     1
+    ],
+    [
+     210442,
+     1
+    ],
+    [
+     212445,
+     1
+    ],
+    [
+     214446,
+     1
+    ],
+    [
+     216449,
+     1
+    ],
+    [
+     218450,
+     1
+    ],
+    [
+     220450,
+     1
+    ],
+    [
+     222452,
+     1
+    ],
+    [
+     224453,
+     1
+    ],
+    [
+     226455,
+     1
+    ],
+    [
+     228455,
+     1
+    ],
+    [
+     230457,
+     1
+    ],
+    [
+     232457,
+     1
+    ],
+    [
+     234458,
+     1
+    ],
+    [
+     236462,
+     1
+    ],
+    [
+     238466,
+     1
+    ],
+    [
+     240466,
+     1
+    ],
+    [
+     242467,
+     1
+    ],
+    [
+     244467,
+     1
+    ],
+    [
+     246468,
+     1
+    ],
+    [
+     248469,
+     1
+    ],
+    [
+     250470,
+     1
+    ],
+    [
+     252471,
+     1
+    ],
+    [
+     254471,
+     1
+    ],
+    [
+     256546,
+     1
+    ],
+    [
+     258547,
+     1
+    ],
+    [
+     260552,
+     1
+    ],
+    [
+     262553,
+     1
+    ],
+    [
+     264554,
+     1
+    ],
+    [
+     266585,
+     1
+    ],
+    [
+     268587,
+     1
+    ],
+    [
+     270589,
+     1
+    ],
+    [
+     272591,
+     1
+    ],
+    [
+     274645,
+     1
+    ],
+    [
+     276651,
+     1
+    ],
+    [
+     278657,
+     1
+    ],
+    [
+     280659,
+     1
+    ],
+    [
+     282661,
+     1
+    ],
+    [
+     284661,
+     1
+    ],
+    [
+     286663,
+     1
+    ],
+    [
+     288668,
+     1
+    ],
+    [
+     290669,
+     1
+    ],
+    [
+     292670,
+     1
+    ],
+    [
+     294675,
+     1
+    ],
+    [
+     296677,
+     1
+    ],
+    [
+     298678,
+     1
+    ],
+    [
+     300679,
+     1
+    ],
+    [
+     302681,
+     1
+    ],
+    [
+     304686,
+     1
+    ],
+    [
+     306711,
+     1
+    ],
+    [
+     308715,
+     1
+    ],
+    [
+     310723,
+     1
+    ],
+    [
+     312730,
+     1
+    ],
+    [
+     314732,
+     1
+    ],
+    [
+     316763,
+     1
+    ],
+    [
+     318764,
+     1
+    ],
+    [
+     320775,
+     1
+    ],
+    [
+     322775,
+     1
+    ],
+    [
+     324779,
+     1
+    ],
+    [
+     326793,
+     1
+    ],
+    [
+     328796,
+     1
+    ],
+    [
+     330815,
+     1
+    ],
+    [
+     332816,
+     1
+    ],
+    [
+     334821,
+     1
+    ],
+    [
+     336820,
+     1
+    ],
+    [
+     338822,
+     1
+    ],
+    [
+     340828,
+     1
+    ],
+    [
+     342839,
+     1
+    ],
+    [
+     344840,
+     1
+    ],
+    [
+     346860,
+     1
+    ],
+    [
+     348875,
+     1
+    ],
+    [
+     350879,
+     1
+    ],
+    [
+     352883,
+     1
+    ],
+    [
+     354885,
+     1
+    ],
+    [
+     356932,
+     1
+    ],
+    [
+     358948,
+     1
+    ]
+   ]
+  },
+  "E-alarm-60s-only": {
+   "config": {
+    "id": "E-alarm-60s-only",
+    "mode": "alarm",
+    "ping": false,
+    "alarms": [
+     {
+      "name": "a60",
+      "period": 1
+     }
+    ]
+   },
+   "boots": {
+    "a1kis3": {
+     "boot_t_ms": 1673,
+     "last_event_t_ms": 1679,
+     "alive_span_s": 0,
+     "n_pings": 0,
+     "n_alarms": 0
+    },
+    "7mjjpm": {
+     "boot_t_ms": 61721,
+     "last_event_t_ms": 61725,
+     "alive_span_s": 0,
+     "n_pings": 0,
+     "n_alarms": 1
+    },
+    "hymyvj": {
+     "boot_t_ms": 121727,
+     "last_event_t_ms": 121730,
+     "alive_span_s": 0,
+     "n_pings": 0,
+     "n_alarms": 1
+    },
+    "ejsiyn": {
+     "boot_t_ms": 181733,
+     "last_event_t_ms": 181736,
+     "alive_span_s": 0,
+     "n_pings": 0,
+     "n_alarms": 1
+    },
+    "kasdt4": {
+     "boot_t_ms": 241816,
+     "last_event_t_ms": 241818,
+     "alive_span_s": 0,
+     "n_pings": 0,
+     "n_alarms": 1
+    }
+   },
+   "ping_gap_ms": null,
+   "max_ping_gap_ms": null,
+   "alarms": {
+    "a60": {
+     "firings": 4,
+     "intervals_ms": [
+      60005,
+      60006,
+      60082
+     ],
+     "stats": {
+      "n": 3,
+      "min": 60005,
+      "median": 60006,
+      "mean": 60031,
+      "max": 60082
+     }
+    }
+   },
+   "sw_target_first_absent_ms": 32031,
+   "sw_target_samples": 135,
+   "sw_target_present_samples": 75,
+   "page_events": [],
+   "raw_events": [
+    {
+     "inst": "E-alarm-60s-only",
+     "src": "sw",
+     "type": "boot",
+     "bootId": "a1kis3",
+     "seq": 0,
+     "t": 1673
+    },
+    {
+     "inst": "E-alarm-60s-only",
+     "src": "sw",
+     "type": "alarms_state",
+     "bootId": "a1kis3",
+     "seq": 1,
+     "existing": [],
+     "t": 1679
+    },
+    {
+     "inst": "E-alarm-60s-only",
+     "src": "sw",
+     "type": "boot",
+     "bootId": "7mjjpm",
+     "seq": 0,
+     "t": 61721
+    },
+    {
+     "inst": "E-alarm-60s-only",
+     "src": "sw",
+     "type": "alarms_state",
+     "bootId": "7mjjpm",
+     "seq": 1,
+     "existing": [
+      "a60"
+     ],
+     "t": 61722
+    },
+    {
+     "inst": "E-alarm-60s-only",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "7mjjpm",
+     "seq": 2,
+     "name": "a60",
+     "t": 61725
+    },
+    {
+     "inst": "E-alarm-60s-only",
+     "src": "sw",
+     "type": "boot",
+     "bootId": "hymyvj",
+     "seq": 0,
+     "t": 121727
+    },
+    {
+     "inst": "E-alarm-60s-only",
+     "src": "sw",
+     "type": "alarms_state",
+     "bootId": "hymyvj",
+     "seq": 1,
+     "existing": [
+      "a60"
+     ],
+     "t": 121729
+    },
+    {
+     "inst": "E-alarm-60s-only",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "hymyvj",
+     "seq": 2,
+     "name": "a60",
+     "t": 121730
+    },
+    {
+     "inst": "E-alarm-60s-only",
+     "src": "sw",
+     "type": "boot",
+     "bootId": "ejsiyn",
+     "seq": 0,
+     "t": 181733
+    },
+    {
+     "inst": "E-alarm-60s-only",
+     "src": "sw",
+     "type": "alarms_state",
+     "bootId": "ejsiyn",
+     "seq": 1,
+     "existing": [
+      "a60"
+     ],
+     "t": 181735
+    },
+    {
+     "inst": "E-alarm-60s-only",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "ejsiyn",
+     "seq": 2,
+     "name": "a60",
+     "t": 181736
+    },
+    {
+     "inst": "E-alarm-60s-only",
+     "src": "sw",
+     "type": "boot",
+     "bootId": "kasdt4",
+     "seq": 0,
+     "t": 241816
+    },
+    {
+     "inst": "E-alarm-60s-only",
+     "src": "sw",
+     "type": "alarms_state",
+     "bootId": "kasdt4",
+     "seq": 1,
+     "existing": [
+      "a60"
+     ],
+     "t": 241817
+    },
+    {
+     "inst": "E-alarm-60s-only",
+     "src": "sw",
+     "type": "alarm",
+     "bootId": "kasdt4",
+     "seq": 2,
+     "name": "a60",
+     "t": 241818
+    }
+   ],
+   "sw_target_presence": [
+    [
+     11,
+     1
+    ],
+    [
+     2013,
+     1
+    ],
+    [
+     4014,
+     1
+    ],
+    [
+     6015,
+     1
+    ],
+    [
+     8018,
+     1
+    ],
+    [
+     10018,
+     1
+    ],
+    [
+     12019,
+     1
+    ],
+    [
+     14025,
+     1
+    ],
+    [
+     16025,
+     1
+    ],
+    [
+     18026,
+     1
+    ],
+    [
+     20026,
+     1
+    ],
+    [
+     22027,
+     1
+    ],
+    [
+     24028,
+     1
+    ],
+    [
+     26028,
+     1
+    ],
+    [
+     28029,
+     1
+    ],
+    [
+     30031,
+     1
+    ],
+    [
+     32031,
+     0
+    ],
+    [
+     34033,
+     0
+    ],
+    [
+     36033,
+     0
+    ],
+    [
+     38034,
+     0
+    ],
+    [
+     40034,
+     0
+    ],
+    [
+     42034,
+     0
+    ],
+    [
+     44034,
+     0
+    ],
+    [
+     46035,
+     0
+    ],
+    [
+     48036,
+     0
+    ],
+    [
+     50037,
+     0
+    ],
+    [
+     52038,
+     0
+    ],
+    [
+     54038,
+     0
+    ],
+    [
+     56039,
+     0
+    ],
+    [
+     58041,
+     0
+    ],
+    [
+     60043,
+     0
+    ],
+    [
+     62044,
+     1
+    ],
+    [
+     64045,
+     1
+    ],
+    [
+     66045,
+     1
+    ],
+    [
+     68046,
+     1
+    ],
+    [
+     70047,
+     1
+    ],
+    [
+     72048,
+     1
+    ],
+    [
+     74050,
+     1
+    ],
+    [
+     76050,
+     1
+    ],
+    [
+     78051,
+     1
+    ],
+    [
+     80051,
+     1
+    ],
+    [
+     82052,
+     1
+    ],
+    [
+     84052,
+     1
+    ],
+    [
+     86053,
+     1
+    ],
+    [
+     88053,
+     1
+    ],
+    [
+     90054,
+     1
+    ],
+    [
+     92055,
+     0
+    ],
+    [
+     94057,
+     0
+    ],
+    [
+     96057,
+     0
+    ],
+    [
+     98067,
+     0
+    ],
+    [
+     100067,
+     0
+    ],
+    [
+     102067,
+     0
+    ],
+    [
+     104089,
+     0
+    ],
+    [
+     106091,
+     0
+    ],
+    [
+     108092,
+     0
+    ],
+    [
+     110093,
+     0
+    ],
+    [
+     112093,
+     0
+    ],
+    [
+     114094,
+     0
+    ],
+    [
+     116095,
+     0
+    ],
+    [
+     118096,
+     0
+    ],
+    [
+     120097,
+     0
+    ],
+    [
+     122097,
+     1
+    ],
+    [
+     124098,
+     1
+    ],
+    [
+     126098,
+     1
+    ],
+    [
+     128098,
+     1
+    ],
+    [
+     130098,
+     1
+    ],
+    [
+     132098,
+     1
+    ],
+    [
+     134099,
+     1
+    ],
+    [
+     136099,
+     1
+    ],
+    [
+     138100,
+     1
+    ],
+    [
+     140100,
+     1
+    ],
+    [
+     142101,
+     1
+    ],
+    [
+     144101,
+     1
+    ],
+    [
+     146102,
+     1
+    ],
+    [
+     148103,
+     1
+    ],
+    [
+     150103,
+     1
+    ],
+    [
+     152104,
+     0
+    ],
+    [
+     154104,
+     0
+    ],
+    [
+     156105,
+     0
+    ],
+    [
+     158106,
+     0
+    ],
+    [
+     160107,
+     0
+    ],
+    [
+     162107,
+     0
+    ],
+    [
+     164108,
+     0
+    ],
+    [
+     166111,
+     0
+    ],
+    [
+     168113,
+     0
+    ],
+    [
+     170114,
+     0
+    ],
+    [
+     172116,
+     0
+    ],
+    [
+     174117,
+     0
+    ],
+    [
+     176117,
+     0
+    ],
+    [
+     178117,
+     0
+    ],
+    [
+     180118,
+     0
+    ],
+    [
+     182120,
+     1
+    ],
+    [
+     184121,
+     1
+    ],
+    [
+     186121,
+     1
+    ],
+    [
+     188122,
+     1
+    ],
+    [
+     190123,
+     1
+    ],
+    [
+     192123,
+     1
+    ],
+    [
+     194125,
+     1
+    ],
+    [
+     196126,
+     1
+    ],
+    [
+     198126,
+     1
+    ],
+    [
+     200127,
+     1
+    ],
+    [
+     202128,
+     1
+    ],
+    [
+     204129,
+     1
+    ],
+    [
+     206130,
+     1
+    ],
+    [
+     208130,
+     1
+    ],
+    [
+     210131,
+     1
+    ],
+    [
+     212131,
+     0
+    ],
+    [
+     214134,
+     0
+    ],
+    [
+     216135,
+     0
+    ],
+    [
+     218135,
+     0
+    ],
+    [
+     220136,
+     0
+    ],
+    [
+     222136,
+     0
+    ],
+    [
+     224136,
+     0
+    ],
+    [
+     226137,
+     0
+    ],
+    [
+     228140,
+     0
+    ],
+    [
+     230140,
+     0
+    ],
+    [
+     232143,
+     0
+    ],
+    [
+     234144,
+     0
+    ],
+    [
+     236144,
+     0
+    ],
+    [
+     238144,
+     0
+    ],
+    [
+     240144,
+     0
+    ],
+    [
+     242147,
+     1
+    ],
+    [
+     244147,
+     1
+    ],
+    [
+     246149,
+     1
+    ],
+    [
+     248149,
+     1
+    ],
+    [
+     250242,
+     1
+    ],
+    [
+     252274,
+     1
+    ],
+    [
+     254275,
+     1
+    ],
+    [
+     256283,
+     1
+    ],
+    [
+     258309,
+     1
+    ],
+    [
+     260309,
+     1
+    ],
+    [
+     262311,
+     1
+    ],
+    [
+     264311,
+     1
+    ],
+    [
+     266322,
+     1
+    ],
+    [
+     268355,
+     1
+    ]
+   ]
+  }
+ },
+ "summary": {
+  "A-noport": {
+   "boots": 1,
+   "alive_span_s_first_boot": 30,
+   "sw_target_first_absent_ms": 36371,
+   "sw_present_fraction": 0.1,
+   "alarm_stats": {}
+  },
+  "B1-sw-connect-idle": {
+   "boots": 1,
+   "alive_span_s_first_boot": 30,
+   "sw_target_first_absent_ms": 30358,
+   "sw_present_fraction": 0.083,
+   "alarm_stats": {}
+  },
+  "B2-page-connect-idle": {
+   "boots": 1,
+   "alive_span_s_first_boot": 30,
+   "sw_target_first_absent_ms": 30291,
+   "sw_present_fraction": 0.083,
+   "alarm_stats": {}
+  },
+  "B3-page-connect-msg20s": {
+   "boots": 1,
+   "alive_span_s_first_boot": 360,
+   "sw_target_first_absent_ms": null,
+   "sw_present_fraction": 1,
+   "alarm_stats": {}
+  },
+  "C-alarms-30s-60s": {
+   "boots": 1,
+   "alive_span_s_first_boot": 330.1,
+   "sw_target_first_absent_ms": null,
+   "sw_present_fraction": 1,
+   "alarm_stats": {
+    "a30": {
+     "firings": 11,
+     "n": 10,
+     "min": 29879,
+     "median": 30000,
+     "mean": 30000,
+     "max": 30170
+    },
+    "a60": {
+     "firings": 5,
+     "n": 4,
+     "min": 59998,
+     "median": 60000,
+     "mean": 60020,
+     "max": 60082
+    }
+   }
+  },
+  "D-alarm-1s": {
+   "boots": 1,
+   "alive_span_s_first_boot": 355.5,
+   "sw_target_first_absent_ms": null,
+   "sw_present_fraction": 1,
+   "alarm_stats": {
+    "a1s": {
+     "firings": 355,
+     "n": 354,
+     "min": 12,
+     "median": 1001,
+     "mean": 1001,
+     "max": 4176
+    }
+   }
+  },
+  "E-alarm-60s-only": {
+   "boots": 5,
+   "alive_span_s_first_boot": 0,
+   "sw_target_first_absent_ms": 32031,
+   "sw_present_fraction": 0.556,
+   "alarm_stats": {
+    "a60": {
+     "firings": 4,
+     "n": 3,
+     "min": 60005,
+     "median": 60006,
+     "mean": 60031,
+     "max": 60082
+    }
+   }
+  }
+ }
+}

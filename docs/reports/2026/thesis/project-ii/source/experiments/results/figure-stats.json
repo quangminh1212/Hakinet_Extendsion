@@ -136,16 +136,16 @@
     },
     "tests": {
       "service-worker-tests/harness.js": 73,
-      "service-worker-tests/run-tests.js": 252,
+      "service-worker-tests/run-tests.js": 263,
       "service-worker-tests/scenarios.js": 105,
-      "service-worker-tests/variants.js": 37,
-      "native-host-tests/Program.cs": 529,
+      "service-worker-tests/variants.js": 30,
+      "native-host-tests/Program.cs": 536,
       "native-host-tests/PayloadTests.cs": 122
     },
     "productTotal": 518,
-    "testsTotal": 1118,
-    "ratioAll": 2.158301158301158,
-    "swSuiteRatio": 1.8258426966292134,
+    "testsTotal": 1129,
+    "ratioAll": 2.1795366795366795,
+    "swSuiteRatio": 1.8876404494382022,
     "swGroups": {
       "U": [
         18,

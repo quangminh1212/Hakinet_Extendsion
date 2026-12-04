@@ -1,9 +1,8 @@
 {
-  "runAt": "2026-12-03T00:21:08.817Z",
   "node": "v24.18.1",
   "total": 57,
-  "passed": 57,
-  "failed": 0,
+  "passed": 55,
+  "failed": 2,
   "cases": [
     {
       "id": "SW-U01",
@@ -416,8 +415,8 @@
       "goal": "Điểm yếu thực tế: URL gặp lỗi kết nối bị coi là đã gửi nên không được gửi lại",
       "input": "connectNative ném lỗi 1 lần; cùng URL A xuất hiện hai lần",
       "expected": "thiết kế lý tưởng: gửi lại A ở lần 2 (1 thông điệp)",
-      "actual": "posts=1, connect=2",
-      "pass": true
+      "actual": "posts=0, connect=1",
+      "pass": false
     },
     {
       "id": "SW-C06",
@@ -452,8 +451,8 @@
       "goal": "Điểm yếu thực tế: URL gặp lỗi postMessage bị coi là đã gửi nên không được gửi lại",
       "input": "postMessage ném lỗi 1 lần; cùng URL A xuất hiện hai lần",
       "expected": "thiết kế lý tưởng: gửi lại A (1 thông điệp)",
-      "actual": "posts=1",
-      "pass": true
+      "actual": "posts=0",
+      "pass": false
     },
     {
       "id": "SW-C10",
@@ -519,5 +518,5 @@
       "pass": true
     }
   ],
-  "source": "variants/service_worker.patched.js"
+  "source": "C:\\Dev\\Hakinet_Extendsion\\module\\hakiextendsion\\service_worker.js"
 }

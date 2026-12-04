@@ -45,7 +45,6 @@ internal sealed class PayloadTests
             var old = JsonSerializer.Deserialize<Dictionary<string, JsonElement>>(File.ReadAllText(path));
             if (old != null) foreach (var kv in old) doc[kv.Key] = kv.Value;
         }
-        doc["runAt"] = DateTimeOffset.Now.ToString("o");
         doc["environment"] = new
         {
             os = System.Runtime.InteropServices.RuntimeInformation.OSDescription,

@@ -5,7 +5,7 @@
 // postMessage dùng cho S1/S2 là chuỗi mà mã sản phẩm thật sự phát ra.
 const path = require('path');
 const { createEnv, flush } = require('../service-worker-tests/harness');
-const { noDedupe } = require('../service-worker-tests/variants');
+const { noDedupe, original } = require('../service-worker-tests/variants');
 
 const BASE_MS = 1_700_000_000_000;
 function mulberry32(a) { return function () { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
@@ -221,7 +221,7 @@ async function play(sc, swSrc, opts = {}) {
 }
 
 // ----------------------------------------------------------------------------- nhãn theo giây của từng chiến lược
-const lastPostLabel = (posts, T) => { const out = new Array(T).fill(null); let j = 0, cur = null; for (let s = 0; s < T; s++) { while (j < posts.length && posts[j].t <= s) cur = posts[j++].url; out[s] = cur; } return out; };
+const lastPostLabel = (posts, T) => { const out = new Array(T).fill(null); let j = 0, cur = null; for (let s = 0; s < T; s++) { while (j < posts.length && posts[j].t <= s) { const q = posts[j++]; cur = q.type === 'focusLost' ? null : q.url; } out[s] = cur; } return out; };
 
 function s1Labels(posts, T) { return lastPostLabel(posts, T); }
 function s2Labels(posts, world, T, idleT, audibleExempt) {
@@ -334,4 +334,4 @@ function pairSep(truthUrlTotals, estUrlTotals, thr = 0.5) {
   }
   return { pairs, ok, rec };
 }
-module.exports = { buildScenarios, play, s1Labels, s2Labels, s3Labels, s4Labels, s5Eval, totalsOf, domTotals, level, mergeLevel, finLevel, pairSep, noDedupe, host, mulberry32 };
+module.exports = { buildScenarios, play, s1Labels, s2Labels, s3Labels, s4Labels, s5Eval, totalsOf, domTotals, level, mergeLevel, finLevel, pairSep, noDedupe, original, host, mulberry32 };

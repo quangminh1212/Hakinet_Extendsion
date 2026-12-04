@@ -10,7 +10,7 @@ const f = (x, d) => (Math.round(x * 10 ** d) / 10 ** d).toFixed(d);
 const num = (x, d = 1) => `\\num{${f(x, d).replace('.', ',')}}`;
 const HEAD = (src) => `% Sinh bởi experiments/time-accounting/make-figures.js từ results/time-accounting.json (${src}). Không sửa tay.\n`;
 const res = R.results;
-const SHORT = { S1: 'S1 sự kiện tab (mã gốc)', S1d: 'S1d bỏ khử trùng', S2o: 'S2o gốc + tiêu điểm/rảnh', S2: 'S2 sửa + tiêu điểm/rảnh', S2x: 'S2x S2, không cắt khi phát tiếng', S3_1: 'S3 tiêu đề, N=1 s', S3_5: 'S3 tiêu đề, N=5 s', S3_15: 'S3 tiêu đề, N=15 s', S4: 'S4 chỉ DNS', S5: 'S5 lịch sử (tại T)', S5f: 'S5f lịch sử (đóng tại T)' };
+const SHORT = { S1: 'S1 sự kiện tab (mã gốc)', S1d: 'S1d bỏ khử trùng', S2o: 'S2o gốc + tiêu điểm/rảnh', S2: 'S2 bỏ khử trùng + tiêu điểm/rảnh', S2x: 'S2x S2, không cắt khi phát tiếng', S3_1: 'S3 tiêu đề, N=1 s', S3_5: 'S3 tiêu đề, N=5 s', S3_15: 'S3 tiêu đề, N=15 s', S4: 'S4 chỉ DNS', S5: 'S5 lịch sử (tại T)', S5f: 'S5f lịch sử (đóng tại T)' };
 const COLORS = '\\definecolor{hbar}{HTML}{0072B2}\\definecolor{hred}{HTML}{D55E00}\\definecolor{hgrn}{HTML}{009E73}\n';
 
 // ---------- Hình 1: sai số theo URL, tách thừa/thiếu ----------

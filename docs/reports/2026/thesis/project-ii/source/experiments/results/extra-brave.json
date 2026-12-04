@@ -1,0 +1,580 @@
+{
+ "browser_note": "Brave, temporary profile, UI Automation address-bar read; script: experiments/extra/brave/run.js",
+ "cases_tested": [
+  "normal window, 3 URL states x20 reads",
+  "private window (--incognito), 3 URL states x10 reads",
+  "--load-extension of unpacked MV3 extension with windows.onFocusChanged listener"
+ ],
+ "version": "Chrome/158.0.8127.92",
+ "ready": {
+  "ok": true,
+  "attempts": 1,
+  "value": "about:blank",
+  "mode": "ready",
+  "ms": 392.172119140625
+ },
+ "normal": {
+  "states": [
+   {
+    "label": "http_local_path_query_fragment",
+    "real_url": "http://127.0.0.1:59222/p/video/watch?v=1&t=2#frag",
+    "n": 20,
+    "success": 20,
+    "success_rate": 1,
+    "values": [
+     "127.0.0.1:59222/p/video/watch?v=1&t=2#frag"
+    ],
+    "scheme_stripped": true,
+    "titles": [
+     "Xem video B - Brave"
+    ],
+    "ms_find_and_read": {
+     "n": 20,
+     "median": 25.88,
+     "p95": 150.13,
+     "min": 21.71,
+     "max": 156.5
+    },
+    "ms_cached_read": {
+     "n": 20,
+     "median": 0.44,
+     "p95": 0.65,
+     "min": 0.36,
+     "max": 0.81
+    },
+    "fg_true": 20,
+    "focus_true": 20,
+    "errors": [],
+    "raw_ms_full": [
+     156.5,
+     25.54,
+     150.13,
+     32.06,
+     40.45,
+     26.23,
+     23.5,
+     41.73,
+     22.74,
+     23.29,
+     23.45,
+     23.93,
+     22.16,
+     24.46,
+     23.12,
+     21.71,
+     27.8,
+     33.18,
+     28.71,
+     33.35
+    ],
+    "raw_ms_cached": [
+     0.57,
+     0.63,
+     0.65,
+     0.47,
+     0.81,
+     0.38,
+     0.36,
+     0.36,
+     0.41,
+     0.37,
+     0.48,
+     0.53,
+     0.37,
+     0.36,
+     0.38,
+     0.36,
+     0.55,
+     0.45,
+     0.65,
+     0.44
+    ]
+   },
+   {
+    "label": "https_example_com_query_fragment",
+    "real_url": "https://example.com/?q=1&r=2#frag",
+    "n": 20,
+    "success": 20,
+    "success_rate": 1,
+    "values": [
+     "example.com/?q=1&r=2#frag"
+    ],
+    "scheme_stripped": true,
+    "titles": [
+     "Example Domain - Brave"
+    ],
+    "ms_find_and_read": {
+     "n": 20,
+     "median": 43.66,
+     "p95": 508.1,
+     "min": 28.43,
+     "max": 796.95
+    },
+    "ms_cached_read": {
+     "n": 20,
+     "median": 0.75,
+     "p95": 1.15,
+     "min": 0.33,
+     "max": 1.21
+    },
+    "fg_true": 0,
+    "focus_true": 0,
+    "errors": [],
+    "raw_ms_full": [
+     508.1,
+     56.43,
+     45.6,
+     44.82,
+     39.49,
+     29.97,
+     28.43,
+     29.31,
+     29.26,
+     31.4,
+     32.46,
+     38.21,
+     35.43,
+     42.51,
+     74.82,
+     66.93,
+     796.95,
+     55.77,
+     148.98,
+     84.51
+    ],
+    "raw_ms_cached": [
+     1.09,
+     0.88,
+     0.6,
+     0.72,
+     0.43,
+     0.51,
+     0.4,
+     0.39,
+     0.33,
+     0.82,
+     0.5,
+     0.79,
+     0.38,
+     0.47,
+     0.95,
+     0.88,
+     1.21,
+     0.84,
+     1.15,
+     0.86
+    ]
+   },
+   {
+    "label": "https_example_org_root",
+    "real_url": "https://example.org/",
+    "n": 20,
+    "success": 20,
+    "success_rate": 1,
+    "values": [
+     "example.org"
+    ],
+    "scheme_stripped": true,
+    "titles": [
+     "Example Domain - Brave"
+    ],
+    "ms_find_and_read": {
+     "n": 20,
+     "median": 37.35,
+     "p95": 74.68,
+     "min": 24.8,
+     "max": 216.99
+    },
+    "ms_cached_read": {
+     "n": 20,
+     "median": 0.68,
+     "p95": 1.02,
+     "min": 0.31,
+     "max": 26.04
+    },
+    "fg_true": 0,
+    "focus_true": 0,
+    "errors": [],
+    "raw_ms_full": [
+     216.99,
+     38.45,
+     74.68,
+     45.87,
+     38.71,
+     34.66,
+     44.16,
+     56.95,
+     39.01,
+     38.8,
+     39.54,
+     36.25,
+     32.57,
+     29.61,
+     28.77,
+     29.42,
+     33.29,
+     25.54,
+     31.36,
+     24.8
+    ],
+    "raw_ms_cached": [
+     1.02,
+     0.84,
+     0.91,
+     0.88,
+     0.69,
+     0.66,
+     0.79,
+     26.04,
+     0.73,
+     0.77,
+     0.95,
+     0.52,
+     0.52,
+     0.42,
+     0.54,
+     0.61,
+     0.56,
+     0.36,
+     0.55,
+     0.31
+    ]
+   }
+  ],
+  "document_element": [
+   {
+    "label": "http_local_path_query_fragment",
+    "n": 5,
+    "success": 5,
+    "doc_values": [
+     "http://127.0.0.1:59222/p/video/watch?v=1&t=2#frag"
+    ],
+    "bar_values": [
+     "127.0.0.1:59222/p/video/watch?v=1&t=2#frag"
+    ],
+    "errors": [],
+    "ms_doc": {
+     "n": 5,
+     "median": 29.42,
+     "p95": 112.38,
+     "min": 22.34,
+     "max": 112.38
+    }
+   },
+   {
+    "label": "https_example_com_query_fragment",
+    "n": 5,
+    "success": 5,
+    "doc_values": [
+     "https://example.com/?q=1&r=2#frag"
+    ],
+    "bar_values": [
+     "example.com/?q=1&r=2#frag"
+    ],
+    "errors": [],
+    "ms_doc": {
+     "n": 5,
+     "median": 53.65,
+     "p95": 206.64,
+     "min": 47.46,
+     "max": 206.64
+    }
+   },
+   {
+    "label": "https_example_org_root",
+    "n": 5,
+    "success": 5,
+    "doc_values": [
+     "https://example.org/"
+    ],
+    "bar_values": [
+     "example.org"
+    ],
+    "errors": [],
+    "ms_doc": {
+     "n": 5,
+     "median": 51.26,
+     "p95": 141.18,
+     "min": 39.95,
+     "max": 141.18
+    }
+   }
+  ]
+ },
+ "shutdown_normal": {
+  "pids_seen": 9,
+  "force_killed_after_close": [
+   20360,
+   23336
+  ]
+ },
+ "private_ready": {
+  "ok": true,
+  "attempts": 1,
+  "value": "about:blank",
+  "mode": "ready",
+  "ms": 186.92529296875
+ },
+ "private": {
+  "launched_with": "--incognito",
+  "states": [
+   {
+    "label": "http_local_path_query_fragment",
+    "real_url": "http://127.0.0.1:59222/p/video/watch?v=1&t=2#frag",
+    "n": 10,
+    "success": 10,
+    "success_rate": 1,
+    "values": [
+     "127.0.0.1:59222/p/video/watch?v=1&t=2#frag"
+    ],
+    "scheme_stripped": true,
+    "titles": [
+     "Xem video B - Brave"
+    ],
+    "ms_find_and_read": {
+     "n": 10,
+     "median": 28.24,
+     "p95": 145.3,
+     "min": 23.61,
+     "max": 145.3
+    },
+    "ms_cached_read": {
+     "n": 10,
+     "median": 0.45,
+     "p95": 0.89,
+     "min": 0.38,
+     "max": 0.89
+    },
+    "fg_true": 10,
+    "focus_true": 10,
+    "errors": [],
+    "raw_ms_full": [
+     145.3,
+     28.62,
+     23.99,
+     27.99,
+     23.61,
+     40.45,
+     24.31,
+     44.19,
+     27.82,
+     28.49
+    ],
+    "raw_ms_cached": [
+     0.51,
+     0.41,
+     0.38,
+     0.89,
+     0.38,
+     0.86,
+     0.38,
+     0.42,
+     0.47,
+     0.64
+    ]
+   },
+   {
+    "label": "https_example_com_query_fragment",
+    "real_url": "https://example.com/?q=1&r=2#frag",
+    "n": 10,
+    "success": 10,
+    "success_rate": 1,
+    "values": [
+     "example.com/?q=1&r=2#frag"
+    ],
+    "scheme_stripped": true,
+    "titles": [
+     "Example Domain - Brave"
+    ],
+    "ms_find_and_read": {
+     "n": 10,
+     "median": 29.09,
+     "p95": 118.44,
+     "min": 28.33,
+     "max": 118.44
+    },
+    "ms_cached_read": {
+     "n": 10,
+     "median": 0.45,
+     "p95": 0.78,
+     "min": 0.35,
+     "max": 0.78
+    },
+    "fg_true": 10,
+    "focus_true": 10,
+    "errors": [],
+    "raw_ms_full": [
+     118.44,
+     33.15,
+     28.55,
+     43.7,
+     28.96,
+     29.22,
+     28.9,
+     31.68,
+     28.33,
+     28.85
+    ],
+    "raw_ms_cached": [
+     0.55,
+     0.4,
+     0.55,
+     0.78,
+     0.35,
+     0.58,
+     0.43,
+     0.44,
+     0.36,
+     0.45
+    ]
+   },
+   {
+    "label": "https_example_org_root",
+    "real_url": "https://example.org/",
+    "n": 10,
+    "success": 10,
+    "success_rate": 1,
+    "values": [
+     "example.org"
+    ],
+    "scheme_stripped": true,
+    "titles": [
+     "Example Domain - Brave"
+    ],
+    "ms_find_and_read": {
+     "n": 10,
+     "median": 25.47,
+     "p95": 107.05,
+     "min": 24.4,
+     "max": 107.05
+    },
+    "ms_cached_read": {
+     "n": 10,
+     "median": 0.49,
+     "p95": 0.89,
+     "min": 0.39,
+     "max": 0.89
+    },
+    "fg_true": 10,
+    "focus_true": 10,
+    "errors": [],
+    "raw_ms_full": [
+     107.05,
+     25.11,
+     24.77,
+     35.37,
+     30.2,
+     24.41,
+     25.16,
+     62.4,
+     25.78,
+     24.4
+    ],
+    "raw_ms_cached": [
+     0.51,
+     0.39,
+     0.46,
+     0.75,
+     0.6,
+     0.41,
+     0.49,
+     0.89,
+     0.49,
+     0.39
+    ]
+   }
+  ],
+  "document_element": [
+   {
+    "label": "http_local_path_query_fragment",
+    "n": 5,
+    "success": 5,
+    "doc_values": [
+     "http://127.0.0.1:59222/p/video/watch?v=1&t=2#frag"
+    ],
+    "bar_values": [
+     "127.0.0.1:59222/p/video/watch?v=1&t=2#frag"
+    ],
+    "errors": [],
+    "ms_doc": {
+     "n": 5,
+     "median": 45.15,
+     "p95": 130.45,
+     "min": 37.8,
+     "max": 130.45
+    }
+   },
+   {
+    "label": "https_example_com_query_fragment",
+    "n": 5,
+    "success": 5,
+    "doc_values": [
+     "https://example.com/?q=1&r=2#frag"
+    ],
+    "bar_values": [
+     "example.com/?q=1&r=2#frag"
+    ],
+    "errors": [],
+    "ms_doc": {
+     "n": 5,
+     "median": 31.37,
+     "p95": 123.39,
+     "min": 28.35,
+     "max": 123.39
+    }
+   },
+   {
+    "label": "https_example_org_root",
+    "n": 5,
+    "success": 5,
+    "doc_values": [
+     "https://example.org/"
+    ],
+    "bar_values": [
+     "example.org"
+    ],
+    "errors": [],
+    "ms_doc": {
+     "n": 5,
+     "median": 30.68,
+     "p95": 118.39,
+     "min": 24.75,
+     "max": 118.39
+    }
+   }
+  ]
+ },
+ "shutdown_private": {
+  "pids_seen": 9,
+  "force_killed_after_close": []
+ },
+ "extension_load": {
+  "flag": "--load-extension=<unpacked MV3 dir with windows.onFocusChanged service worker>",
+  "targets_with_extension_scheme": [
+   {
+    "type": "service_worker",
+    "url": "chrome-extension://lopcdlblpchcjkfbaijlhmpcmbkhbjce/sw.js"
+   }
+  ],
+  "loaded": true,
+  "cdp_loadUnpacked": {
+   "ok": true,
+   "r": {
+    "id": "lopcdlblpchcjkfbaijlhmpcmbkhbjce"
+   }
+  }
+ },
+ "shutdown_ext": {
+  "pids_seen": 13,
+  "force_killed_after_close": [
+   29556,
+   30128,
+   21320
+  ]
+ },
+ "pids_started": [
+  20360,
+  22912,
+  29556
+ ]
+}

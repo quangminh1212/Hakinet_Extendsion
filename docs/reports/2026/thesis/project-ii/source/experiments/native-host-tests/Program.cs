@@ -228,6 +228,13 @@ internal sealed class FunctionalTests
             var (r, n, clean, ex) = OneShot(h => h.SendRequest("https://a.com/", type: "other"));
             return (Str(r, "Ok") == "False" && Str(r, "Error") == "Unsupported native message type" && clean, Fmt(r), n);
         });
+        Case("NH-29", "type=focusLost được ghi nhận cục bộ, không chuyển qua pipe", "type=\"focusLost\" (không có url)", "Ok=true và máy chủ giả không nhận thêm IpcMessage", () =>
+        {
+            var before = srv.Snapshot().Length;
+            var (r, n, clean, ex) = OneShot(h => h.SendJson("{\"type\":\"focusLost\",\"browser\":\"chromium\",\"timestamp\":1760000000000}"));
+            var forwarded = srv.Snapshot().Length - before;
+            return (Str(r, "Ok") == "True" && forwarded == 0 && clean, Fmt(r) + $", chuyển tiếp={forwarded}", n);
+        });
         Case("NH-06", "type không phân biệt hoa thường (OrdinalIgnoreCase)", "type=\"ACTIVETAB\"", "Ok=true", () =>
         {
             var (r, n, clean, ex) = OneShot(h => h.SendRequest("https://a.com/", type: "ACTIVETAB"));
@@ -411,7 +418,6 @@ internal sealed class FunctionalTests
         srv.Stop();
         var doc = new
         {
-            runAt = DateTimeOffset.Now.ToString("o"),
             hostExe = exe,
             total = results.Count,
             passed = results.Count(r => r.Pass),
@@ -492,7 +498,6 @@ internal sealed class PerfTests
 
         var doc = new
         {
-            runAt = DateTimeOffset.Now.ToString("o"),
             note = "Máy chủ pipe giả phản hồi tức thời; số liệu không phản ánh độ trễ của agent-svc thật.",
             roundTripMs = Stats(rt),
             roundTripConfig = new { warmup = warm, samples, blockedFraction = 0.1 },

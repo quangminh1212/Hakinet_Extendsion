@@ -43,10 +43,12 @@ const rnd = (o, d = 2) => { if (o === null || o === undefined) return o; if (typ
   // ---- chạy service worker thật trên từng kịch bản (gốc và bỏ khử trùng), có và không cho phép ẩn danh ----
   const worlds = {};
   for (const inc of [false, true]) for (const sc of scs) {
-    const orig = await M.play(sc, undefined, { incAllowed: inc });
+    const orig = await M.play(sc, M.original(), { incAllowed: inc });
+    const fx = await M.play(sc, undefined, { incAllowed: inc });
     const nd = await M.play(sc, M.noDedupe(), { incAllowed: inc });
     for (const k of ['truthUrl', 'fgUrl', 'seenFocus', 'lastInput', 'locked', 'audFg']) if (JSON.stringify(orig.world[k]) !== JSON.stringify(nd.world[k])) throw new Error('thế giới khác nhau giữa hai biến thể: ' + sc.id + ' ' + k);
-    worlds[sc.id + '|' + inc] = { orig, nd };
+    for (const k of ['truthUrl', 'fgUrl', 'seenFocus', 'lastInput', 'locked', 'audFg']) if (JSON.stringify(orig.world[k]) !== JSON.stringify(fx.world[k])) throw new Error('thế giới khác nhau giữa bản gốc và bản đã sửa: ' + k);
+    worlds[sc.id + '|' + inc] = { orig, nd, fx };
   }
 
   // ---- đánh giá một chiến lược trên tất cả kịch bản, trung bình qua các lần chạy (độ lệch pha/hạt giống) ----
@@ -78,6 +80,7 @@ const rnd = (o, d = 2) => { if (o === null || o === undefined) return o; if (typ
   const fromUrl = (lab) => { const d = hostLab(lab); return { urlLab: lab, domLab: d, urlTot: M.totalsOf(lab), domTot: M.totalsOf(d) }; };
   const SPECS = {
     S1: (p = {}) => ({ runs: 1, inc: p.inc, estimate: (sc, wd, r, T) => fromUrl(M.s1Labels(wd.orig.posts, T)) }),
+    S1f: (p = {}) => ({ runs: 1, inc: p.inc, estimate: (sc, wd, r, T) => fromUrl(M.s1Labels(wd.fx.posts, T)) }),
     S1d: (p = {}) => ({ runs: 1, inc: p.inc, estimate: (sc, wd, r, T) => fromUrl(M.s1Labels(wd.nd.posts, T)) }),
     S2o: (p = {}) => ({ runs: 1, inc: p.inc, estimate: (sc, wd, r, T) => fromUrl(M.s2Labels(wd.orig.posts, wd.orig.world, T, p.idleT || 60, false)) }),
     S2: (p = {}) => ({ runs: 1, inc: p.inc, estimate: (sc, wd, r, T) => fromUrl(M.s2Labels(wd.nd.posts, wd.nd.world, T, p.idleT || 60, false)) }),
@@ -87,11 +90,11 @@ const rnd = (o, d = 2) => { if (o === null || o === undefined) return o; if (typ
     S5: (p = {}) => ({ runs: 1, estimate: (sc, wd, r, T) => { const l = M.s5Eval(wd.orig.world, T, p.dW ?? HD.write.median, p.dD ?? HD.duration.median, !!p.flush); return { urlLab: l.url, domLab: l.dom, urlTot: l.totals, domTot: M.domTotals(l.totals) }; } }),
   };
   const NAMES = {
-    S1: 'S1 sự kiện kích hoạt tab của tiện ích hiện tại (mã gốc)', S1d: 'S1d như S1 nhưng bỏ khử trùng theo tab', S2o: 'S2o mã gốc + tín hiệu tiêu điểm/rảnh', S2: 'S2 bỏ khử trùng + tiêu điểm/rảnh (T=60 s)', S2x: 'S2x như S2, không cắt rảnh khi tab tiền cảnh đang phát tiếng',
+    S1: 'S1 sự kiện kích hoạt tab của tiện ích hiện tại (mã gốc)', S1f: 'S1f như S1 nhưng chạy mã đã sửa (khử trùng theo lần gửi gần nhất, tín hiệu focusLost)', S1d: 'S1d như S1 nhưng bỏ khử trùng theo tab', S2o: 'S2o mã gốc + tín hiệu tiêu điểm/rảnh', S2: 'S2 bỏ khử trùng + tiêu điểm/rảnh (T=60 s)', S2x: 'S2x như S2, không cắt rảnh khi tab tiền cảnh đang phát tiếng',
     S3_1: 'S3 thăm dò tiêu đề N=1 s', S3_5: 'S3 thăm dò tiêu đề N=5 s', S3_15: 'S3 thăm dò tiêu đề N=15 s', S4: 'S4 chỉ DNS (TTL 300 s, không DoH, không nhiễu)', S5: 'S5 lịch sử trình duyệt, đọc tại thời điểm T', S5f: 'S5f lịch sử, giả sử đóng trình duyệt tại T (cận trên)',
   };
   const main = {
-    S1: evalSpec(SPECS.S1()), S1d: evalSpec(SPECS.S1d()), S2o: evalSpec(SPECS.S2o()), S2: evalSpec(SPECS.S2()), S2x: evalSpec(SPECS.S2x()),
+    S1: evalSpec(SPECS.S1()), S1f: evalSpec(SPECS.S1f()), S1d: evalSpec(SPECS.S1d()), S2o: evalSpec(SPECS.S2o()), S2: evalSpec(SPECS.S2()), S2x: evalSpec(SPECS.S2x()),
     S3_1: evalSpec(SPECS.S3({ N: 1 })), S3_5: evalSpec(SPECS.S3({ N: 5 })), S3_15: evalSpec(SPECS.S3({ N: 15 })),
     S4: evalSpec(SPECS.S4()), S5: evalSpec(SPECS.S5()), S5f: evalSpec(SPECS.S5({ flush: true })),
   };
@@ -123,7 +126,7 @@ const rnd = (o, d = 2) => { if (o === null || o === undefined) return o; if (typ
       env.addTab(mk(1, 10, 'https://a.example/')); env.addTab(mk(2, 10, 'https://b.example/', false)); await env.load(); return env;
     };
     const out = {};
-    for (const [name, src] of [['original', undefined], ['noDedupe', M.noDedupe()]]) {
+    for (const [name, src] of [['original', M.original()], ['noDedupe', M.noDedupe()], ['fixed', undefined]]) {
       const e = await mkEnv(src); const n0 = e.posts.length;
       e.ev.winOnFocus.fire(-1); await flush(); const afterBlur = e.posts.length;
       e.ev.winOnFocus.fire(10); await flush(); const afterRefocus = e.posts.length;
@@ -139,6 +142,7 @@ const rnd = (o, d = 2) => { if (o === null || o === undefined) return o; if (typ
       serviceWorkerSourceMentionsIdle: !noIdle, manifestPermissions: manifest.permissions, loadsWithoutChromeIdle: true,
       focusLostEmitsMessage: out.original.postsAfterFocusLost > 0, focusLostEmitsMessageEvenWithoutDedupe: out.noDedupe.postsAfterFocusLost > 0,
       returnToSameTabAfterOtherTabEmitsMessage: out.original.abaSequencePosts.length === 3,
+      fixedFocusLostMessages: out.fixed.postsAfterFocusLost, fixedRefocusMessages: out.fixed.postsAfterRefocusSameTab, fixedAbaSequencePosts: out.fixed.abaSequencePosts,
       messageFields: ['type', 'url', 'title', 'tabId', 'windowId', 'browser', 'timestamp'],
     };
     return out;
@@ -154,7 +158,7 @@ const rnd = (o, d = 2) => { if (o === null || o === undefined) return o; if (typ
 
   const out = {
     experiment: 'time-accounting: mô hình tính thời lượng xem theo tab (MÔ PHỎNG TRÊN MÔ HÌNH, không phải đo trên người dùng thật)',
-    runAt: new Date().toISOString(), node: process.version, os: `${os.type()} ${os.release()} ${os.arch()}`,
+    node: process.version, os: `${os.type()} ${os.release()} ${os.arch()}`,
     serviceWorkerSource: 'module/hakiextendsion/service_worker.js nạp nguyên văn qua service-worker-tests/harness.js (chrome giả, đồng hồ Date.now giả theo giây mô phỏng)',
     model: {
       overview: 'Mỗi kịch bản là chuỗi thao tác người dùng theo giây. Chân lý theo giây: URL của tab đang active trong cửa sổ đang giữ tiêu điểm khi người dùng có mặt (không rảnh, không khóa màn hình); ngược lại là null. Cùng chuỗi thao tác được đưa dưới dạng sự kiện chrome.* vào service_worker.js thật (S1, S2) và dưới dạng tín hiệu giả lập cho S3, S4, S5.',

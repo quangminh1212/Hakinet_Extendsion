@@ -7,7 +7,7 @@ const fs = require('fs');
 const path = require('path');
 const os = require('os');
 const { createEnv, flush } = require('./harness');
-const { noDedupe } = require('./variants');
+const { noDedupe, original } = require('./variants');
 
 const mk = (o = {}) => Object.assign({ id: 1, windowId: 10, active: true, url: 'https://example.com/', title: 'Example' }, o);
 
@@ -78,11 +78,11 @@ async function runVariant(src, sc) {
   const REPS = 20;
   const out = [];
   for (const sc of scenarios) {
-    const orig = await runVariant(undefined, sc);
+    const orig = await runVariant(original(), sc);
     const abl = await runVariant(noDedupe(), sc);
     let stable = true;
     for (let i = 0; i < REPS; i++) {
-      const o = await runVariant(undefined, sc), a = await runVariant(noDedupe(), sc);
+      const o = await runVariant(original(), sc), a = await runVariant(noDedupe(), sc);
       if (o.posts !== orig.posts || a.posts !== abl.posts || o.events !== orig.events) stable = false;
     }
     out.push({
@@ -94,10 +94,10 @@ async function runVariant(src, sc) {
     });
   }
   const doc = {
-    experiment: 'E1 dedupe ablation', runAt: new Date().toISOString(), node: process.version,
+    experiment: 'E1 dedupe ablation', node: process.version,
     os: `${os.type()} ${os.release()} ${os.arch()}`, cpu: os.cpus()[0].model, repetitions: REPS, warmup: 0,
     note: 'Số đếm xác định (không đo thời gian); chuỗi sự kiện là tổng hợp theo thứ tự sự kiện API, không ghi từ trình duyệt thật.',
-    variants: { original: 'module/hakiextendsion/service_worker.js', noDedupe: 'bản gốc bỏ khối previousUrl === tab.url (variants.js)' },
+    variants: { original: 'baseline/service_worker.v1.0.0.js (bản đã phát hành, đóng băng)', noDedupe: 'bản gốc bỏ khối previousUrl === tab.url (variants.js)' },
     scenarios: out,
   };
   fs.writeFileSync(path.join(__dirname, '../results/dedupe-ablation.json'), JSON.stringify(doc, null, 2), 'utf8');

@@ -1,0 +1,101 @@
+{\scriptsize\setlength{\tabcolsep}{3pt}\setstretch{1.0}\begin{longtable}{@{}L{1.5cm}L{6.2cm}L{5.3cm}L{1.1cm}@{}}
+\caption{Các ca kiểm thử đã chạy trên bản 1.0.0 (57 ca dịch vụ nền, 28 ca \nativehost{})}\label{tab:4-ds-ca}\\
+\toprule
+\textbf{Mã ca} & \textbf{Nội dung kiểm thử} & \textbf{Kết quả mong đợi} & \textbf{Kết quả}\\
+\midrule
+\endfirsthead
+\multicolumn{4}{@{}l}{\textit{Bảng \thetable{} (tiếp theo)}}\\
+\toprule
+\textbf{Mã ca} & \textbf{Nội dung kiểm thử} & \textbf{Kết quả mong đợi} & \textbf{Kết quả}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\endlastfoot
+\code{SW-U01} & URL nội bộ hoặc không hợp lệ bị bỏ qua & không gửi & Đạt\\
+\code{SW-U02} & URL nội bộ hoặc không hợp lệ bị bỏ qua & không gửi & Đạt\\
+\code{SW-U03} & URL nội bộ hoặc không hợp lệ bị bỏ qua & không gửi & Đạt\\
+\code{SW-U04} & URL nội bộ hoặc không hợp lệ bị bỏ qua & không gửi & Đạt\\
+\code{SW-U05} & URL nội bộ hoặc không hợp lệ bị bỏ qua & không gửi & Đạt\\
+\code{SW-U06} & URL nội bộ hoặc không hợp lệ bị bỏ qua & không gửi & Đạt\\
+\code{SW-U07} & URL nội bộ hoặc không hợp lệ bị bỏ qua & không gửi & Đạt\\
+\code{SW-U08} & URL web hợp lệ được gửi & gửi 1 thông điệp & Đạt\\
+\code{SW-U09} & URL web hợp lệ được gửi & gửi 1 thông điệp & Đạt\\
+\code{SW-U10} & URL nội bộ hoặc không hợp lệ bị bỏ qua & không gửi & Đạt\\
+\code{SW-U11} & URL nội bộ hoặc không hợp lệ bị bỏ qua & không gửi & Đạt\\
+\code{SW-U12} & URL nội bộ hoặc không hợp lệ bị bỏ qua & không gửi & Đạt\\
+\code{SW-U13} & URL nội bộ hoặc không hợp lệ bị bỏ qua & không gửi & Đạt\\
+\code{SW-U14} & URL nội bộ hoặc không hợp lệ bị bỏ qua & không gửi & Đạt\\
+\code{SW-U15} & URL nội bộ hoặc không hợp lệ bị bỏ qua & không gửi & Đạt\\
+\code{SW-U16} & URL nội bộ hoặc không hợp lệ bị bỏ qua & không gửi & Đạt\\
+\code{SW-U17} & URL web hợp lệ được gửi & gửi 1 thông điệp & Đạt\\
+\code{SW-U18} & URL web hợp lệ được gửi & gửi 1 thông điệp & Đạt\\
+\code{SW-X01} & Đặc tính: scheme không thuộc danh sách tiền tố nội bộ vẫn được gửi (cơ chế danh sách đen) & gửi 1 thông điệp (không khớp tiền tố nào) & Đạt\\
+\code{SW-X02} & Đặc tính: scheme không thuộc danh sách tiền tố nội bộ vẫn được gửi (cơ chế danh sách đen) & gửi 1 thông điệp (không khớp tiền tố nào) & Đạt\\
+\code{SW-X03} & Đặc tính: scheme không thuộc danh sách tiền tố nội bộ vẫn được gửi (cơ chế danh sách đen) & gửi 1 thông điệp (không khớp tiền tố nào) & Đạt\\
+\code{SW-X04} & Đặc tính: scheme không thuộc danh sách tiền tố nội bộ vẫn được gửi (cơ chế danh sách đen) & gửi 1 thông điệp (không khớp tiền tố nào) & Đạt\\
+\code{SW-X05} & Đặc tính: scheme không thuộc danh sách tiền tố nội bộ vẫn được gửi (cơ chế danh sách đen) & gửi 1 thông điệp (không khớp tiền tố nào) & Đạt\\
+\code{SW-D01} & Cùng URL hai lần trên một tab chỉ gửi một thông điệp & 1 thông điệp & Đạt\\
+\code{SW-D02} & Đổi URL trong cùng tab thì gửi lại & 2 thông điệp (A, B) & Đạt\\
+\code{SW-D03} & Khử trùng độc lập giữa các tab & 2 thông điệp & Đạt\\
+\code{SW-D04} & onRemoved xóa ghi nhớ của tab & 2 thông điệp & Đạt\\
+\code{SW-D05} & onReplaced xóa ghi nhớ của tab bị thay và gửi tab thay thế & tabId lần lượt 1, 2, 1 & Đạt\\
+\code{SW-A01} & Tab không active không gửi (onUpdated) & không gửi & Đạt\\
+\code{SW-A02} & Tab không active không gửi (onActivated rồi tabs.get) & không gửi & Đạt\\
+\code{SW-A03} & onActivated gửi tab đang active & 1 thông điệp & Đạt\\
+\code{SW-A04} & onUpdated không có url và không có status=complete bị bỏ qua & không gửi & Đạt\\
+\code{SW-A05} & onUpdated với status=complete gửi khi tab active & 1 thông điệp & Đạt\\
+\code{SW-A06} & tabs.get từ chối (tab đã đóng) được nuốt lỗi & không gửi, không ngoại lệ & Đạt\\
+\code{SW-W01} & windows.onFocusChanged với WINDOW\_ID\_NONE không truy vấn và không gửi & không gửi & Đạt\\
+\code{SW-W02} & windows.onFocusChanged với cửa sổ hợp lệ gửi tab active & 1 thông điệp, windowId=10 & Đạt\\
+\code{SW-W03} & Khi nạp, scanFocusedWindow gửi tab của cửa sổ đang focus & chỉ URL của cửa sổ 11 & Đạt\\
+\code{SW-W04} & windows.getAll lỗi lúc khởi động được nuốt lỗi & nạp thành công, không gửi & Đạt\\
+\code{SW-N01} & webNavigation.onCommitted bỏ qua frame con & không gửi & Đạt\\
+\code{SW-N02} & webNavigation.onCommitted với frameId 0 gửi tab & 1 thông điệp & Đạt\\
+\code{SW-N03} & onHistoryStateUpdated (SPA) chỉ xử lý frameId 0 & 0 rồi 1 thông điệp & Đạt\\
+\code{SW-C01} & Cấu trúc thông điệp gửi đi & type=activeTab, url, title, tabId=7, windowId=3, browser=chromium, timestamp nguyên; tên host com.hakinet.kids.browser & Đạt\\
+\code{SW-C02} & Giá trị mặc định: title thiếu thành chuỗi rỗng, tabId/windowId không nguyên thành -1 & title="", tabId=-1, windowId=-1 & Đạt\\
+\code{SW-C03} & Tái sử dụng một cổng native cho nhiều thông điệp & connectNative gọi 1 lần, 3 thông điệp & Đạt\\
+\code{SW-C04} & Kết nối native thất bại: ghi cảnh báo, không ném ngoại lệ, tự kết nối lại ở lần gửi sau & lần 1 không gửi; lần 2 kết nối lại và gửi B; 1 cảnh báo & Đạt\\
+\code{SW-C05} & Điểm yếu thực tế: URL gặp lỗi kết nối bị coi là đã gửi nên không được gửi lại & thiết kế lý tưởng: gửi lại A ở lần 2 (1 thông điệp) & \textbf{Không đạt}\\
+\code{SW-C06} & onDisconnect đặt lại cổng; lần gửi sau kết nối lại & connectNative 2 lần, 2 thông điệp & Đạt\\
+\code{SW-C07} & postMessage ném lỗi: ngắt cổng và kết nối lại ở lần sau & cổng 1 bị disconnect; B gửi qua cổng 2; 1 cảnh báo & Đạt\\
+\code{SW-C08} & onDisconnect trễ của cổng cũ không xóa cổng mới (so sánh nativePort === port) & chỉ 2 lần connectNative & Đạt\\
+\code{SW-C09} & Điểm yếu thực tế: URL gặp lỗi postMessage bị coi là đã gửi nên không được gửi lại & thiết kế lý tưởng: gửi lại A (1 thông điệp) & \textbf{Không đạt}\\
+\code{SW-C10} & Mã không đăng ký trình nhận phản hồi từ host (không có port.onMessage) & không có (Blocked trong phản hồi không được extension sử dụng) & Đạt\\
+\code{SW-B01} & chrome.runtime có mặt thì dùng chrome & gửi bình thường & Đạt\\
+\code{SW-B02} & Chỉ có browser (Cốc Cốc) thì dùng browser & nạp và gửi bình thường & Đạt\\
+\code{SW-B03} & chrome tồn tại nhưng thiếu runtime thì dùng browser & nạp và gửi bình thường & Đạt\\
+\code{SW-B04} & Không có không gian tên nào: nạp ném TypeError (ghi nhận hành vi) & TypeError khi nạp & Đạt\\
+\code{SW-E01} & Đăng ký đúng 9 trình lắng nghe sự kiện, mỗi loại một lần & 9 sự kiện, mỗi sự kiện 1 & Đạt\\
+\code{SW-E02} & Hai tab liên tiếp không trộn lẫn tabId & tabId khớp URL & Đạt\\
+\code{NH-01} & Thông điệp hợp lệ, serverCode=0 trả Ok và Blocked=false & Ok=true, Blocked=false, Url được lặp lại, Error rỗng & Đạt\\
+\code{NH-02} & serverCode=1 trả Blocked=true & Ok=true, Blocked=true & Đạt\\
+\code{NH-03} & Gói IpcMessage gửi tới agent: clientCode=WEB(7), clientMessage=URL, correlationId 32 ký tự hex & clientCode=7, clientMessage khớp URL, correlationId dạng Guid N & Đạt\\
+\code{NH-04} & Thông điệp đầy đủ như service worker gửi (có timestamp, trường lạ được bỏ qua) & Ok=true & Đạt\\
+\code{NH-05} & type sai bị từ chối & Ok=false, Error=Unsupported native message type & Đạt\\
+\code{NH-06} & type không phân biệt hoa thường (OrdinalIgnoreCase) & Ok=true & Đạt\\
+\code{NH-07} & url rỗng bị từ chối & Ok=false, Error=Active tab URL is empty & Đạt\\
+\code{NH-08} & url chỉ gồm khoảng trắng bị từ chối & Ok=false, Error=Active tab URL is empty & Đạt\\
+\code{NH-09} & Thiếu trường url bị từ chối & Ok=false, Error=Active tab URL is empty & Đạt\\
+\code{NH-10} & JSON hỏng trả lỗi xử lý, tiến trình vẫn tiếp tục phục vụ thông điệp sau & phản hồi 1: Ok=false; phản hồi 2: Ok=true & Đạt\\
+\code{NH-11} & JSON literal null trả lỗi thông điệp rỗng & Ok=false, Error=Empty native message & Đạt\\
+\code{NH-12} & Độ dài 0: host dừng, không phản hồi, không ghi rác ra stdout & thoát mã 0, stdout 0 byte & Đạt\\
+\code{NH-13} & Độ dài vượt 1 MiB (1048577): host dừng, không đọc payload & thoát mã 0, stdout 0 byte, stderr nêu lỗi độ dài & Đạt\\
+\code{NH-14} & Độ dài âm (0xFFFFFFFF): host dừng & thoát mã 0, stdout 0 byte & Đạt\\
+\code{NH-15} & Payload đúng 1 MiB (biên trên) được chấp nhận & Ok=true (hoặc lỗi chuyển tiếp có kiểm soát), không treo & Đạt\\
+\code{NH-16} & Luồng bị cắt giữa payload: host dừng, không phản hồi & thoát mã 0, stdout 0 byte, stderr báo kết thúc giữa thông điệp & Đạt\\
+\code{NH-17} & Luồng bị cắt giữa 4 byte độ dài (2 byte): host dừng & thoát mã 0, stdout 0 byte & Đạt\\
+\code{NH-18} & EOF sạch (đóng stdin ngay): host thoát mã 0, không ghi gì & thoát mã 0, stdout 0 byte, stderr rỗng & Đạt\\
+\code{NH-19} & Nhiều thông điệp liên tiếp trong một tiến trình, thứ tự phản hồi đúng (50 thông điệp xen kẽ chặn/không chặn) & 50 phản hồi theo thứ tự, Blocked khớp, một lần kết nối pipe & Đạt\\
+\code{NH-20} & Tiếng Việt/Unicode trong URL và title đi nguyên vẹn tới agent và trả lại & máy chủ nhận đúng chuỗi, Url phản hồi giống hệt & Đạt\\
+\code{NH-21} & URL không có scheme vẫn được chuyển tiếp (host không kiểm tra định dạng URL) & Ok=true (ghi nhận hành vi) & Đạt\\
+\code{NH-22} & Hai khung ghi liền trong một lần ghi (gộp gói) đều được trả lời & 2 phản hồi đúng thứ tự & Đạt\\
+\code{NH-23} & Khung bị phân mảnh từng byte vẫn được ghép đúng & Ok=true & Đạt\\
+\code{NH-24} & Không có thông điệp nào bị chặn bởi stderr: chẩn đoán đi stderr, stdout chỉ chứa khung giao thức & stdout toàn khung hợp lệ (stray=0), stderr có nhật ký lỗi & Đạt\\
+\code{NH-25} & Máy chủ không phản hồi: hết hạn sau khoảng 5 giây, trả lỗi, host vẫn sống & Ok=false, Error=agent-svc IPC response timed out, 4.8-6.5 s & Đạt\\
+\code{NH-26} & Pipe agent-svc không tồn tại: trả lỗi sau thời gian chờ kết nối (<= 3 s cộng chi phí khởi tạo) & Ok=false, Error=agent-svc IPC pipe is not available & Đạt\\
+\code{NH-27} & Pipe có mặt sau khi lỗi: cùng tiến trình tự kết nối lại ở thông điệp sau & phản hồi 1 Ok=false; phản hồi 2 Ok=true & Đạt\\
+\code{NH-28} & Máy chủ ngắt giữa chừng: thông điệp sau báo lỗi, bật lại thì phục hồi & Ok: true, false, true & Đạt\\
+\end{longtable}}

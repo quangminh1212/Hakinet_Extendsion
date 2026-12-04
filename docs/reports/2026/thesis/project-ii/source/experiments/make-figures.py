@@ -50,8 +50,8 @@ def load(p):
 
 
 perf = load(RES / "native-host-perf.json")
-nh = load(RES / "native-host-tests.json")
-sw = load(RES / "service-worker-tests.json")
+nh = load(RES / "native-host-v1.0.0.json")
+sw = load(RES / "service-worker-v1.0.0.json")
 raw = perf["rawRoundTripMs"]
 cold = perf["coldStartRaw"]
 mem = perf["memory"]
@@ -317,8 +317,8 @@ def excerpt(src, a, b, out):
     (CODE / out).write_text("\n".join(seg) + "\n", encoding="utf-8")
 
 
-SWJ = MOD / "service_worker.js"
-PCS = MOD / "native-host" / "Program.cs"
+SWJ = EXP / "baseline" / "service_worker.v1.0.0.js"  # bản đã phát hành; mã nguồn hiện tại đã sửa, xem Chương 5
+PCS = EXP / "baseline" / "Program.v1.0.0.cs"
 excerpt(SWJ, 21, 28, "sw-istrackable.txt")
 excerpt(SWJ, 65, 95, "sw-sendactivetab.txt")
 excerpt(PCS, 56, 74, "host-readnative.txt")

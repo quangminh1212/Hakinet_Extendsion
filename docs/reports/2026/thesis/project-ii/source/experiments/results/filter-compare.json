@@ -1,6 +1,5 @@
 {
   "experiment": "filter compare (blacklist đo thật vs whitelist http/https tính trên cùng đầu vào)",
-  "runAt": "2026-12-03T00:25:07.304Z",
   "node": "v24.18.1",
   "note": "Cột blacklist lấy từ trường actual của service-worker-tests.json; cột whitelist là phép kiểm tra tiền tố, không phải mã phát hành.",
   "total": 23,

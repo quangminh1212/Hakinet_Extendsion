@@ -1,0 +1,1 @@
+{"manifest_version":3,"name":"nk-test","version":"1.0","background":{"service_worker":"sw.js"},"permissions":["alarms"],"host_permissions":["http://127.0.0.1/*"]}

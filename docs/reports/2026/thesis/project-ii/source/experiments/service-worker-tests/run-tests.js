@@ -59,6 +59,12 @@ T('SW-D03', 'D', 'Khử trùng độc lập giữa các tab', 'cùng URL trên t
   env.ev.tabsOnUpdated.fire(1, { url: t1.url }, t1); env.ev.tabsOnUpdated.fire(2, { url: t2.url }, t2); await flush();
   return { ok: env.posts.length === 2, actual: env.posts.length + ' thông điệp' };
 });
+T('SW-D06', 'D', 'Quay lại URL đã xem trước đó (A, B, A) thì gửi lại A', 'tab 1 URL A; tab 2 URL B; quay lại tab 1', '3 thông điệp (A, B, A)', async () => {
+  const env = createEnv(); await env.load(); const t1 = env.addTab(tab({ id: 1, url: 'https://a.com/' })), t2 = env.addTab(tab({ id: 2, url: 'https://b.com/' }));
+  env.ev.tabsOnUpdated.fire(1, { url: t1.url }, t1); await flush(); env.ev.tabsOnUpdated.fire(2, { url: t2.url }, t2); await flush();
+  env.ev.tabsOnUpdated.fire(1, { status: 'complete' }, t1); await flush();
+  return { ok: J(urls(env)) === J(['https://a.com/', 'https://b.com/', 'https://a.com/']), actual: J(urls(env)) };
+});
 T('SW-D04', 'D', 'onRemoved xóa ghi nhớ của tab', 'gửi A; onRemoved(1); gửi lại A trên tab id 1', '2 thông điệp', async () => {
   const env = createEnv(); await env.load(); const t = tab();
   env.ev.tabsOnUpdated.fire(1, { url: t.url }, t); await flush();
@@ -100,9 +106,14 @@ T('SW-A06', 'A', 'tabs.get từ chối (tab đã đóng) được nuốt lỗi',
 });
 
 // ---- Nhóm W: cửa sổ và khởi động ----
-T('SW-W01', 'W', 'windows.onFocusChanged với WINDOW_ID_NONE không truy vấn và không gửi', 'windowId = -1', 'không gửi', async () => {
+T('SW-W01', 'W', 'windows.onFocusChanged với WINDOW_ID_NONE không truy vấn tab và gửi đúng một thông điệp focusLost', 'windowId = -1', '1 thông điệp type=focusLost, không có url', async () => {
   const env = createEnv(); await env.load(); env.addTab(tab({ windowId: -1 })); env.ev.winOnFocus.fire(-1); await flush();
-  return { ok: env.posts.length === 0, actual: env.posts.length + ' thông điệp' };
+  return { ok: env.posts.length === 1 && env.posts[0].type === 'focusLost' && env.posts[0].url === undefined, actual: J(env.posts.map(p => [p.type, p.url])) };
+});
+T('SW-W05', 'W', 'Mất tiêu điểm rồi quay lại đúng tab cũ thì gửi lại URL', 'gửi A; focus = NONE; focus lại cửa sổ 10', '3 thông điệp: activeTab A, focusLost, activeTab A', async () => {
+  const env = createEnv(); await env.load(); const t = env.addTab(tab({ url: 'https://a.com/' }));
+  env.ev.tabsOnUpdated.fire(1, { url: t.url }, t); await flush(); env.ev.winOnFocus.fire(-1); await flush(); env.ev.winOnFocus.fire(10); await flush();
+  return { ok: J(env.posts.map(p => p.type)) === J(['activeTab', 'focusLost', 'activeTab']), actual: J(env.posts.map(p => [p.type, p.url])) };
 });
 T('SW-W02', 'W', 'windows.onFocusChanged với cửa sổ hợp lệ gửi tab active', 'windowId = 10', '1 thông điệp, windowId=10', async () => {
   const env = createEnv(); await env.load(); env.addTab(tab()); env.ev.winOnFocus.fire(10); await flush();
@@ -165,8 +176,8 @@ T('SW-C04', 'C', 'Kết nối native thất bại: ghi cảnh báo, không ném 
     return { ok: env.connectCalls === 2 && J(urls(env)) === '["https://b.com/"]' && env.warnings.length === 1,
       actual: `connect=${env.connectCalls}, posts=${J(urls(env))}, warn=${env.warnings.length}` };
   });
-T('SW-C05', 'C', 'Điểm yếu thực tế: URL gặp lỗi kết nối bị coi là đã gửi nên không được gửi lại', 'connectNative ném lỗi 1 lần; cùng URL A xuất hiện hai lần',
-  'thiết kế lý tưởng: gửi lại A ở lần 2 (1 thông điệp)', async () => {
+T('SW-C05', 'C', 'URL gặp lỗi kết nối không bị coi là đã gửi nên được gửi lại ở lần sau', 'connectNative ném lỗi 1 lần; cùng URL A xuất hiện hai lần',
+  'gửi lại A ở lần 2 (1 thông điệp)', async () => {
     const env = createEnv({ connectFailTimes: 1 }); await env.load();
     const t = tab({ url: 'https://a.com/' }); env.ev.tabsOnUpdated.fire(1, { url: t.url }, t); await flush();
     env.ev.tabsOnUpdated.fire(1, { status: 'complete' }, t); await flush();
@@ -194,8 +205,8 @@ T('SW-C08', 'C', 'onDisconnect trễ của cổng cũ không xóa cổng mới (
     env.ports[0].onDisconnect.fire(); t = tab({ url: 'https://c.com/' }); env.ev.tabsOnUpdated.fire(1, { url: t.url }, t); await flush();
     return { ok: env.connectCalls === 2 && env.posts.length === 2, actual: `connect=${env.connectCalls}, posts=${J(urls(env))}` };
   });
-T('SW-C09', 'C', 'Điểm yếu thực tế: URL gặp lỗi postMessage bị coi là đã gửi nên không được gửi lại', 'postMessage ném lỗi 1 lần; cùng URL A xuất hiện hai lần',
-  'thiết kế lý tưởng: gửi lại A (1 thông điệp)', async () => {
+T('SW-C09', 'C', 'URL gặp lỗi postMessage không bị coi là đã gửi nên được gửi lại ở lần sau', 'postMessage ném lỗi 1 lần; cùng URL A xuất hiện hai lần',
+  'gửi lại A (1 thông điệp)', async () => {
     const env = createEnv({ postThrowTimes: 1 }); await env.load();
     const t = tab({ url: 'https://a.com/' }); env.ev.tabsOnUpdated.fire(1, { url: t.url }, t); await flush();
     env.ev.tabsOnUpdated.fire(1, { status: 'complete' }, t); await flush();
@@ -243,7 +254,7 @@ T('SW-E02', 'E', 'Hai tab liên tiếp không trộn lẫn tabId', 'tab 1 URL A,
     out.push({ id: t.id, group: t.group, goal: t.goal, input: t.input, expected: t.expected, actual: r.actual, pass: !!r.ok });
     if (r.ok) pass++;
   }
-  const doc = { runAt: new Date().toISOString(), node: process.version, total: out.length, passed: pass, failed: out.length - pass, cases: out };
+  const doc = { node: process.version, total: out.length, passed: pass, failed: out.length - pass, cases: out };
   const outPath = process.env.HAKINET_RESULTS_OUT ? path.resolve(process.env.HAKINET_RESULTS_OUT) : path.join(__dirname, '../results/service-worker-tests.json');
   doc.source = require('./harness').SW_PATH;
   fs.writeFileSync(outPath, JSON.stringify(doc, null, 2), 'utf8');

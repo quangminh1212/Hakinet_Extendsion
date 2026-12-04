@@ -1,9 +1,8 @@
 {
-  "runAt": "2026-12-03T00:20:53.337Z",
   "node": "v24.18.1",
-  "total": 57,
-  "passed": 55,
-  "failed": 2,
+  "total": 59,
+  "passed": 59,
+  "failed": 0,
   "cases": [
     {
       "id": "SW-U01",
@@ -240,6 +239,15 @@
       "pass": true
     },
     {
+      "id": "SW-D06",
+      "group": "D",
+      "goal": "Quay lại URL đã xem trước đó (A, B, A) thì gửi lại A",
+      "input": "tab 1 URL A; tab 2 URL B; quay lại tab 1",
+      "expected": "3 thông điệp (A, B, A)",
+      "actual": "[\"https://a.com/\",\"https://b.com/\",\"https://a.com/\"]",
+      "pass": true
+    },
+    {
       "id": "SW-D04",
       "group": "D",
       "goal": "onRemoved xóa ghi nhớ của tab",
@@ -314,10 +322,19 @@
     {
       "id": "SW-W01",
       "group": "W",
-      "goal": "windows.onFocusChanged với WINDOW_ID_NONE không truy vấn và không gửi",
+      "goal": "windows.onFocusChanged với WINDOW_ID_NONE không truy vấn tab và gửi đúng một thông điệp focusLost",
       "input": "windowId = -1",
-      "expected": "không gửi",
-      "actual": "0 thông điệp",
+      "expected": "1 thông điệp type=focusLost, không có url",
+      "actual": "[[\"focusLost\",null]]",
+      "pass": true
+    },
+    {
+      "id": "SW-W05",
+      "group": "W",
+      "goal": "Mất tiêu điểm rồi quay lại đúng tab cũ thì gửi lại URL",
+      "input": "gửi A; focus = NONE; focus lại cửa sổ 10",
+      "expected": "3 thông điệp: activeTab A, focusLost, activeTab A",
+      "actual": "[[\"activeTab\",\"https://a.com/\"],[\"focusLost\",null],[\"activeTab\",\"https://a.com/\"]]",
       "pass": true
     },
     {
@@ -413,11 +430,11 @@
     {
       "id": "SW-C05",
       "group": "C",
-      "goal": "Điểm yếu thực tế: URL gặp lỗi kết nối bị coi là đã gửi nên không được gửi lại",
+      "goal": "URL gặp lỗi kết nối không bị coi là đã gửi nên được gửi lại ở lần sau",
       "input": "connectNative ném lỗi 1 lần; cùng URL A xuất hiện hai lần",
-      "expected": "thiết kế lý tưởng: gửi lại A ở lần 2 (1 thông điệp)",
-      "actual": "posts=0, connect=1",
-      "pass": false
+      "expected": "gửi lại A ở lần 2 (1 thông điệp)",
+      "actual": "posts=1, connect=2",
+      "pass": true
     },
     {
       "id": "SW-C06",
@@ -449,11 +466,11 @@
     {
       "id": "SW-C09",
       "group": "C",
-      "goal": "Điểm yếu thực tế: URL gặp lỗi postMessage bị coi là đã gửi nên không được gửi lại",
+      "goal": "URL gặp lỗi postMessage không bị coi là đã gửi nên được gửi lại ở lần sau",
       "input": "postMessage ném lỗi 1 lần; cùng URL A xuất hiện hai lần",
-      "expected": "thiết kế lý tưởng: gửi lại A (1 thông điệp)",
-      "actual": "posts=0",
-      "pass": false
+      "expected": "gửi lại A (1 thông điệp)",
+      "actual": "posts=1",
+      "pass": true
     },
     {
       "id": "SW-C10",
