@@ -47,6 +47,18 @@
 \usepackage{xcolor}
 \usepackage{graphicx}
 \usepackage{array,booktabs,longtable,tabularx,multirow,makecell}
+\setlength{\extrarowheight}{1pt}  % bảng kẻ khung: chữ không chạm đường kẻ
+% \grouprule: như \hline của longtable nhưng không cho ngắt trang tại nét kẻ,
+% dùng dưới hàng tiêu đề nhóm để hàng đó không bị bỏ lại cuối trang.
+\makeatletter
+\newcommand{\grouprule}{\noalign{\ifnum0=`}\fi\penalty\@M
+  \gdef\LT@sep{\penalty\@M\vskip-\arrayrulewidth}\global\let\@gtempa\@empty
+  \ifnum0=`{\fi}%
+  \multispan\LT@cols\unskip\leaders\hrule\@height\arrayrulewidth\hfill\cr
+  \noalign{\LT@sep}%
+  \multispan\LT@cols\unskip\leaders\hrule\@height\arrayrulewidth\hfill\cr
+  \noalign{\penalty\@M}}
+\makeatother
 \usepackage{enumitem}
 \setlist{nosep,leftmargin=*}
 \usepackage{float}

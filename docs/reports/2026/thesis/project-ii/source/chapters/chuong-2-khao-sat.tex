@@ -33,70 +33,71 @@ Từ định nghĩa suy ra năm tiêu chí mà một kênh quan sát phải đá
 
 \Bang{tab:2-ma-tran-kenh} đặt tám kênh cạnh nhau theo các tiêu chí ở \Muc{sec:2-bai-toan}. Mỗi ô có nhãn nguồn; ô trống nghĩa là tác giả chưa đo và không có nguồn đã đọc nêu. Giải thích kỹ thuật từng kênh nằm ở \Chuong{chap:tech}, còn các phép đo đầy đủ ở \Muc{sec:5-do-kenh} và \Muc{sec:5-mo-phong}.
 
-{\scriptsize\setlength{\tabcolsep}{2.5pt}\setstretch{1.0}\begin{longtable}{@{}L{1.5cm}L{2.8cm}L{2.4cm}L{2.7cm}L{1.7cm}L{3.0cm}@{}}
+{\scriptsize\setlength{\tabcolsep}{2.5pt}\setstretch{1.0}\begin{longtable}{|L{1.5cm}|L{2.8cm}|L{2.4cm}|L{2.7cm}|L{1.7cm}|L{2.7cm}|}
 \caption{Ma trận so sánh các kênh quan sát theo năm tiêu chí của bài toán (Đ: đo thật; M: mô phỏng; N: nguồn bên thứ ba)}\label{tab:2-ma-tran-kenh}\\
-\toprule
-\textbf{Kênh} & \textbf{URL đầy đủ} & \textbf{Tab hoạt động hay tab nền} & \textbf{Sự kiện kịp thời} & \textbf{Ẩn danh} & \textbf{Phụ thuộc, hạn chế}\\
-\midrule\endfirsthead
-\toprule
-\textbf{Kênh} & \textbf{URL đầy đủ} & \textbf{Tab hoạt động hay tab nền} & \textbf{Sự kiện kịp thời} & \textbf{Ẩn danh} & \textbf{Phụ thuộc, hạn chế}\\
-\midrule\endhead
-\bottomrule\endfoot
-Tiện ích (\code{chrome.tabs}) &
+\hline
+\textbf{Kênh} & \textbf{URL đầy đủ} & \textbf{Tab hoạt động hay tab nền} & \textbf{Sự kiện kịp thời} & \textbf{Ẩn danh} & \textbf{Phụ thuộc, hạn chế}\\\hline
+\endfirsthead
+\multicolumn{6}{@{}l}{\textit{Bảng \thetable{} (tiếp theo)}}\\
+\hline
+\textbf{Kênh} & \textbf{URL đầy đủ} & \textbf{Tab hoạt động hay tab nền} & \textbf{Sự kiện kịp thời} & \textbf{Ẩn danh} & \textbf{Phụ thuộc, hạn chế}\\\hline
+\endhead
+\endfoot
+Tiện ích (\code{chrome.}\allowbreak\code{tabs}) &
 Có: \code{url} của khung chính, cần quyền \code{tabs} hoặc quyền host~\cite{chrome-api-tabs} \lbN &
 Có: mỗi cửa sổ chứa danh sách tab; tiêu điểm cửa sổ~\cite{ta-chrome-windows} và trạng thái rảnh~\cite{ta-chrome-idle} có API riêng \lbN &
 Có: sự kiện đổi tab, đổi URL, đổi tiêu điểm cửa sổ và \code{pushState}~\cite{chrome-api-webnavigation} \lbN &
 Mặc định không chạy; người dùng phải bật, quản trị viên không ép được~\cite{ta-chrome-incognito-admin} \lbN &
-Một số quyền hiện cảnh báo khi cài~\cite{ta-chrome-permwarn}. Sai số \SI{53,79}{\percent} với bản 1.0.0, \SI{10,25}{\percent} với bản có tiêu điểm, rảnh và cờ phát tiếng \lbM\\\addlinespace[3pt]
+Một số quyền hiện cảnh báo khi cài~\cite{ta-chrome-permwarn}. Sai số \SI{53,79}{\percent} với bản 1.0.0, \SI{10,25}{\percent} với bản có tiêu điểm, rảnh và cờ phát tiếng \lbM\\\hline
 %
 UIA (thanh địa chỉ, phần tử \code{Document}) &
 Có trong thử nghiệm: \code{Document} khớp URL thật 80/80 lượt (Chrome 40, Edge 40); thanh địa chỉ rút gọn, Chrome bỏ \code{https://} \lbD. Chromium rút gọn URL hiển thị vì lý do bảo mật (luôn cho thấy nguồn gốc)~\cite{ta-chromium-url-display} &
 Thấy tab đang ở trước. Tab nền chỉ lộ tiêu đề: 0 chỗ khớp URL trong 3 lần quét \lbD &
 Thử nghiệm dùng thăm dò. Tài liệu UIA nêu máy khách đăng ký lắng nghe sự kiện, và một số sự kiện phát dù UI không đổi~\cite{ta-uia-events} \lbN. Sau \code{pushState}, thanh địa chỉ đổi sau trung vị \SI{10,2}{ms}, \code{Document} 0/10 trong \SI{1,8}{s} \lbD &
 Đọc được 15/15 lượt (Chrome) \lbD &
-Cây trợ năng bật theo yêu cầu~\cite{ta-chromium-a11y-overview}; UIA gốc là mặc định từ Chrome 138~\cite{ta-chrome-uia-update}; máy khách UIA thường (không có UIAccess) không truy cập được giao diện tiến trình nâng quyền~\cite{ta-uia-security}. Văn bản đang gõ lẫn vào giá trị đọc được \lbD\\\addlinespace[3pt]
+Cây trợ năng bật theo yêu cầu~\cite{ta-chromium-a11y-overview}; UIA gốc là mặc định từ Chrome 138~\cite{ta-chrome-uia-update}; máy khách UIA thường (không có UIAccess) không truy cập được giao diện tiến trình nâng quyền~\cite{ta-uia-security}. Văn bản đang gõ lẫn vào giá trị đọc được \lbD\\\hline
 %
 Tiêu đề cửa sổ &
 Không: \code{GetWindowText} chép văn bản thanh tiêu đề~\cite{ta-win-getwindowtext} (gián tiếp). \code{/t/one} và \code{/t/two}: tiêu đề đổi 0/5; \code{example.com} và \code{example.org} cùng tiêu đề \lbD &
 API trả về cửa sổ ở tiền cảnh, tài liệu không nhắc đến tab~\cite{ta-win-getforeground} \lbN &
 \code{SetWinEventHook} gọi hàm với mã cửa sổ và đối tượng; tài liệu không nêu URL~\cite{ta-win-setwinevent} \lbN. Đổi \code{document.title} sau \code{pushState}: trung vị \SI{202,9}{ms} \lbD &
 Vẫn đọc được tiêu đề cửa sổ ẩn danh \lbD &
-Sai số \SI{21,09}{\percent} với thăm dò mỗi \SI{5}{s}; tách được đường dẫn cùng tên miền 16 đến \SI{19}{\percent} \lbM\\\addlinespace[3pt]
+Sai số \SI{21,09}{\percent} với thăm dò mỗi \SI{5}{s}; tách được đường dẫn cùng tên miền 16 đến \SI{19}{\percent} \lbM\\\hline
 %
 DNS &
 Không: chỉ tên miền; bộ đệm hệ thống trả lời trong thời hạn TTL~\cite{tb-ms-dns-lookups} (gián tiếp) &
 Không có khái niệm tab. Chrome: 0 mục \code{example.com} hay \code{example.org} trong 6 ảnh chụp bộ đệm \lbD &
 Một tên chỉ sinh truy vấn khi hết TTL \lbN &
 Không nêu &
-DoH che nội dung truy vấn khỏi bên quan sát trên đường truyền, không che siêu dữ liệu~\cite{tb-rfc8484,tb-chromium-doh,tb-moz-trr}. Sai số \SI{228,71}{\percent} theo URL, \SI{51,95}{\percent} theo tên miền, với tham số DoH và nhiễu giả định \lbM\\\addlinespace[3pt]
+DoH che nội dung truy vấn khỏi bên quan sát trên đường truyền, không che siêu dữ liệu~\cite{tb-rfc8484,tb-chromium-doh,tb-moz-trr}. Sai số \SI{228,71}{\percent} theo URL, \SI{51,95}{\percent} theo tên miền, với tham số DoH và nhiễu giả định \lbM\\\hline
 %
 IP, SNI, ECH, QUIC &
 Không: SNI hiện chỉ định nghĩa kiểu tên máy chủ DNS~\cite{tb-rfc6066,tb-paloalto-url-filtering}; một IP thường chung nhiều tên miền~\cite{tb-ip-sharing-paper} \lbN &
 Không &
 Không &
 Không nêu &
-ECH mã hóa SNI~\cite{tb-rfc9849}; gói Initial của QUIC không có bảo vệ bí mật và mang ClientHello kèm SNI~\cite{tb-rfc9001}. Chưa đo \\\addlinespace[3pt]
+ECH mã hóa SNI~\cite{tb-rfc9849}; gói Initial của QUIC không có bảo vệ bí mật và mang ClientHello kèm SNI~\cite{tb-rfc9001}. Chưa đo \\\hline
 %
 Proxy hoặc MITM cục bộ &
 Có thể, khi giải mã HTTPS~\cite{tb-fortinet-url-path} \lbN &
 Không có khái niệm tab hoạt động: thấy từng yêu cầu mạng &
 Theo từng yêu cầu mạng &
 Không nêu &
-Cần gốc chứng chỉ trong kho tin cậy; HSTS làm hỏng kết nối khi thiếu nó~\cite{tb-rfc6797}. AdGuard nêu ngừng lọc kết nối tới miền có chứng chỉ đáng ngờ~\cite{tb-adguard-https-known-issues}. Net Nanny bản cũ dùng chung một khóa riêng giữa các bản cài~\cite{pw-cert-nn}\\\addlinespace[3pt]
+Cần gốc chứng chỉ trong kho tin cậy; HSTS làm hỏng kết nối khi thiếu nó~\cite{tb-rfc6797}. AdGuard nêu ngừng lọc kết nối tới miền có chứng chỉ đáng ngờ~\cite{tb-adguard-https-known-issues}. Net Nanny bản cũ dùng chung một khóa riêng giữa các bản cài~\cite{pw-cert-nn}\\\hline
 %
 Driver lọc gói (WFP) &
 Phần lớn không: nội dung chủ yếu không giải mã được ở tầng mạng~\cite{tb-textslashplain-wfp} \lbN &
 Không &
 Không &
 Không nêu &
-Driver chế độ nhân phải được ký, cần chứng chỉ EV~\cite{tb-ms-driver-signing}; Microsoft khuyên dùng ứng dụng chế độ người dùng trước~\cite{tb-ms-wfp-callout}\\\addlinespace[3pt]
+Driver chế độ nhân phải được ký, cần chứng chỉ EV~\cite{tb-ms-driver-signing}; Microsoft khuyên dùng ứng dụng chế độ người dùng trước~\cite{tb-ms-wfp-callout}\\\hline
 %
 Lịch sử trình duyệt &
 Có, sau khi ghi: hàng \code{visits} hiện sau trung vị \SI{10,13}{s} (8,02 đến \SI{10,22}{s}, $n=12$) \lbD &
 Không phân biệt ở \code{visit_duration}: tính từ lúc mở lượt ghé đến lúc kết thúc, gồm cả thời gian hoạt động lẫn không hoạt động; nguồn còn có trường riêng cho thời gian ở tiền cảnh~\cite{ta-chromium-historytypes}. Ví dụ: tab 10 s ở tiền cảnh, 5 s ở nền cho 15,03 s \lbD &
 Thời lượng chỉ ghi khi lượt kết thúc~\cite{ta-chromium-historytab}; \code{chrome.history} không có trường thời lượng~\cite{ta-chrome-history-api}. Trung vị \SI{6,6}{s} sau khi rời trang mới khác 0 \lbD &
 Không lưu~\cite{ta-google-incognito}; 0 hàng \lbD &
-Người dùng xóa được~\cite{ta-google-delete-history}. Khóa tệp: 545/635 lượt mở chỉ đọc báo \code{database is locked} \lbD. Sai số \SI{92,45}{\percent} (đọc tại $T$) \lbM
+Người dùng xóa được~\cite{ta-google-delete-history}. Khóa tệp: 545/635 lượt mở chỉ đọc báo \code{database is locked} \lbD. Sai số \SI{92,45}{\percent} (đọc tại $T$) \lbM\\\hline
 \end{longtable}}
 
 Bảng cho thấy chỉ có tiện ích thỏa đủ năm tiêu chí trên giấy tờ, nhưng kết luận đó cần đọc kèm hai điều. Thứ nhất, kênh đọc giao diện (UIA) không bị loại vì không đọc được. Trong thử nghiệm kiểm soát, cả Chrome 149 lẫn Edge 158 đều cho đọc được URL: 60/60 lượt thành công trên Chrome, phần tử \code{Document} khớp URL thật 80/80 lượt, và đọc lại một phần tử đã giữ chỉ mất trung vị \SI{0,41}{ms} \lbD. Vì vậy báo cáo không viết rằng giao diện trợ năng không đọc được URL. Điều tác giả đo được là bốn điểm yếu khác. Tab nền chỉ lộ tiêu đề, nên chỉ tab ở trước mới có URL; thanh địa chỉ giữ nguyên văn bản người dùng đang gõ trong khi tab đã đổi (3/3 và 5/5 lượt) nên phải đối chiếu với \code{Document}; sau \code{pushState}, \code{Document} không cập nhật trong \SI{1,8}{s} (0/10) trong khi thanh địa chỉ đã đổi, nên hai phần tử cùng trang có thể cho kết quả khác nhau; và chuỗi đọc được phụ thuộc phiên bản trình duyệt, điều mà hai nguồn độc lập đều nhắc tới. Chromium bật UIA gốc mặc định từ Chrome 138, công cụ UIA qua lớp dịch của Windows nên kiểm tra lại (có chính sách hoàn nguyên đến Chrome 146)~\cite{ta-chrome-uia-update}; ManicTime tự nêu plugin lấy URL ngoài trình duyệt dễ hỏng sau khi trình duyệt cập nhật~\cite{tt-mt-blog}; một câu hỏi trên Microsoft Q\&A báo đọc URL Chrome 86 trở lên chỉ thành công một phần, và một người trả lời nói giải pháp cũ có thể hỏng khi Chrome đổi logic~\cite{ta-ms-qa-chrome-url} (gián tiếp). Cũng cần nhớ kết quả đo thuộc một máy và hai phiên bản, không nói được gì về phiên bản khác. Kết luận của tác giả vì vậy là: UIA khả thi trong điều kiện kiểm soát, nhưng khó giữ ổn định lâu dài và thiếu các tín hiệu ngữ nghĩa mà API tiện ích có sẵn.
@@ -108,67 +109,68 @@ Thứ hai, các kênh còn lại đều thua trên ít nhất một tiêu chí c
 
 Phần này tổng hợp những cơ chế mà nguồn công khai thực sự nêu, không phải cơ chế của mọi ứng dụng trên thị trường. Tác giả không cài đặt hay đo các sản phẩm thương mại; mọi dòng dưới đây đến từ trang trợ giúp, trang tính năng, bài đánh giá hoặc tài liệu kỹ thuật, và ô ghi ``không nêu'' nghĩa là các trang đã đọc không nói gì về điểm đó. \Bang{tab:2-pc-co-che} gom các sản phẩm theo cơ chế.
 
-{\scriptsize\setlength{\tabcolsep}{2.5pt}\setstretch{1.0}\begin{longtable}{@{}L{1.9cm}L{5.3cm}L{3.2cm}L{4.1cm}@{}}
+{\scriptsize\setlength{\tabcolsep}{2.5pt}\setstretch{1.0}\begin{longtable}{|L{1.9cm}|L{5.0cm}|L{3.2cm}|L{4.1cm}|}
 \caption{Cách các sản phẩm giám sát trẻ theo dõi web theo nguồn công khai (đọc ngày 04/12/2026; ``gián tiếp'' nghĩa là nguồn không phải tài liệu chính thức của hãng)}\label{tab:2-pc-co-che}\\
-\toprule
-\textbf{Sản phẩm} & \textbf{Cơ chế theo dõi web nguồn nêu} & \textbf{Thời lượng theo URL hay tên miền} & \textbf{Hạn chế, cách vượt, ghi chú}\\
-\midrule\endfirsthead
-\toprule
-\textbf{Sản phẩm} & \textbf{Cơ chế theo dõi web nguồn nêu} & \textbf{Thời lượng theo URL hay tên miền} & \textbf{Hạn chế, cách vượt, ghi chú}\\
-\midrule\endhead
-\bottomrule\endfoot
-\multicolumn{4}{@{}l}{\textit{Nhóm dùng tiện ích trình duyệt}}\\\addlinespace[2pt]
+\hline
+\textbf{Sản phẩm} & \textbf{Cơ chế theo dõi web nguồn nêu} & \textbf{Thời lượng theo URL hay tên miền} & \textbf{Hạn chế, cách vượt, ghi chú}\\\hline
+\endfirsthead
+\multicolumn{4}{@{}l}{\textit{Bảng \thetable{} (tiếp theo)}}\\
+\hline
+\textbf{Sản phẩm} & \textbf{Cơ chế theo dõi web nguồn nêu} & \textbf{Thời lượng theo URL hay tên miền} & \textbf{Hạn chế, cách vượt, ghi chú}\\\hline
+\endhead
+\endfoot
+\multicolumn{4}{|l|}{\textit{Nhóm dùng tiện ích trình duyệt}}\\*\grouprule
 Norton Family &
 Bản cũ cần tiện ích Firefox, Chrome, Edge để giám sát web HTTPS, tìm kiếm và video, phải bật trên mọi trình duyệt trẻ dùng; trên Windows giám sát Firefox, Chrome, Edge 88 trở lên~\cite{pw-norton-ext,pw-norton-browsers}. Từ bản 25.x chức năng web không còn cần tiện ích, cơ chế thay thế không nêu &
 Không nêu &
-Hãng cảnh báo cha mẹ khi tiện ích bị tắt hoặc gỡ. Từ 3.7.3, trang chặn vẫn hiện khi trẻ can thiệp tiện ích hoặc dùng ẩn danh (gián tiếp)\\\addlinespace[3pt]
+Hãng cảnh báo cha mẹ khi tiện ích bị tắt hoặc gỡ. Từ 3.7.3, trang chặn vẫn hiện khi trẻ can thiệp tiện ích hoặc dùng ẩn danh (gián tiếp)\\\hline
 Bark (máy tính) &
 Chỉ qua tiện ích Chrome (Windows, Mac, Chromebook) và Edge (Windows, Mac); trình duyệt khác không được giám sát~\cite{pw-bark-chrome} &
 Không nêu: trang thiết lập Windows không nói có ghi URL, mốc hay thời lượng~\cite{pw-bark-win} &
-Hãng khuyên gỡ hoặc chặn trình duyệt khác. Ẩn danh: không nêu\\\addlinespace[3pt]
+Hãng khuyên gỡ hoặc chặn trình duyệt khác. Ẩn danh: không nêu\\\hline
 Qustodio &
 Trang tính năng nêu có lọc web trên Windows 10 trở lên và macOS; tiện ích trên Chrome Web Store là phần đi kèm ứng dụng Chromebook, không xác nhận theo dõi duyệt web~\cite{pw-qustodio-features,pw-qustodio-ext}. Cơ chế trên Windows không nêu &
 Trang tính năng chỉ nêu dòng thời gian hoạt động; thời lượng cạnh từng trang chỉ thấy trong ảnh minh họa, văn bản không nêu~\cite{pw-qustodio-features}. Cách đo không nêu &
-Tóm lược tìm kiếm của bài trợ giúp (gián tiếp) nói ẩn danh vẫn được báo cáo trên trình duyệt được hỗ trợ; danh sách trình duyệt không xác nhận được~\cite{pw-qustodio-help}; trang gốc không mở được khi tác giả đọc\\\addlinespace[3pt]
+Tóm lược tìm kiếm của bài trợ giúp (gián tiếp) nói ẩn danh vẫn được báo cáo trên trình duyệt được hỗ trợ; danh sách trình duyệt không xác nhận được~\cite{pw-qustodio-help}; trang gốc không mở được khi tác giả đọc\\\hline
 Parent Web Limits &
 Tiện ích đo thời gian ở trang của tab hoạt động khi cửa sổ không thu nhỏ, bắt buộc có tác nhân Windows nói chuyện qua localhost~\cite{pw-parentweblimits} &
 Có, theo mô tả của chính sản phẩm &
-Danh sách không nêu phát hiện nhàn rỗi, nên chưa rõ cửa sổ mất tiêu điểm có tính không\\\addlinespace[2pt]
-\multicolumn{4}{@{}l}{\textit{Nhóm dùng proxy và chứng chỉ gốc, hoặc quét HTTPS}}\\\addlinespace[2pt]
+Danh sách không nêu phát hiện nhàn rỗi, nên chưa rõ cửa sổ mất tiêu điểm có tính không\\\hline
+\multicolumn{4}{|l|}{\textit{Nhóm dùng proxy và chứng chỉ gốc, hoặc quét HTTPS}}\\*\grouprule
 Net Nanny &
 Bản Windows 7.2.4.2 (các bản khác có thể cũng bị) cài proxy MITM cùng chứng chỉ gốc để xem HTTPS, khóa riêng dùng chung giữa các bản cài; bản 7.2.5.1 sinh CA riêng cho mỗi bản cài~\cite{pw-cert-nn}. Phân loại từng trang khi tải~\cite{pw-nn-filter} &
 Không nêu: có giới hạn tổng giờ mỗi ngày và báo cáo thời gian trực tuyến, nhưng không nói chia theo website hay kỹ thuật~\cite{pw-nn-screen} &
-Hãng nói kiểm tra nội dung chặn được cả trang proxy lẫn truy cập bằng IP~\cite{pw-nn-bypass}\\\addlinespace[3pt]
+Hãng nói kiểm tra nội dung chặn được cả trang proxy lẫn truy cập bằng IP~\cite{pw-nn-bypass}\\\hline
 Kaspersky Safe Kids &
 Luật đặt trên cổng My Kaspersky; hỗ trợ Edge, IE9 trở lên, Chrome 48 trở lên, Firefox 43 trở lên, Yandex; ứng dụng chặn QUIC để trình duyệt quay về TLS~\cite{pw-ksk-help}. Việc chỉnh Firefox dùng kho chứng chỉ hệ điều hành gợi ý quét HTTPS cục bộ (gián tiếp)~\cite{pw-ksk-ff} &
 Không nêu: chỉ có giới hạn giờ máy và thời gian ứng dụng; AV-Comparatives ghi thời gian giới hạn theo thiết bị chứ không theo trang~\cite{pw-avc-ksk} &
-Firefox bật Primary Password thì không chặn được HTTPS (gián tiếp). Ẩn danh: không nêu\\\addlinespace[2pt]
-\multicolumn{4}{@{}l}{\textit{Nhóm dùng dịch vụ hệ điều hành hoặc tài khoản}}\\\addlinespace[2pt]
+Firefox bật Primary Password thì không chặn được HTTPS (gián tiếp). Ẩn danh: không nêu\\\hline
+\multicolumn{4}{|l|}{\textit{Nhóm dùng dịch vụ hệ điều hành hoặc tài khoản}}\\*\grouprule
 Microsoft Family Safety &
 Lọc web chỉ chạy trong Edge khi đã đăng nhập~\cite{pw-ms-filter}; báo cáo hoạt động web chỉ với trình duyệt hỗ trợ~\cite{pw-ms-activity,pm-msft-familysafety}. Một kỹ sư Edge phân tích rằng trình duyệt khác bị chặn bằng cách dịch vụ theo dõi cửa sổ mới và kết thúc tiến trình như \code{chrome.exe}~\cite{pw-ms-tsp} &
 Không nêu: tài liệu chính thức không nói thời lượng từng URL hay tên miền~\cite{pw-ms-activity} &
-InPrivate: không nêu. Có lỗi khiến cửa sổ bị đóng không hiện hộp thoại xin phép~\cite{pw-ms-tsp}\\\addlinespace[3pt]
+InPrivate: không nêu. Có lỗi khiến cửa sổ bị đóng không hiện hộp thoại xin phép~\cite{pw-ms-tsp}\\\hline
 Google Family Link &
 Trên Chrome cho phép hoặc chặn từng trang hay tên miền~\cite{pm-familylink-chrome}; trang hãng chỉ nêu giám sát Android và Chromebook, xếp máy tính không phải Chromebook vào nhóm không giám sát được và nói hầu hết công cụ giám sát không hoạt động ở đó~\cite{pm-familylink-devices} &
 Không nêu: trang nói thời gian ứng dụng tính khi ứng dụng mở và hiện trên màn hình, không nhắc đến trang web~\cite{pm-familylink-apptime} &
-Chế độ khách và thêm người dùng mới trên Chromebook có thể vượt, Google tự nêu~\cite{pm-familylink-chrome}\\\addlinespace[3pt]
+Chế độ khách và thêm người dùng mới trên Chromebook có thể vượt, Google tự nêu~\cite{pm-familylink-chrome}\\\hline
 Apple Screen Time &
 Khung Screen Time cho trình duyệt tự khai báo URL đang hiển thị (\code{STWebpageController} có \code{url}, \code{urlIsPlayingVideo}, \code{urlIsPictureInPicture})~\cite{pm-apple-stwebpage}; khung Family Controls dùng token mờ để định danh ứng dụng và trang web~\cite{pm-apple-wwdc22} &
 Không nêu: hướng dẫn không mô tả báo cáo từng trang con hay giới hạn thời gian theo trang~\cite{pm-apple-parental} &
-Apple nói không thu thập dữ liệu dùng web cụ thể~\cite{pm-apple-security}\\\addlinespace[3pt]
+Apple nói không thu thập dữ liệu dùng web cụ thể~\cite{pm-apple-security}\\\hline
 Android (API hệ thống) &
 \code{UsageStatsManager} và \code{UsageEvents} cho dữ liệu theo gói ứng dụng; các trang tài liệu không nêu URL hay tab (suy ra trình duyệt chỉ là một ứng dụng)~\cite{pm-android-usagestats,pm-android-usageevents}. \code{AccessibilityService} đọc được cây giao diện~\cite{pm-android-a11y}; \code{VpnService} thấy gói IP (gián tiếp)~\cite{tb-android-vpn} &
 Không nêu: các tài liệu API không có trường URL &
-Google Play hạn chế dùng API trợ năng nói chung: ứng dụng không phải công cụ trợ năng phải công bố rõ và xin đồng ý~\cite{pm-play-a11y}; chỉ một VPN chạy tại một thời điểm~\cite{tb-android-vpnservice-ref}\\\addlinespace[2pt]
-\multicolumn{4}{@{}l}{\textit{Nhóm lọc DNS hoặc ở bộ định tuyến}}\\\addlinespace[2pt]
+Google Play hạn chế dùng API trợ năng nói chung: ứng dụng không phải công cụ trợ năng phải công bố rõ và xin đồng ý~\cite{pm-play-a11y}; chỉ một VPN chạy tại một thời điểm~\cite{tb-android-vpnservice-ref}\\\hline
+\multicolumn{4}{|l|}{\textit{Nhóm lọc DNS hoặc ở bộ định tuyến}}\\*\grouprule
 OpenDNS FamilyShield, CleanBrowsing &
 Bộ phân giải DNS chặn tên miền theo danh mục~\cite{pm-opendns-cisco}; CleanBrowsing có ba bộ lọc và hỗ trợ DoT, DoH~\cite{pm-cleanbrowsing} &
 Không nêu: không mô tả nhật ký, báo cáo hay thời lượng &
-Cisco thừa nhận vượt được bằng đổi DNS, VPN hoặc DoH~\cite{pm-opendns-cisco}\\\addlinespace[3pt]
+Cisco thừa nhận vượt được bằng đổi DNS, VPN hoặc DoH~\cite{pm-opendns-cisco}\\\hline
 NextDNS &
 Lọc ở mức DNS, có nhật ký truy vấn thời gian thực lưu từ một giờ đến hai năm hoặc tắt~\cite{pm-nextdns} &
 Không nêu: dữ liệu là truy vấn tên miền, không có URL; nhà cung cấp không nêu thời lượng theo tab &
-Một người dùng diễn đàn báo chọn NextDNS trong DNS bảo mật của Chrome làm mất hồ sơ và luật (gián tiếp)~\cite{pm-nextdns-forum}
+Một người dùng diễn đàn báo chọn NextDNS trong DNS bảo mật của Chrome làm mất hồ sơ và luật (gián tiếp)~\cite{pm-nextdns-forum}\\\hline
 \end{longtable}}
 
 Đọc bảng này, tác giả rút ra bốn điều và không rút thêm. Một là nguồn công khai hiếm khi nêu cách đo thời lượng theo URL: ngoài Parent Web Limits, một tiện ích nhỏ, chỉ Qustodio có ảnh minh họa thời lượng cạnh từng trang và cũng không nói cách đo. Hai là các cơ chế được nêu rõ nằm trong bốn nhóm: tiện ích trình duyệt (Norton bản cũ, Bark), proxy và chứng chỉ gốc (Net Nanny bản cũ), dịch vụ của hệ điều hành hoặc tài khoản (Family Safety chặn trình duyệt khác bằng cách kết thúc tiến trình; Screen Time để chính trình duyệt khai báo URL), và lọc DNS hoặc router. Ba là nhóm lọc DNS, trong các nguồn đã đọc, không nguồn nào nêu tính năng đo thời lượng, và Cisco tự nhận vượt được bằng đổi DNS, VPN hoặc DoH~\cite{pm-opendns-cisco}. Bốn là trên Android và iOS, hệ điều hành cho dữ liệu theo ứng dụng hoặc nhờ trình duyệt tự khai báo; muốn thấy nội dung trình duyệt thì ứng dụng phụ huynh phải dùng trợ năng, mà Maier và cộng sự đếm được 20/20 ứng dụng cài ngoài cửa hàng và 14/20 ứng dụng trên Google Play dùng \code{AccessibilityService}~\cite{pm-maier-pets25}. So với Windows, đây là khác biệt đáng kể: Windows không có API thống kê dùng theo ứng dụng kèm URL, nên tiện ích trình duyệt trở thành lựa chọn tự nhiên.
@@ -236,23 +238,24 @@ UC03 và UC04 không có bảng riêng. Vì dịch vụ nền Manifest V3 bị d
 
 Yêu cầu phi chức năng chia thành bảy nhóm là hiệu năng, độ tin cậy, riêng tư, bảo mật, tương thích trình duyệt, bảo trì và triển khai, theo cách tiếp cận chất lượng gắn với các thuộc tính như khả dụng, bảo mật, khả năng sửa đổi~\cite{bass-2021-sap}. Các chỉ tiêu định lượng do tác giả tự đặt, không xuất phát từ khảo sát người dùng. \Bang{tab:2-nfr} nêu yêu cầu, chỉ tiêu và cách kiểm chứng; số đo và mức đạt được báo cáo ở \Chuong{chap:design}.
 
-{\scriptsize\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.3cm}>{\raggedright\arraybackslash}p{6.2cm}>{\raggedright\arraybackslash}p{6.4cm}@{}}
+{\scriptsize\begin{longtable}{|>{\raggedright\arraybackslash}p{1.3cm}|>{\raggedright\arraybackslash}p{6.2cm}|>{\raggedright\arraybackslash}p{6.1cm}|}
 \caption{Yêu cầu phi chức năng, chỉ tiêu và cách kiểm chứng}\label{tab:2-nfr}\\
-\toprule
-\textbf{Mã} & \textbf{Yêu cầu và chỉ tiêu} & \textbf{Cách kiểm chứng}\\
-\midrule\endfirsthead
-\toprule
-\textbf{Mã} & \textbf{Yêu cầu và chỉ tiêu} & \textbf{Cách kiểm chứng}\\
-\midrule\endhead
-\bottomrule\endfoot
-NFR-01 & Hiệu năng: độ trễ khứ hồi của \nativehost{} ở trạng thái nóng có p99 không quá \SI{5}{ms}; khởi động nguội không quá \SI{500}{ms}; bộ nhớ làm việc không quá \SI{64}{MiB} & Đo thực nghiệm độ trễ, thời gian khởi động và bộ nhớ của \nativehost{} với pipe giả\\\addlinespace[3pt]
-NFR-02 & Độ tin cậy: \nativehost{} không thoát vì dữ liệu hỏng ở mức thông điệp; thời gian chờ có giới hạn; tự phục hồi khi pipe có lại & Bộ ca kiểm thử tự động của \nativehost{}, gồm các ca dữ liệu hỏng, pipe vắng và phản hồi quá hạn\\\addlinespace[3pt]
-NFR-03 & Độ tin cậy: không mất báo cáo khi kênh lỗi tạm thời & Ca kiểm thử dịch vụ nền mô phỏng lỗi kết nối và lỗi gửi\\\addlinespace[3pt]
-NFR-04 & Riêng tư: quyền tối thiểu, không đọc nội dung trang, không lưu bền & Đọc \code{manifest.json} và mã nguồn~\cite{chrome-webstore-userdata,chrome-api-storage}; lưu ý URL đầy đủ có thể chứa chuỗi truy vấn nhạy cảm và cần được công bố~\cite{chrome-webstore-policies}\\\addlinespace[3pt]
-NFR-05 & Bảo mật: chỉ nguồn gốc (origin) đã khai báo mới gọi được \nativehost{}; giới hạn kích thước thông điệp & Đọc cấu hình \code{allowed_origins}; ca kiểm thử khung quá lớn; quyền truy cập pipe do \agentsvc đặt, chưa xác minh~\cite{ms-named-pipe-security}\\\addlinespace[3pt]
-NFR-06 & Tương thích: Chrome, Edge, Brave và Cốc Cốc trên Windows & Ca kiểm thử chọn không gian tên \code{chrome} hoặc \code{browser}; chạy thật trên từng trình duyệt chưa được thực hiện\\\addlinespace[3pt]
-NFR-07 & Bảo trì: mã gọn, có bộ kiểm thử tự động, hằng số tập trung & Thống kê mã nguồn và số ca kiểm thử; đọc mã\\\addlinespace[3pt]
-NFR-08 & Triển khai: gói nhỏ, cùng nội dung cho hai cửa hàng, không chứa \code{key} & Chạy tập lệnh đóng gói, so khớp danh sách tệp và SHA-256; cài tiện ích bắt buộc và đăng ký \nativehost{} thuộc kho mã cha, chưa xác minh mã~\cite{chrome-enterprise-forcelist}\\
+\hline
+\textbf{Mã} & \textbf{Yêu cầu và chỉ tiêu} & \textbf{Cách kiểm chứng}\\\hline
+\endfirsthead
+\multicolumn{3}{@{}l}{\textit{Bảng \thetable{} (tiếp theo)}}\\
+\hline
+\textbf{Mã} & \textbf{Yêu cầu và chỉ tiêu} & \textbf{Cách kiểm chứng}\\\hline
+\endhead
+\endfoot
+NFR-01 & Hiệu năng: độ trễ khứ hồi của \nativehost{} ở trạng thái nóng có p99 không quá \SI{5}{ms}; khởi động nguội không quá \SI{500}{ms}; bộ nhớ làm việc không quá \SI{64}{MiB} & Đo thực nghiệm độ trễ, thời gian khởi động và bộ nhớ của \nativehost{} với pipe giả\\\hline
+NFR-02 & Độ tin cậy: \nativehost{} không thoát vì dữ liệu hỏng ở mức thông điệp; thời gian chờ có giới hạn; tự phục hồi khi pipe có lại & Bộ ca kiểm thử tự động của \nativehost{}, gồm các ca dữ liệu hỏng, pipe vắng và phản hồi quá hạn\\\hline
+NFR-03 & Độ tin cậy: không mất báo cáo khi kênh lỗi tạm thời & Ca kiểm thử dịch vụ nền mô phỏng lỗi kết nối và lỗi gửi\\\hline
+NFR-04 & Riêng tư: quyền tối thiểu, không đọc nội dung trang, không lưu bền & Đọc \code{manifest.json} và mã nguồn~\cite{chrome-webstore-userdata,chrome-api-storage}; lưu ý URL đầy đủ có thể chứa chuỗi truy vấn nhạy cảm và cần được công bố~\cite{chrome-webstore-policies}\\\hline
+NFR-05 & Bảo mật: chỉ nguồn gốc (origin) đã khai báo mới gọi được \nativehost{}; giới hạn kích thước thông điệp & Đọc cấu hình \code{allowed_origins}; ca kiểm thử khung quá lớn; quyền truy cập pipe do \agentsvc đặt, chưa xác minh~\cite{ms-named-pipe-security}\\\hline
+NFR-06 & Tương thích: Chrome, Edge, Brave và Cốc Cốc trên Windows & Ca kiểm thử chọn không gian tên \code{chrome} hoặc \code{browser}; chạy thật trên từng trình duyệt chưa được thực hiện\\\hline
+NFR-07 & Bảo trì: mã gọn, có bộ kiểm thử tự động, hằng số tập trung & Thống kê mã nguồn và số ca kiểm thử; đọc mã\\\hline
+NFR-08 & Triển khai: gói nhỏ, cùng nội dung cho hai cửa hàng, không chứa \code{key} & Chạy tập lệnh đóng gói, so khớp danh sách tệp và SHA-256; cài tiện ích bắt buộc và đăng ký \nativehost{} thuộc kho mã cha, chưa xác minh mã~\cite{chrome-enterprise-forcelist}\\\hline
 \end{longtable}}
 
 NFR-06 giới hạn ở Windows vì \nativehost{} nhắm tới \code{net8.0-windows10.0.17763.0}. \Bang{tab:6-doi-chieu} ở \Chuong{chap:conclusion} đối chiếu từng yêu cầu với số đo và ca kiểm thử đã chạy (55/57 ca của tiện ích, 28/28 ca của \nativehost{}).

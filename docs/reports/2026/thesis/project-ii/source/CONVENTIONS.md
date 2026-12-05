@@ -27,18 +27,19 @@
 
 ## 4. Bảng, hình, mã nguồn, công thức
 Chú thích bảng đặt TRÊN bảng; hình và mã nguồn: chú thích trên mã nguồn, dưới hình.
+Bảng đánh số kẻ khung đầy đủ: đường dọc ở hai mép và giữa mọi cột, `\hline` trên đầu bảng và sau mọi hàng (không dùng `\toprule`/`\midrule`/`\bottomrule`, không dùng `@{}` ở mép). Hàng nhóm dùng `\multicolumn{n}{|l|}{...}`. Cột chữ dài dùng `L{..}` hoặc `>{\raggedright\arraybackslash}p{..}` để không bị giãn chữ.
 ```latex
 \begin{bangbieu}{Chú thích bảng}{tab:2-vidu}
-\begin{tabular}{lll}
-\toprule
-\textbf{Cột 1} & \textbf{Cột 2} & \textbf{Cột 3}\\
-\midrule
-A & \SI{12,5}{ms} & \num{12345,6}\\
-\bottomrule
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Cột 1} & \textbf{Cột 2} & \textbf{Cột 3}\\\hline
+A & \SI{12,5}{ms} & \num{12345,6}\\\hline
 \end{tabular}
 \end{bangbieu}
 ```
-Bảng rộng: dùng `tabularx`/`p{..}` (rộng chữ 15 cm). Bảng dài nhiều trang: `longtable` (xem `frontmatter/tu-viet-tat.tex`).
+Bảng rộng: dùng `tabularx`/`p{..}` (rộng chữ 15 cm; tính cả hai lần `\tabcolsep` mỗi cột và các đường kẻ). Bảng dài nhiều trang: `longtable` (xem `chapters/chuong-6-ket-luan.tex`; danh mục viết tắt `frontmatter/tu-viet-tat.tex` cố ý để không khung).
+Có thể viết bảng kiểu booktabs rồi chạy `node experiments/grid-table.js <tệp.tex>` (từ `source/`) để chuyển sang kiểu kẻ khung; chạy lại nhiều lần không đổi kết quả. Các tập lệnh sinh `figures/gen-*-table.tex` và `figures/gen-4-cases.tex` đã gọi sẵn hàm này. Bộ chuyển không xử lý bảng lồng trong ô.
+Trong `longtable`, hàng tiêu đề nhóm (`\multicolumn{n}{|l|}{\textit{Nhóm ...}}`) kết thúc bằng `\\*\grouprule` thay cho `\\\hline`: `\hline` của longtable cho phép ngắt trang ngay tại nét kẻ, nên hàng nhóm có thể bị bỏ lại cuối trang; `\grouprule` (định nghĩa trong `preamble.tex`) chặn chỗ ngắt đó.
 ```latex
 \hinhanh[width=0.6\textwidth]{screenshot-01-active-tab.png}{Chú thích hình}{fig:4-giaodien}
 ```

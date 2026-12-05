@@ -5,7 +5,8 @@ const fs = require('fs');
 const path = require('path');
 const R = (f) => JSON.parse(fs.readFileSync(path.join(__dirname, 'results', f), 'utf8'));
 const OUT = path.join(__dirname, '..', 'figures');
-const w = (name, s) => fs.writeFileSync(path.join(OUT, name), s, 'utf8');
+const { gridify } = require('./grid-table');
+const w = (name, s) => fs.writeFileSync(path.join(OUT, name), gridify(s), 'utf8');
 const f2 = (x, d) => (Math.round(x * 10 ** d) / 10 ** d).toFixed(d);
 const num = (x, d) => `\\num{${f2(x, d).replace('.', ',')}}`;
 const numAuto = (x) => { const d = x >= 100 ? 1 : x >= 10 ? 2 : 3; return num(x, d); };
@@ -43,7 +44,7 @@ const pct = (x) => `\\num{${String(x).replace('.', ',')}}`;
   t += '\\end{scope}\n\\end{tikzpicture}\n';
   w('gen-5-ablation-chart.tex', t);
 
-  let tb = '\\begin{tabularx}{\\textwidth}{@{}Xrrrr@{}}\n\\toprule\n\\textbf{Kịch bản} & \\textbf{Sự kiện} & \\textbf{Có khử trùng} & \\textbf{Bỏ khử trùng} & \\textbf{Giảm (\\%)}\\\\\n\\midrule\n';
+  let tb = '\\begin{tabularx}{\\textwidth}{@{}>{\\raggedright\\arraybackslash}Xrrrr@{}}\n\\toprule\n\\textbf{Kịch bản} & \\textbf{Sự kiện} & \\textbf{Có khử trùng} & \\textbf{Bỏ khử trùng} & \\textbf{Giảm (\\%)}\\\\\n\\midrule\n';
   const short = { S1: 'S1: tải một trang', S2: 'S2: chuyển 2 tab, 20 vòng', S3: 'S3: SPA 10 bước, thêm 5 lần cùng URL', S4: 'S4: đổi tiêu điểm cửa sổ 30 lần' };
   for (const s of sc) tb += `${short[s.id]} & ${s.events} & ${s.postsOriginal} & ${s.postsNoDedupe} & ${pct(s.reductionPercent)}\\\\\n`;
   tb += '\\bottomrule\n\\end{tabularx}\n';

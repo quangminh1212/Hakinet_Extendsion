@@ -25,32 +25,31 @@ Phần kỹ thuật phụ cho kết quả riêng: chuỗi truyền được ki�
 \Bang{tab:6-doi-chieu} đối chiếu từng câu hỏi nghiên cứu và từng yêu cầu phi chức năng ở \Bang{tab:2-nfr} với bằng chứng. Cột cuối cho biết loại bằng chứng: \emph{đo thật} (máy tác giả, Chrome 149, Edge 158), \emph{mô phỏng} (tham số nêu rõ), \emph{nguồn ngoài} (điều nhà cung cấp hoặc tài liệu công khai nêu, truy cập ngày 04/12/2026) và \emph{giả lập} (chỉ chạy với \code{chrome} hoặc pipe giả). Mọi giá trị lấy từ các bảng ở \Chuong{chap:contrib} và các tệp trong \code{experiments/results/}.
 
 \begingroup\small\setstretch{1.1}\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}@{}}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.14\textwidth}|>{\raggedright\arraybackslash}p{0.21\textwidth}|>{\raggedright\arraybackslash}p{0.35\textwidth}|>{\raggedright\arraybackslash}p{0.18\textwidth}|}
 \caption{Đối chiếu câu hỏi nghiên cứu và yêu cầu phi chức năng với bằng chứng}\label{tab:6-doi-chieu}\\
-\toprule
-\textbf{Câu hỏi / yêu cầu} & \textbf{Chỉ tiêu} & \textbf{Kết quả thực tế} & \textbf{Loại bằng chứng}\\
-\midrule\endfirsthead
-\toprule
-\textbf{Câu hỏi / yêu cầu} & \textbf{Chỉ tiêu} & \textbf{Kết quả thực tế} & \textbf{Loại bằng chứng}\\
-\midrule\endhead
-\bottomrule\endfoot
-Câu hỏi 1: ứng dụng hiện có & Làm rõ cách theo dõi thời gian dùng web & Chỉ một số sản phẩm có nguồn nêu cơ chế (tiện ích, proxy, API hệ điều hành); phần lớn \emph{không nêu} cách đo thời lượng theo URL & Nguồn ngoài\\
-Câu hỏi 2: kênh khác & Mức chính xác của UIA, tiêu đề, lịch sử, DNS & UIA đọc được (\code{Document} 40/40 mỗi trình duyệt) nhưng thiếu sự kiện, tab nền không lộ URL; lịch sử trễ trung vị \SI{10,13}{s}; DNS không cho URL & Đo thật; mô phỏng\\
-Câu hỏi 3: tiện ích hiện tại & Tính đúng URL và thời lượng & Sai số URL \num{53,79}\%, còn \num{10,25}\% với S2x; hiện chưa phát thông điệp khi mất tiêu điểm & Mô phỏng; đo thật (kiểm thử mã)\\
-\midrule
-Chuỗi truyền: phát hiện đổi tab & Bắt chuyển tab, cửa sổ, điều hướng thường và SPA & Nhóm tab/sự kiện 6/6, cửa sổ và khởi động 4/4, \code{webNavigation} 3/3; toàn bộ dịch vụ nền 55/57 (bản 1.0.0) & Giả lập\\
-Chuỗi truyền: thu tối thiểu & Chỉ thu URL, không đọc nội dung trang & Ba quyền, không có \code{content_scripts}, không có giao diện & Đọc mã nguồn\\
-Chuỗi truyền: cầu nối & Chuyển URL tới \agentsvc{}, có lỗi và thời hạn chờ & Bản 1.0.0: 28/28 ca; pipe vắng báo lỗi sau \SI{3151}{ms}, máy chủ im lặng sau \SI{5171}{ms}; nối lại ở NH-27, NH-28 & Giả lập\\
-Chuỗi truyền: đóng gói & Một gói cho hai cửa hàng & Hai ZIP \num{19306} byte cùng SHA-256, đã đăng lên hai cửa hàng; cài bắt buộc chưa kiểm chứng & Đo thật (đóng gói)\\
-\midrule
-NFR-01 hiệu năng & p99 $\le$ \SI{5}{ms}; nguội $\le$ \SI{500}{ms}; bộ nhớ $\le$ \SI{64}{MiB} & p99 \SI{0,329}{ms}; nguội trung vị \SI{136,194}{ms}; đỉnh \SI{39,82}{MiB} & Giả lập (pipe giả)\\
-NFR-02 tin cậy (host) & Không thoát vì dữ liệu hỏng; chờ có hạn; tự nối lại & Bản 1.0.0: 28/28 ca (NH-10, NH-25 đến NH-28); khung sai giao thức làm host thoát mã 0 và không phản hồi lỗi & Giả lập, có ngoại lệ\\
-NFR-03 tin cậy (tiện ích) & Không mất báo cáo khi lỗi tạm thời & Bản 1.0.0: SW-C05 và SW-C09 không đạt (0 thông điệp được gửi, cần 1); mã đã sửa đạt 59/59 nhưng chưa phát hành & Đạt trong mã nguồn, chưa phát hành\\
-NFR-04 riêng tư & Quyền tối thiểu, không lưu bền & Ba quyền; không dùng \code{chrome.storage} & Đọc mã nguồn\\
-NFR-05 bảo mật & Giới hạn nguồn gốc và kích thước khung & Hai mục \code{allowed_origins}; NH-13 chặn khung vượt 1 MiB, NH-15 nhận đúng 1 MiB; quyền truy cập pipe chưa xác minh & Giả lập, đạt một phần\\
-NFR-06 tương thích & Chrome, Edge, Brave, Cốc Cốc & SW-B01 đến SW-B04 đạt với \code{chrome} và \code{browser} giả; chưa chạy trên từng trình duyệt & Giả lập\\
-NFR-07 bảo trì & Mã gọn, có kiểm thử tự động & Bản 1.0.0: \code{service_worker.js} 178 dòng; 85 ca tự động, 83 ca đạt. Mã đã sửa: 204 dòng; 88/88 ca đạt (59 + 29) & Đo thật (thống kê mã)\\
-NFR-08 triển khai & Gói nhỏ, cùng nội dung hai cửa hàng, không có \code{key} & ZIP \num{19306} byte, cùng SHA-256, manifest trong gói 647 byte, không có \code{key} & Đo thật (trình cài đặt chưa kiểm chứng)\\
+\hline
+\textbf{Câu hỏi / yêu cầu} & \textbf{Chỉ tiêu} & \textbf{Kết quả thực tế} & \textbf{Loại bằng chứng}\\\hline
+\endfirsthead
+\multicolumn{4}{@{}l}{\textit{Bảng \thetable{} (tiếp theo)}}\\
+\hline
+\textbf{Câu hỏi / yêu cầu} & \textbf{Chỉ tiêu} & \textbf{Kết quả thực tế} & \textbf{Loại bằng chứng}\\\hline
+\endhead
+\endfoot
+Câu hỏi 1: ứng dụng hiện có & Làm rõ cách theo dõi thời gian dùng web & Chỉ một số sản phẩm có nguồn nêu cơ chế (tiện ích, proxy, API hệ điều hành); phần lớn \emph{không nêu} cách đo thời lượng theo URL & Nguồn ngoài\\\hline
+Câu hỏi 2: kênh khác & Mức chính xác của UIA, tiêu đề, lịch sử, DNS & UIA đọc được (\code{Document} 40/40 mỗi trình duyệt) nhưng thiếu sự kiện, tab nền không lộ URL; lịch sử trễ trung vị \SI{10,13}{s}; DNS không cho URL & Đo thật; mô phỏng\\\hline
+Câu hỏi 3: tiện ích hiện tại & Tính đúng URL và thời lượng & Sai số URL \num{53,79}\%, còn \num{10,25}\% với S2x; hiện chưa phát thông điệp khi mất tiêu điểm & Mô phỏng; đo thật (kiểm thử mã)\\\hline
+Chuỗi truyền: phát hiện đổi tab & Bắt chuyển tab, cửa sổ, điều hướng thường và SPA & Nhóm tab/sự kiện 6/6, cửa sổ và khởi động 4/4, \code{webNavigation} 3/3; toàn bộ dịch vụ nền 55/57 (bản 1.0.0) & Giả lập\\\hline
+Chuỗi truyền: thu tối thiểu & Chỉ thu URL, không đọc nội dung trang & Ba quyền, không có \code{content_scripts}, không có giao diện & Đọc mã nguồn\\\hline
+Chuỗi truyền: cầu nối & Chuyển URL tới \agentsvc{}, có lỗi và thời hạn chờ & Bản 1.0.0: 28/28 ca; pipe vắng báo lỗi sau \SI{3151}{ms}, máy chủ im lặng sau \SI{5171}{ms}; nối lại ở NH-27, NH-28 & Giả lập\\\hline
+Chuỗi truyền: đóng gói & Một gói cho hai cửa hàng & Hai ZIP \num{19306} byte cùng SHA-256, đã đăng lên hai cửa hàng; cài bắt buộc chưa kiểm chứng & Đo thật (đóng gói)\\\hline
+NFR-01 hiệu năng & p99 $\le$ \SI{5}{ms}; nguội $\le$ \SI{500}{ms}; bộ nhớ $\le$ \SI{64}{MiB} & p99 \SI{0,329}{ms}; nguội trung vị \SI{136,194}{ms}; đỉnh \SI{39,82}{MiB} & Giả lập (pipe giả)\\\hline
+NFR-02 tin cậy (host) & Không thoát vì dữ liệu hỏng; chờ có hạn; tự nối lại & Bản 1.0.0: 28/28 ca (NH-10, NH-25 đến NH-28); khung sai giao thức làm host thoát mã 0 và không phản hồi lỗi & Giả lập, có ngoại lệ\\\hline
+NFR-03 tin cậy (tiện ích) & Không mất báo cáo khi lỗi tạm thời & Bản 1.0.0: SW-C05 và SW-C09 không đạt (0 thông điệp được gửi, cần 1); mã đã sửa đạt 59/59 nhưng chưa phát hành & Đạt trong mã nguồn, chưa phát hành\\\hline
+NFR-04 riêng tư & Quyền tối thiểu, không lưu bền & Ba quyền; không dùng \code{chrome.storage} & Đọc mã nguồn\\\hline
+NFR-05 bảo mật & Giới hạn nguồn gốc và kích thước khung & Hai mục \code{allowed_origins}; NH-13 chặn khung vượt 1 MiB, NH-15 nhận đúng 1 MiB; quyền truy cập pipe chưa xác minh & Giả lập, đạt một phần\\\hline
+NFR-06 tương thích & Chrome, Edge, Brave, Cốc Cốc & SW-B01 đến SW-B04 đạt với \code{chrome} và \code{browser} giả; chưa chạy trên từng trình duyệt & Giả lập\\\hline
+NFR-07 bảo trì & Mã gọn, có kiểm thử tự động & Bản 1.0.0: \code{service_worker.js} 178 dòng; 85 ca tự động, 83 ca đạt. Mã đã sửa: 204 dòng; 88/88 ca đạt (59 + 29) & Đo thật (thống kê mã)\\\hline
+NFR-08 triển khai & Gói nhỏ, cùng nội dung hai cửa hàng, không có \code{key} & ZIP \num{19306} byte, cùng SHA-256, manifest trong gói 647 byte, không có \code{key} & Đo thật (trình cài đặt chưa kiểm chứng)\\\hline
 \end{longtable}
 \endgroup
 

@@ -23,21 +23,19 @@ Mười kịch bản (\Bang{tab:5-kich-ban}) do tác giả dựng, mỗi kịch 
 
 \begin{bangbieu}[Mười kịch bản mô phỏng]{Mười kịch bản mô phỏng. Nguồn: \code{results/time-accounting.json}, trường \code{scenarios}. \nhanmophong}{tab:5-kich-ban}
 \small
-\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}llrrp{4.4cm}@{}}
-\toprule
-\textbf{Mã} & \textbf{Tên} & \textbf{Dài (s)} & \textbf{Xem (s)} & \textbf{Kiểm tra điều gì}\\
-\midrule
-\code{rapid_switch} & Chuyển tab nhanh & 239 & 239 & luân phiên nhiều tab\\
-\code{long_read} & Đọc lâu một tab & 660 & 660 & một URL kéo dài\\
-\code{spa_nav} & Điều hướng SPA & 232 & 232 & URL đổi bằng \code{pushState}\\
-\code{multi_window} & Nhiều cửa sổ & 255 & 255 & đổi tiêu điểm giữa cửa sổ\\
-\code{app_switch} & Rời sang ứng dụng khác & 490 & 190 & mất tiêu điểm trình duyệt\\
-\code{away_5min} & Bỏ đi 5 phút & 420 & 120 & người dùng rời máy\\
-\code{screen_lock} & Khóa màn hình & 360 & 120 & khóa máy\\
-\code{bg_music} & Tab nền phát nhạc & 330 & 330 & nghe nhạc ở tab nền\\
-\code{incognito} & Ẩn danh & 180 & 180 & cửa sổ ẩn danh\\
-\code{passive_watch} & Xem thụ động & 600 & 600 & xem video, không có đầu vào\\
-\bottomrule
+\setlength{\tabcolsep}{4pt}\begin{tabular}{|l|l|r|r|>{\raggedright\arraybackslash}p{4.2cm}|}
+\hline
+\textbf{Mã} & \textbf{Tên} & \textbf{Dài (s)} & \textbf{Xem (s)} & \textbf{Kiểm tra điều gì}\\\hline
+\code{rapid_switch} & Chuyển tab nhanh & 239 & 239 & luân phiên nhiều tab\\\hline
+\code{long_read} & Đọc lâu một tab & 660 & 660 & một URL kéo dài\\\hline
+\code{spa_nav} & Điều hướng SPA & 232 & 232 & URL đổi bằng \code{pushState}\\\hline
+\code{multi_window} & Nhiều cửa sổ & 255 & 255 & đổi tiêu điểm giữa cửa sổ\\\hline
+\code{app_switch} & Rời sang ứng dụng khác & 490 & 190 & mất tiêu điểm trình duyệt\\\hline
+\code{away_5min} & Bỏ đi 5 phút & 420 & 120 & người dùng rời máy\\\hline
+\code{screen_lock} & Khóa màn hình & 360 & 120 & khóa máy\\\hline
+\code{bg_music} & Tab nền phát nhạc & 330 & 330 & nghe nhạc ở tab nền\\\hline
+\code{incognito} & Ẩn danh & 180 & 180 & cửa sổ ẩn danh\\\hline
+\code{passive_watch} & Xem thụ động & 600 & 600 & xem video, không có đầu vào\\\hline
 \end{tabular}
 \end{bangbieu}
 
@@ -55,19 +53,17 @@ Trong điều kiện kiểm soát này, UIA đọc được URL của tab đang 
 
 \begin{bangbieu}[Đọc URL bằng UIA ở Chrome và Edge]{Đọc URL bằng UI Automation. Nguồn: \code{results/observation-channels.json}, các khóa \code{e1_e2_chrome}, \code{e1doc_chrome}, \code{e1doc_edge}. \nhandothat{}, một máy}{tab:5-uia}
 \small
-\begin{tabular}{@{}p{4.8cm}p{4.3cm}p{4.3cm}@{}}
-\toprule
-\textbf{Đại lượng} & \textbf{Chrome 149} & \textbf{Edge 158}\\
-\midrule
-Đọc thanh địa chỉ thành công & \num{60}/\num{60} (ẩn danh \num{15}/\num{15}) & \num{40}/\num{40} (ẩn danh \num{10}/\num{10})\\
-Tìm phần tử rồi đọc, trung vị / p95 & \SI{24,8}{ms} / \SI{51,3}{ms} (n=30) & \SI{28}{ms} (phần tử \code{Document}, n=20)\\
-Đọc lại phần tử đã giữ, trung vị / p95 & \SI{0,41}{ms} / \SI{0,70}{ms} (n=30) & --\\
-Đọc liên tục, trung vị / p95 & \SI{0,90}{ms} / \SI{1,37}{ms} & \SI{0,76}{ms} / \SI{1,22}{ms}\\
-Phần tử \code{Document} khớp URL thật & \num{40}/\num{40} & \num{40}/\num{40}\\
-Cập nhật khi điều hướng đầy đủ (thanh), trung vị / p95 & \SI{31,6}{ms} / \SI{55,5}{ms} (25/25) & \SI{61,9}{ms} / \SI{78,4}{ms} (10/10)\\
-Cập nhật khi \code{pushState} (thanh) & \SI{10,2}{ms} / \SI{12,5}{ms} (10/10) & \SI{11,8}{ms} / \SI{34,1}{ms} (10/10)\\
-Cập nhật khi \code{pushState} (\code{Document}) & 0/10 trong 1,8 s & 0/10 trong 1,8 s\\
-\bottomrule
+\begin{tabular}{|>{\raggedright\arraybackslash}p{4.8cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.3cm}|}
+\hline
+\textbf{Đại lượng} & \textbf{Chrome 149} & \textbf{Edge 158}\\\hline
+Đọc thanh địa chỉ thành công & \num{60}/\num{60} (ẩn danh \num{15}/\num{15}) & \num{40}/\num{40} (ẩn danh \num{10}/\num{10})\\\hline
+Tìm phần tử rồi đọc, trung vị / p95 & \SI{24,8}{ms} / \SI{51,3}{ms} (n=30) & \SI{28}{ms} (phần tử \code{Document}, n=20)\\\hline
+Đọc lại phần tử đã giữ, trung vị / p95 & \SI{0,41}{ms} / \SI{0,70}{ms} (n=30) & --\\\hline
+Đọc liên tục, trung vị / p95 & \SI{0,90}{ms} / \SI{1,37}{ms} & \SI{0,76}{ms} / \SI{1,22}{ms}\\\hline
+Phần tử \code{Document} khớp URL thật & \num{40}/\num{40} & \num{40}/\num{40}\\\hline
+Cập nhật khi điều hướng đầy đủ (thanh), trung vị / p95 & \SI{31,6}{ms} / \SI{55,5}{ms} (25/25) & \SI{61,9}{ms} / \SI{78,4}{ms} (10/10)\\\hline
+Cập nhật khi \code{pushState} (thanh) & \SI{10,2}{ms} / \SI{12,5}{ms} (10/10) & \SI{11,8}{ms} / \SI{34,1}{ms} (10/10)\\\hline
+Cập nhật khi \code{pushState} (\code{Document}) & 0/10 trong 1,8 s & 0/10 trong 1,8 s\\\hline
 \end{tabular}
 \end{bangbieu}
 
@@ -86,19 +82,17 @@ Tác giả sao chép tệp \code{History} của Chrome ra rồi đọc bảng \c
 
 \begin{bangbieu}[Đo kênh lịch sử trình duyệt]{Đo kênh lịch sử trình duyệt trên Chrome 149 (3 lượt, 12 hàng). Nguồn: \code{results/observation-channels.json}, khóa \code{e3_chrome}. \nhandothat{}}{tab:5-lich-su}
 \small
-\begin{tabular}{@{}p{7cm}p{7.5cm}@{}}
-\toprule
-\textbf{Đại lượng} & \textbf{Kết quả}\\
-\midrule
-Đọc qua bản sao tệp / \code{immutable} & \num{635}/\num{635} thành công\\
-Mở chỉ đọc tệp gốc & 90 thành công, 545 lỗi \code{database is locked}\\
-Độ trễ hàng mới xuất hiện & trung vị \SI{10,13}{s}, \num{8,02} đến \num{10,22}\\
-Độ trễ \code{visit_duration} khác 0 & trung vị \SI{6,6}{s}, \num{4,01} đến \num{10,2}\\
-Tab A: tiền cảnh 10 s, nền 5 s & ghi \num{15,03} s\\
-Tab B: 17,02 s thực tế & ghi \num{17,02} s\\
-\code{pushState} (2,0 s và 4,0 s) & có hàng riêng 3/3; ghi \num{2,00} và \num{4,02} s\\
-Ẩn danh & 0 hàng\\
-\bottomrule
+\begin{tabular}{|>{\raggedright\arraybackslash}p{6.7cm}|>{\raggedright\arraybackslash}p{7.3cm}|}
+\hline
+\textbf{Đại lượng} & \textbf{Kết quả}\\\hline
+Đọc qua bản sao tệp / \code{immutable} & \num{635}/\num{635} thành công\\\hline
+Mở chỉ đọc tệp gốc & 90 thành công, 545 lỗi \code{database is locked}\\\hline
+Độ trễ hàng mới xuất hiện & trung vị \SI{10,13}{s}, \num{8,02} đến \num{10,22}\\\hline
+Độ trễ \code{visit_duration} khác 0 & trung vị \SI{6,6}{s}, \num{4,01} đến \num{10,2}\\\hline
+Tab A: tiền cảnh 10 s, nền 5 s & ghi \num{15,03} s\\\hline
+Tab B: 17,02 s thực tế & ghi \num{17,02} s\\\hline
+\code{pushState} (2,0 s và 4,0 s) & có hàng riêng 3/3; ghi \num{2,00} và \num{4,02} s\\\hline
+Ẩn danh & 0 hàng\\\hline
 \end{tabular}
 \end{bangbieu}
 
@@ -158,15 +152,13 @@ S4 (chỉ DNS) sai \num{228,7}\% theo URL và \num{52,0}\% theo tên miền, kh�
 \subsection{Độ nhạy theo ngưỡng rảnh}
 \begin{bangbieu}[Độ nhạy theo ngưỡng rảnh]{Sai số URL (\%) theo ngưỡng rảnh của \code{chrome.idle}. Nguồn: \code{results/time-accounting.json}, \code{sensitivity.idleThresholdS}. \nhanmophong{}}{tab:5-do-nhay}
 \small
-\begin{tabular}{@{}rrrrr@{}}
-\toprule
-\textbf{Ngưỡng (s)} & \textbf{S2 chung} & \textbf{S2x chung} & \textbf{S2, bỏ đi 5 phút} & \textbf{S2, xem thụ động}\\
-\midrule
-15 & \num{28,7} & \num{8,7} & \num{12,5} & \num{97,5}\\
-60 & \num{28,7} & \num{10,3} & \num{50} & \num{90}\\
-300 & \num{28,7} & \num{18,5} & \num{250} & \num{50}\\
-600 & \num{18,5} & \num{18,5} & \num{250} & \num{0}\\
-\bottomrule
+\begin{tabular}{|r|r|r|r|r|}
+\hline
+\textbf{Ngưỡng (s)} & \textbf{S2 chung} & \textbf{S2x chung} & \textbf{S2, bỏ đi 5 phút} & \textbf{S2, xem thụ động}\\\hline
+15 & \num{28,7} & \num{8,7} & \num{12,5} & \num{97,5}\\\hline
+60 & \num{28,7} & \num{10,3} & \num{50} & \num{90}\\\hline
+300 & \num{28,7} & \num{18,5} & \num{250} & \num{50}\\\hline
+600 & \num{18,5} & \num{18,5} & \num{250} & \num{0}\\\hline
 \end{tabular}
 \end{bangbieu}
 
@@ -182,17 +174,15 @@ Từ mô phỏng và việc đọc mã, tác giả rút ra sáu khoảng trống
 
 \begin{bangbieu}[Khoảng trống của tiện ích hiện tại]{Khoảng trống của tiện ích hiện tại so với bài toán thời lượng xem. Nguồn: \code{results/time-accounting.json} (\code{productFindings}, mô phỏng) và \code{results/service-worker-*.json}}{tab:5-khoang-trong}
 \small
-\begin{tabular}{@{}p{3.7cm}p{5.8cm}p{4.0cm}@{}}
-\toprule
-\textbf{Thiếu gì} & \textbf{Hệ quả trong mô phỏng} & \textbf{Hướng sửa}\\
-\midrule
-1. Không phát thông điệp khi mất tiêu điểm (\code{WINDOW_ID_NONE}) & bỏ đi 5 phút sai \num{250}\%, rời sang ứng dụng khác \num{157,9}\% & phát sự kiện dừng; tài liệu cảnh báo \code{WINDOW_ID_NONE} có thể được gửi ngay trước khi chuyển cửa sổ~\cite{ta-chrome-windows,br-mdn-onfocus}, nên tác giả đề xuất trì hoãn ngắn; đã gửi \code{focusLost} ngay, chưa trì hoãn (\Muc{sec:5-ban-va})\\
-2. Không dùng \code{chrome.idle} & khóa màn hình sai \num{200}\% & thêm quyền \code{idle}~\cite{ta-chrome-idle}\\
-3. Khử trùng theo mã tab: quay lại tab cũ không phát & S1 \num{53,8}\% so với S1d \num{36,9}\% & phát lại khi tab được kích hoạt (đã sửa trong cây mã, \Muc{sec:5-ban-va})\\
-4. Ghi nhớ URL trước khi \code{postMessage} thành công & ca SW-C05 và SW-C09 không đạt & ghi sau khi gửi (đã sửa trong cây mã, \Muc{sec:5-ban-va})\\
-5. Không gửi cờ \code{audible} & xem thụ động sai \num{90}\% (S2) so với \num{0}\% (S2x) & gửi cờ và xử lý PiP\\
-6. Ẩn danh: người dùng phải tự cho phép từng tiện ích, quản trị viên không cấp qua chính sách~\cite{ta-chrome-incognito-admin} & \num{133,3}\% (giả định tiện ích không được phép) & người dùng bật ``Allow in Incognito''; khóa \code{incognito} của manifest có chế độ \code{split} (tác giả chưa kiểm tra vai trò của nó ở đây)~\cite{ta-chrome-incognito-manifest}\\
-\bottomrule
+\begin{tabular}{|>{\raggedright\arraybackslash}p{3.7cm}|>{\raggedright\arraybackslash}p{5.8cm}|>{\raggedright\arraybackslash}p{4.0cm}|}
+\hline
+\textbf{Thiếu gì} & \textbf{Hệ quả trong mô phỏng} & \textbf{Hướng sửa}\\\hline
+1. Không phát thông điệp khi mất tiêu điểm (\code{WINDOW_ID_NONE}) & bỏ đi 5 phút sai \num{250}\%, rời sang ứng dụng khác \num{157,9}\% & phát sự kiện dừng; tài liệu cảnh báo \code{WINDOW_ID_NONE} có thể được gửi ngay trước khi chuyển cửa sổ~\cite{ta-chrome-windows,br-mdn-onfocus}, nên tác giả đề xuất trì hoãn ngắn; đã gửi \code{focusLost} ngay, chưa trì hoãn (\Muc{sec:5-ban-va})\\\hline
+2. Không dùng \code{chrome.idle} & khóa màn hình sai \num{200}\% & thêm quyền \code{idle}~\cite{ta-chrome-idle}\\\hline
+3. Khử trùng theo mã tab: quay lại tab cũ không phát & S1 \num{53,8}\% so với S1d \num{36,9}\% & phát lại khi tab được kích hoạt (đã sửa trong cây mã, \Muc{sec:5-ban-va})\\\hline
+4. Ghi nhớ URL trước khi \code{postMessage} thành công & ca SW-C05 và SW-C09 không đạt & ghi sau khi gửi (đã sửa trong cây mã, \Muc{sec:5-ban-va})\\\hline
+5. Không gửi cờ \code{audible} & xem thụ động sai \num{90}\% (S2) so với \num{0}\% (S2x) & gửi cờ và xử lý PiP\\\hline
+6. Ẩn danh: người dùng phải tự cho phép từng tiện ích, quản trị viên không cấp qua chính sách~\cite{ta-chrome-incognito-admin} & \num{133,3}\% (giả định tiện ích không được phép) & người dùng bật ``Allow in Incognito''; khóa \code{incognito} của manifest có chế độ \code{split} (tác giả chưa kiểm tra vai trò của nó ở đây)~\cite{ta-chrome-incognito-manifest}\\\hline
 \end{tabular}
 \end{bangbieu}
 

@@ -95,28 +95,26 @@ Kiểm thử theo kỹ thuật hộp đen với bốn cách: phân vùng tương
 Kết quả theo nhóm nằm ở \Bang{tab:4-kt-tong}: 85 ca, 83 ca đạt và 2 ca không đạt (tỷ lệ đạt \SI{97,6}{\percent}). Cả hai ca không đạt thuộc bộ kiểm thử tiện ích; bộ kiểm thử \nativehost{} đạt đủ 28 ca.
 
 \begin{bangbieu}[Kết quả kiểm thử theo nhóm]{Kết quả kiểm thử theo nhóm. Nguồn: \code{results/service-worker-v1.0.0.json} và \code{results/native-host-v1.0.0.json} (bản 1.0.0)}{tab:4-kt-tong}
-\begin{tabularx}{\textwidth}{@{}Xrr@{}}
-\toprule
-\textbf{Nhóm} & \textbf{Đạt/Tổng} & \textbf{Không đạt}\\
-\midrule
-Dịch vụ nền: bộ lọc URL & 18/18 & 0\\
-Dịch vụ nền: đặc tính danh sách đen & 5/5 & 0\\
-Dịch vụ nền: khử trùng theo tab & 5/5 & 0\\
-Dịch vụ nền: tab đang hoạt động và sự kiện tab & 6/6 & 0\\
-Dịch vụ nền: cửa sổ và khởi động & 4/4 & 0\\
-Dịch vụ nền: \code{webNavigation} & 3/3 & 0\\
-Dịch vụ nền: cổng native và thông điệp & 8/10 & 2\\
-Dịch vụ nền: chọn không gian tên & 4/4 & 0\\
-Dịch vụ nền: đăng ký sự kiện & 2/2 & 0\\
-\nativehost{} (28 ca) & 28/28 & 0\\
-\midrule
-\textbf{Tổng} & \textbf{83/85} & \textbf{2}\\
-\bottomrule
+\begin{tabularx}{\textwidth}{|X|r|r|}
+\hline
+\textbf{Nhóm} & \textbf{Đạt/Tổng} & \textbf{Không đạt}\\\hline
+Dịch vụ nền: bộ lọc URL & 18/18 & 0\\\hline
+Dịch vụ nền: đặc tính danh sách đen & 5/5 & 0\\\hline
+Dịch vụ nền: khử trùng theo tab & 5/5 & 0\\\hline
+Dịch vụ nền: tab đang hoạt động và sự kiện tab & 6/6 & 0\\\hline
+Dịch vụ nền: cửa sổ và khởi động & 4/4 & 0\\\hline
+Dịch vụ nền: \code{webNavigation} & 3/3 & 0\\\hline
+Dịch vụ nền: cổng native và thông điệp & 8/10 & 2\\\hline
+Dịch vụ nền: chọn không gian tên & 4/4 & 0\\\hline
+Dịch vụ nền: đăng ký sự kiện & 2/2 & 0\\\hline
+\nativehost{} (28 ca) & 28/28 & 0\\\hline
+\textbf{Tổng} & \textbf{83/85} & \textbf{2}\\\hline
 \end{tabularx}
 \end{bangbieu}
 
 \Bang{tab:4-ds-ca} liệt kê từng ca đã kiểm thử, gồm mã ca, nội dung, kết quả mong đợi và kết quả; mã ca có tiền tố SW là ca của dịch vụ nền, tiền tố NH là ca của \nativehost{}.
 
+\FloatBarrier\needspace{12\baselineskip}
 \input{figures/gen-4-cases.tex}
 
 Hai ca không đạt, SW-C05 và SW-C09, có chung một nguyên nhân và chỉ ra một điểm yếu thật của mã. Trong \code{sendActiveTab}, URL được ghi vào \code{lastSentUrlByTab} trước \code{ensureNativePort} và \code{postMessage}, nên khi hai lời gọi này ném lỗi, sự kiện sau cùng URL bị khử trùng: số đo là 0 thông điệp được gửi, trong khi cần 1. Ảnh hưởng thực tế thấp nếu \nativehost{} cài đúng, vì lỗi chỉ xảy ra khi \nativehost{} chưa đăng ký hoặc cổng vừa bị ngắt. Phân tích nằm ở \Muc{sec:5-khu-trung} và cách sửa ở \Muc{sec:5-ban-va}; sau đợt thực nghiệm tác giả đã sửa trong cây mã nguồn nhưng chưa phát hành, nên các số đo ở chương này là của bản 1.0.0 đang trên cửa hàng (\Muc{sec:5-ban-va}).
@@ -127,13 +125,11 @@ Hai ca không đạt, SW-C05 và SW-C09, có chung một nguyên nhân và chỉ
 Thực nghiệm chạy trên máy Intel Core i3-10105F \SI{3,70}{GHz} (4 nhân, 8 luồng), RAM \SI{15,9}{GB}, Windows 11 Pro 10.0.26200, dựng bằng .NET SDK 9.0.315 và chạy trên runtime .NET 8.0.28, mã sản phẩm ở \code{module/hakiextendsion} (không đổi giữa các lần chạy). Một tiến trình \nativehost{} được khởi động nóng bằng 200 thông điệp, sau đó đo 1000 mẫu; mỗi mẫu tính từ trước khi ghi khung vào stdin đến khi khung phản hồi đầy đủ xuất hiện ở stdout, dùng \code{Stopwatch}; mười phần trăm mẫu có URL gây \code{serverCode = 1}. Khởi động nguội đo 20 lần, mỗi lần tạo tiến trình mới và dừng khi nhận phản hồi đầu tiên. Giới hạn lớn nhất là pipe được thay bằng máy chủ giả phản hồi ngay trên cùng máy, nên số đo chỉ là độ trễ của tầng \nativehost{} (đọc khung, giải mã JSON, mã hóa MessagePack, pipe cục bộ, ghi khung), không gồm thời gian \agentsvc{} thật xử lý. Số liệu thu từ một máy, một lần chạy nên không tính được khoảng tin cậy.
 
 \begin{bangbieu}[Độ trễ của \nativehost{} với pipe giả]{Độ trễ của \nativehost{} với pipe giả, các cột số đo tính bằng mili giây. Nguồn: \code{results/native-host-perf.json}, trường \code{roundTripMs} và \code{coldStartMs}}{tab:4-hieunang}
-\begin{tabularx}{\textwidth}{@{}p{2.7cm}*{7}{>{\raggedleft\arraybackslash}X}@{}}
-\toprule
-\textbf{Chỉ số} & \textbf{n} & \textbf{Nhỏ nhất (ms)} & \textbf{Trung vị (ms)} & \textbf{p95 (ms)} & \textbf{p99 (ms)} & \textbf{Lớn nhất (ms)} & \textbf{Độ lệch chuẩn (ms)}\\
-\midrule
-Khứ hồi (nóng) & 1000 & \num{0,123} & \num{0,182} & \num{0,228} & \num{0,329} & \num{2,489} & \num{0,100}\\
-Khởi động nguội & 20 & \num{132,028} & \num{136,194} & \num{147,970} & \num{159,868} & \num{159,868} & \num{6,588}\\
-\bottomrule
+\setlength{\tabcolsep}{4pt}\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.7cm}|>{\raggedleft\arraybackslash}X|>{\raggedleft\arraybackslash}X|>{\raggedleft\arraybackslash}X|>{\raggedleft\arraybackslash}X|>{\raggedleft\arraybackslash}X|>{\raggedleft\arraybackslash}X|>{\raggedleft\arraybackslash}X|}
+\hline
+\textbf{Chỉ số} & \textbf{n} & \textbf{Nhỏ nhất} & \textbf{Trung vị} & \textbf{p95} & \textbf{p99} & \textbf{Lớn nhất} & \textbf{Độ lệch chuẩn}\\\hline
+Khứ hồi (nóng) & 1000 & \num{0,123} & \num{0,182} & \num{0,228} & \num{0,329} & \num{2,489} & \num{0,100}\\\hline
+Khởi động nguội & 20 & \num{132,028} & \num{136,194} & \num{147,970} & \num{159,868} & \num{159,868} & \num{6,588}\\\hline
 \end{tabularx}
 \end{bangbieu}
 

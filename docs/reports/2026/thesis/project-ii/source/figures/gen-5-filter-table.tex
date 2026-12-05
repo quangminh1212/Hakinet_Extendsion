@@ -1,32 +1,28 @@
-\begin{tabularx}{\textwidth}{@{}lXcc@{}}
-\toprule
-\textbf{Ca} & \textbf{Giá trị đầu vào} & \textbf{Danh sách đen} & \textbf{Danh sách trắng}\\
-\midrule
-U01 & \codebr{chrome://settings} & không & không\\
-U02 & \codebr{edge://settings} & không & không\\
-U03 & \codebr{about:blank} & không & không\\
-U04 & \codebr{file:///C:/a.txt} & không & không\\
-U05 & \codebr{chrome-extension://abc/page.html} & không & không\\
-U06 & \codebr{extension://abc/p} & không & không\\
-U07 & \codebr{devtools://devtools/bundled/x.html} & không & không\\
-U08 & \codebr{http://example.com/} & gửi & gửi\\
-U09 & \codebr{https://example.com/a?b=1} & gửi & gửi\\
-U10 & \code{""} (rỗng) & không & không\\
-U11 & \code{null} & không & không\\
-U12 & \code{12345} & không & không\\
-U13 & \code{undefined} & không & không\\
-U14 & \codebr{CHROME://Settings} & không & không\\
-U15 & \codebr{Edge://Flags} & không & không\\
-U16 & \codebr{ABOUT:blank} & không & không\\
-U17 & \codebr{HTTPS://Example.COM/} & gửi & gửi\\
-U18 & \codebr{https://vi.wikipedia.org/wiki/Việt_Nam} & gửi & gửi\\
-\midrule
-X01 & \codebr{brave://settings} & gửi & không\\
-X02 & \codebr{view-source:https://a.com/} & gửi & không\\
-X03 & \codebr{chrome-untrusted://x/} & gửi & không\\
-X04 & \codebr{data:text/html,hi} & gửi & không\\
-X05 & \codebr{ftp://a.com/} & gửi & không\\
-\midrule
-\multicolumn{2}{@{}l}{\textbf{Số giá trị được gửi (trên 23)}} & \textbf{9} & \textbf{4}\\
-\bottomrule
+\begin{tabularx}{\textwidth}{|l|X|c|c|}
+\hline
+\textbf{Ca} & \textbf{Giá trị đầu vào} & \textbf{Danh sách đen} & \textbf{Danh sách trắng}\\\hline
+U01 & \codebr{chrome://settings} & không & không\\\hline
+U02 & \codebr{edge://settings} & không & không\\\hline
+U03 & \codebr{about:blank} & không & không\\\hline
+U04 & \codebr{file:///C:/a.txt} & không & không\\\hline
+U05 & \codebr{chrome-extension://abc/page.html} & không & không\\\hline
+U06 & \codebr{extension://abc/p} & không & không\\\hline
+U07 & \codebr{devtools://devtools/bundled/x.html} & không & không\\\hline
+U08 & \codebr{http://example.com/} & gửi & gửi\\\hline
+U09 & \codebr{https://example.com/a?b=1} & gửi & gửi\\\hline
+U10 & \code{""} (rỗng) & không & không\\\hline
+U11 & \code{null} & không & không\\\hline
+U12 & \code{12345} & không & không\\\hline
+U13 & \code{undefined} & không & không\\\hline
+U14 & \codebr{CHROME://Settings} & không & không\\\hline
+U15 & \codebr{Edge://Flags} & không & không\\\hline
+U16 & \codebr{ABOUT:blank} & không & không\\\hline
+U17 & \codebr{HTTPS://Example.COM/} & gửi & gửi\\\hline
+U18 & \codebr{https://vi.wikipedia.org/wiki/Việt_Nam} & gửi & gửi\\\hline
+X01 & \codebr{brave://settings} & gửi & không\\\hline
+X02 & \codebr{view-source:https://a.com/} & gửi & không\\\hline
+X03 & \codebr{chrome-untrusted://x/} & gửi & không\\\hline
+X04 & \codebr{data:text/html,hi} & gửi & không\\\hline
+X05 & \codebr{ftp://a.com/} & gửi & không\\\hline
+\multicolumn{2}{|l|}{\textbf{Số giá trị được gửi (trên 23)}} & \textbf{9} & \textbf{4}\\\hline
 \end{tabularx}

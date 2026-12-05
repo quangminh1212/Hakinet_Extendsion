@@ -26,20 +26,14 @@ Encrypted Client Hello (ECH) mã hóa phần lớn ClientHello, gồm cả SNI, 
 
 \begin{bangbieu}[Kênh mạng: thông tin thấy được và giới hạn]{Kênh mạng cho biết gì về tab và URL, và khi nào không đủ (nguồn bên thứ ba, truy cập 04/12/2026; dấu \dag{} là nguồn ở mức suy luận)}{tab:3-gioi-han-mang}
 \small
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
-\toprule
-\textbf{Kênh} & \textbf{Thông tin thấy được} & \textbf{Khi nào mất hoặc không đủ}\\
-\midrule
-DNS & Tên miền và thời điểm tra đầu tiên trong hạn TTL~\cite{tb-ms-dns-lookups}\textsuperscript{\dag} & Bộ đệm có thể che truy vấn lặp (suy luận); DoH mã hóa nội dung truy vấn~\cite{tb-rfc8484,tb-chromium-doh}; TRR bỏ qua DNS hệ thống~\cite{tb-moz-trr}; không có đường dẫn, tab hay thời lượng\\
-\addlinespace
-SNI & Tên máy chủ trong ClientHello~\cite{tb-rfc6066} & Không có đường dẫn khi không giải mã~\cite{tb-paloalto-url-filtering}; ECH mã hóa nó~\cite{tb-rfc9849}\\
-\addlinespace
-Địa chỉ IP & Máy chủ đích ở mức IP & Dùng chung giữa nhiều tên miền~\cite{tb-ip-sharing-paper,tb-esni-privacy-paper}; không cho trang con (suy luận)\\
-\addlinespace
-ECH & Chỉ tên ngoài chung của nhà cung cấp~\cite{tb-cf-ech-docs} & Khóa được công bố qua bản ghi HTTPS~\cite{tb-rfc9460}; triển khai tập trung và còn lỗi rò~\cite{tb-ech-fragile-paper}\\
-\addlinespace
-QUIC & ClientHello nằm trong gói Initial~\cite{tb-rfc9001}\textsuperscript{\dag} & Bộ lọc chỉ hiểu TCP/TLS bỏ sót (suy luận); Edge có chính sách chặn QUIC~\cite{tb-ms-edge-quicallowed}\\
-\bottomrule
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Kênh} & \textbf{Thông tin thấy được} & \textbf{Khi nào mất hoặc không đủ}\\\hline
+DNS & Tên miền và thời điểm tra đầu tiên trong hạn TTL~\cite{tb-ms-dns-lookups}\textsuperscript{\dag} & Bộ đệm có thể che truy vấn lặp (suy luận); DoH mã hóa nội dung truy vấn~\cite{tb-rfc8484,tb-chromium-doh}; TRR bỏ qua DNS hệ thống~\cite{tb-moz-trr}; không có đường dẫn, tab hay thời lượng\\\hline
+SNI & Tên máy chủ trong ClientHello~\cite{tb-rfc6066} & Không có đường dẫn khi không giải mã~\cite{tb-paloalto-url-filtering}; ECH mã hóa nó~\cite{tb-rfc9849}\\\hline
+Địa chỉ IP & Máy chủ đích ở mức IP & Dùng chung giữa nhiều tên miền~\cite{tb-ip-sharing-paper,tb-esni-privacy-paper}; không cho trang con (suy luận)\\\hline
+ECH & Chỉ tên ngoài chung của nhà cung cấp~\cite{tb-cf-ech-docs} & Khóa được công bố qua bản ghi HTTPS~\cite{tb-rfc9460}; triển khai tập trung và còn lỗi rò~\cite{tb-ech-fragile-paper}\\\hline
+QUIC & ClientHello nằm trong gói Initial~\cite{tb-rfc9001}\textsuperscript{\dag} & Bộ lọc chỉ hiểu TCP/TLS bỏ sót (suy luận); Edge có chính sách chặn QUIC~\cite{tb-ms-edge-quicallowed}\\\hline
 \end{tabularx}
 \end{bangbieu}
 
@@ -86,24 +80,16 @@ Mỗi sự kiện chỉ trả lời một phần của câu hỏi ``người dù
 
 \begin{bangbieu}[Ngữ nghĩa các sự kiện trình duyệt cho tính thời lượng]{Điều mỗi sự kiện trình duyệt cho biết và không cho biết đối với thời lượng xem (nguồn bên thứ ba, truy cập 04/12/2026; dấu \dag{} là nguồn ở mức suy luận)}{tab:3-ngu-nghia-su-kien}
 \small
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
-\toprule
-\textbf{Sự kiện} & \textbf{Cho biết} & \textbf{Không cho biết}\\
-\midrule
-\texttt{tabs.}\allowbreak\texttt{onActivated} & Tab nào vừa thành tab hiện hành của một cửa sổ (\code{tabId}, \code{windowId}) & URL đảm bảo; cửa sổ có tiêu điểm hay không; thời lượng, phải tự tính từ hiệu hai mốc~\cite{chrome-api-tabs,br-mdn-tab}\\
-\addlinespace
-\texttt{tabs.}\allowbreak\texttt{onUpdated} & \code{changeInfo.url} khi URL đổi, \code{status}, \code{audible}; URL đầy đủ khi có quyền \code{tabs}~\cite{chrome-api-tabs} & Tab đó có phải tab hoạt động; người dùng có đang nhìn\\
-\addlinespace
-\texttt{webNavigation.} \allowbreak\texttt{onCommitted}, \texttt{onHistory}\allowbreak\texttt{StateUpdated} & Điều hướng tài liệu mới; đổi URL bằng \code{pushState} trong ứng dụng một trang (\code{frameId} 0 là khung chính)~\cite{chrome-api-webnavigation} & Tab nào đang hoạt động; tiêu điểm\\
-\addlinespace
-\texttt{windows.}\allowbreak\texttt{onFocusChanged} & Cửa sổ vừa nhận tiêu điểm; \code{WINDOW_ID_NONE} khi mọi cửa sổ Chrome mất tiêu điểm~\cite{ta-chrome-windows} & Ứng dụng nào nhận tiêu điểm; MDN nêu \code{WINDOW_ID_NONE} luôn phát ngay trước khi chuyển giữa hai cửa sổ trình duyệt trên Windows và một số trình quản lý cửa sổ Linux~\cite{br-mdn-onfocus}\\
-\addlinespace
-\texttt{idle.}\allowbreak\texttt{onStateChanged} & Trạng thái \code{active}, \code{idle}, \code{locked} cấp toàn máy; cần quyền \code{idle}~\cite{ta-chrome-idle} & Người dùng có đang xem thụ động; trên Windows mã Chromium tính từ \code{GetLastInputInfo} và coi máy khóa hoặc bảo vệ màn hình là \code{locked}~\cite{br-chromium-idle-win}; tác giả suy ra chuyển sang ứng dụng khác vẫn là \code{active}\textsuperscript{\dag}\\
-\addlinespace
-\code{audible}, PiP, \code{visibilityState} & Tab vừa phát tiếng~\cite{chrome-api-tabs}; PiP là cửa sổ video nổi luôn trên cùng~\cite{br-mdn-pip}; trang ẩn khi chuyển tab, thu nhỏ hoặc tắt màn hình~\cite{br-mdn-visibility} & MDN chỉ nêu API cấp trang cho PiP, không nêu API riêng của tiện ích, và sự kiện không bắn khi trình duyệt tự đưa vào PiP~\cite{br-mdn-pip}; \code{visibilityState} không thay được tiêu điểm ứng dụng\\
-\addlinespace
-\texttt{tabs.}\allowbreak\texttt{onRemoved}, \texttt{onReplaced} & Tab đóng (kèm \code{isWindowClosing}), tab bị thay do prerender~\cite{chrome-api-tabs} & Lý do người dùng rời; thiếu chúng thì phiên xem có thể không bao giờ được đóng\\
-\bottomrule
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.1cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Sự kiện} & \textbf{Cho biết} & \textbf{Không cho biết}\\\hline
+\texttt{tabs.}\allowbreak\texttt{onActivated} & Tab nào vừa thành tab hiện hành của một cửa sổ (\code{tabId}, \code{windowId}) & URL đảm bảo; cửa sổ có tiêu điểm hay không; thời lượng, phải tự tính từ hiệu hai mốc~\cite{chrome-api-tabs,br-mdn-tab}\\\hline
+\texttt{tabs.}\allowbreak\texttt{onUpdated} & \code{changeInfo.url} khi URL đổi, \code{status}, \code{audible}; URL đầy đủ khi có quyền \code{tabs}~\cite{chrome-api-tabs} & Tab đó có phải tab hoạt động; người dùng có đang nhìn\\\hline
+\texttt{webNavigation.} \allowbreak\texttt{onCommitted}, \texttt{onHistory}\allowbreak\texttt{StateUpdated} & Điều hướng tài liệu mới; đổi URL bằng \code{pushState} trong ứng dụng một trang (\code{frameId} 0 là khung chính)~\cite{chrome-api-webnavigation} & Tab nào đang hoạt động; tiêu điểm\\\hline
+\texttt{windows.}\allowbreak\texttt{onFocusChanged} & Cửa sổ vừa nhận tiêu điểm; \code{WINDOW_ID_NONE} khi mọi cửa sổ Chrome mất tiêu điểm~\cite{ta-chrome-windows} & Ứng dụng nào nhận tiêu điểm; MDN nêu \code{WINDOW_ID_NONE} luôn phát ngay trước khi chuyển giữa hai cửa sổ trình duyệt trên Windows và một số trình quản lý cửa sổ Linux~\cite{br-mdn-onfocus}\\\hline
+\texttt{idle.}\allowbreak\texttt{onStateChanged} & Trạng thái \code{active}, \code{idle}, \code{locked} cấp toàn máy; cần quyền \code{idle}~\cite{ta-chrome-idle} & Người dùng có đang xem thụ động; trên Windows mã Chromium tính từ \code{GetLastInputInfo} và coi máy khóa hoặc bảo vệ màn hình là \code{locked}~\cite{br-chromium-idle-win}; tác giả suy ra chuyển sang ứng dụng khác vẫn là \code{active}\textsuperscript{\dag}\\\hline
+\code{audible}, PiP, \code{visibilityState} & Tab vừa phát tiếng~\cite{chrome-api-tabs}; PiP là cửa sổ video nổi luôn trên cùng~\cite{br-mdn-pip}; trang ẩn khi chuyển tab, thu nhỏ hoặc tắt màn hình~\cite{br-mdn-visibility} & MDN chỉ nêu API cấp trang cho PiP, không nêu API riêng của tiện ích, và sự kiện không bắn khi trình duyệt tự đưa vào PiP~\cite{br-mdn-pip}; \code{visibilityState} không thay được tiêu điểm ứng dụng\\\hline
+\texttt{tabs.}\allowbreak\texttt{onRemoved}, \texttt{onReplaced} & Tab đóng (kèm \code{isWindowClosing}), tab bị thay do prerender~\cite{chrome-api-tabs} & Lý do người dùng rời; thiếu chúng thì phiên xem có thể không bao giờ được đóng\\\hline
 \end{tabularx}
 \end{bangbieu}
 
