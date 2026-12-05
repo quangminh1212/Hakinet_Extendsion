@@ -54,7 +54,7 @@ Giới hạn của các phép đo bổ sung: (E1) chuỗi sự kiện là tổng
 
 - Mã: `observation-channels/run.js` (điều phối; chế độ `env`, `e1`, `e3`, `e4`; trình duyệt `chrome|edge|brave`), `uia.ps1` (đọc thanh địa chỉ qua UI Automation và `GetWindowText`, chỉ tác động lên cửa sổ của PID được truyền vào), `history_poll.py` (thăm dò tệp `History` của Chromium, chỉ đọc, ba cách mở). Kết quả: `results/observation-channels.json`.
 - An toàn: dùng hồ sơ trình duyệt tạm, máy chủ `127.0.0.1` do chính script chạy, `example.com`/`example.org`; chỉ đóng tiến trình do script khởi chạy.
-- Lưu ý tái lập: `run.js` có hằng `SCRATCH` trỏ tới thư mục tạm của máy tác giả và đường dẫn trình duyệt cài sẵn trên Windows; cần sửa khi chạy ở máy khác. Số đo chỉ đúng với Chrome 149 và Edge 158 trên một máy Windows 11.
+- Lưu ý tái lập: `run.js` ghi tệp tạm vào `%TEMP%/hakinet-observation` (đổi bằng biến môi trường `HAKINET_SCRATCH`) và dùng đường dẫn trình duyệt cài sẵn trên Windows; cần sửa khi chạy ở máy khác. Số đo chỉ đúng với Chrome 149 và Edge 158 trên một máy Windows 11.
 
 ## Tập lệnh sinh hình và số liệu
 
